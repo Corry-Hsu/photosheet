@@ -478,6 +478,193 @@
           }
         ]
       }
+    },
+    {
+      "id": "doc-522c7a5c-0326-49b7-9cd9-988b6bbc6749",
+      "type": "雜草垃圾",
+      "district": "萬丹鄉",
+      "section": "萬全段",
+      "sectionCode": "0119",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "萬丹鄉",
+          "section": "萬全段",
+          "sectionCode": "0119",
+          "lot": "326"
+        },
+        {
+          "county": "屏東縣",
+          "district": "萬丹鄉",
+          "section": "萬全段",
+          "sectionCode": "0119",
+          "lot": "339"
+        },
+        {
+          "county": "屏東縣",
+          "district": "萬丹鄉",
+          "section": "萬全段",
+          "sectionCode": "0119",
+          "lot": "340"
+        },
+        {
+          "county": "屏東縣",
+          "district": "萬丹鄉",
+          "section": "萬全段",
+          "sectionCode": "0119",
+          "lot": "341-2"
+        },
+        {
+          "county": "屏東縣",
+          "district": "萬丹鄉",
+          "section": "萬全段",
+          "sectionCode": "0119",
+          "lot": "341-3"
+        }
+      ],
+      "items": [],
+      "serial": "726",
+      "caseNo": "1202-726",
+      "notice": "2026-12-02",
+      "resultDate": "2026-12-02",
+      "due": "2026-12-05T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "3468",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-01T03:55:16.512Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": null,
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-522c7a5c-0326-49b7-9cd9-988b6bbc6749",
+        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
+      },
+      "completedAt": ""
+    },
+    {
+      "id": "doc-b412e419-b4d6-4a3e-bea7-2a38c800b4c5",
+      "type": "雜草垃圾",
+      "district": "屏東市",
+      "section": "龍華段",
+      "sectionCode": "0182",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "龍華段",
+          "sectionCode": "0182",
+          "lot": "1385"
+        }
+      ],
+      "items": [],
+      "serial": "727",
+      "caseNo": "1202-727",
+      "notice": "2026-12-02",
+      "resultDate": "2026-12-02",
+      "due": "2026-12-05T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "3482.83",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-01T03:55:16.512Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": null,
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-b412e419-b4d6-4a3e-bea7-2a38c800b4c5",
+        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
+      }
+    },
+    {
+      "id": "doc-79c09bb6-a33c-4dac-8aa3-6b78a8996b17",
+      "type": "雜草垃圾",
+      "district": "屏東市",
+      "section": "香揚段",
+      "sectionCode": "0058",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "香揚段",
+          "sectionCode": "0058",
+          "lot": "88"
+        }
+      ],
+      "items": [],
+      "serial": "728",
+      "caseNo": "1202-728",
+      "notice": "2026-12-02",
+      "resultDate": "2026-12-02",
+      "due": "2026-12-05T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "8398",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-01T03:55:16.512Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.50551620563394,
+          22.6687385
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-79c09bb6-a33c-4dac-8aa3-6b78a8996b17",
+        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
+      }
+    },
+    {
+      "id": "doc-027516a6-dc54-4b6e-83c6-bf0e58ec67b6",
+      "type": "雜草垃圾",
+      "district": "屏東市",
+      "section": "舊酒廠段",
+      "sectionCode": "1713",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "舊酒廠段",
+          "sectionCode": "1713",
+          "lot": "3-1"
+        },
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "舊酒廠段",
+          "sectionCode": "1713",
+          "lot": "3"
+        }
+      ],
+      "items": [],
+      "serial": "729",
+      "caseNo": "1202-729",
+      "notice": "2026-12-02",
+      "resultDate": "2026-12-02",
+      "due": "2026-12-05T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "19524.52",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-01T03:55:16.512Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": null,
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-027516a6-dc54-4b6e-83c6-bf0e58ec67b6",
+        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
+      }
     }
   ],
   "features": [
@@ -885,6 +1072,140 @@
         22.676249,
         120.597431,
         22.676877
+      ]
+    },
+    {
+      "id": "0058:88",
+      "code": "0058",
+      "lot": "88",
+      "lands": [],
+      "polygons": [
+        [
+          [
+            [
+              120.50604,
+              22.668549
+            ],
+            [
+              120.506055,
+              22.668549
+            ],
+            [
+              120.506088,
+              22.668552
+            ],
+            [
+              120.506109,
+              22.668556
+            ],
+            [
+              120.506129,
+              22.668561
+            ],
+            [
+              120.506157,
+              22.668571
+            ],
+            [
+              120.506182,
+              22.668581
+            ],
+            [
+              120.506603,
+              22.668819
+            ],
+            [
+              120.505941,
+              22.669184
+            ],
+            [
+              120.505942,
+              22.668904
+            ],
+            [
+              120.505944,
+              22.66856
+            ],
+            [
+              120.50604,
+              22.668549
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              120.504948,
+              22.668529
+            ],
+            [
+              120.505011,
+              22.668559
+            ],
+            [
+              120.505099,
+              22.668614
+            ],
+            [
+              120.505229,
+              22.668626
+            ],
+            [
+              120.505251,
+              22.668622
+            ],
+            [
+              120.50529,
+              22.668624
+            ],
+            [
+              120.505371,
+              22.668625
+            ],
+            [
+              120.505429,
+              22.66862
+            ],
+            [
+              120.505946,
+              22.668559
+            ],
+            [
+              120.505945,
+              22.668851
+            ],
+            [
+              120.505944,
+              22.669183
+            ],
+            [
+              120.505532,
+              22.66941
+            ],
+            [
+              120.505426,
+              22.669273
+            ],
+            [
+              120.505442,
+              22.669275
+            ],
+            [
+              120.505165,
+              22.668856
+            ],
+            [
+              120.504948,
+              22.668529
+            ]
+          ]
+        ]
+      ],
+      "bbox": [
+        120.504948,
+        22.668529,
+        120.506603,
+        22.66941
       ]
     }
   ]
