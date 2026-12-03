@@ -86,6 +86,16 @@
     setTimeout(() => URL.revokeObjectURL(u), 60000);
   }
   window.saveDownload = download;
+  const geometry = !worker && window.ParcelGeometry ? ParcelGeometry.create({
+    state: () => state,
+    features: () => features,
+    apply: (next) => { features=next; rebuild(); render(); },
+    status: (message,error) => {
+      const el=$("#geometry-status");
+      if(el) {el.textContent=message;el.classList.toggle("error",!!error);}
+    },
+  }) : null;
+  if (geometry) $("#retry-geometry").onclick = () => geometry.retry();
   async function persist() {
     if (!worker) await Store.put("state", structuredClone(state));
   }
@@ -267,6 +277,7 @@
     }
   }
   function render() {
+    geometry?.schedule();
     monthlyStats?.update();
     const visible = listSource();
     if (!worker) {
@@ -1165,7 +1176,17 @@
         try {
           if (!d.features.length) throw Error("沒有可匯入的地籍範圍");
           let merged = new Map(features.map((f) => [f.id, f]));
+          const online = new Map(features.filter(f => f.geometrySource?.kind === "online-catalog")
+            .map(f => [ParcelGeometryCore.key(f), f]));
           for (const f of d.features) {
+            const county = f.county || f.lands?.[0]?.county || "屏東縣";
+            const cached = online.get(ParcelGeometryCore.key({...f, county}));
+            if (cached) {
+              const check = ParcelGeometryCore.merge([cached], [{...f, county}], cached.geometrySource.version);
+              if (check.conflicts.length)
+                d.warnings.push("保留既有線上範圍：" + f.code + "/" + f.lot + "；手動來源形狀不同，未聯集或取代。");
+              continue;
+            }
             const old = merged.get(f.id);
             if (old) {
               const ps = new Map(

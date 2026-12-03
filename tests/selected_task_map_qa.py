@@ -1,5 +1,7 @@
 """Manager selection overview: actual Leaflet geometries, navigation and IDB safety."""
 import copy
+import tempfile
+from pathlib import Path
 import json
 from datetime import datetime, timezone
 from io import BytesIO
@@ -92,7 +94,7 @@ with sync_playwright() as p:
         assert pg.evaluate('PSApp.map.getBounds().contains([22.4,120.4]) && PSApp.map.getBounds().contains([22.61,120.61])')
         assert shapes()==['f1','f2','f3']
         pg.click('#fit-map');assert shapes()==['f1','f2','f3']
-    pg.locator('.map-panel').screenshot(path='/tmp/selected-task-map-overview.png')
+    pg.locator('.map-panel').screenshot(path=str(Path(tempfile.gettempdir())/'selected-task-map-overview.png'))
     # A deleted selected case disappears, while shared geo and local photos remain.
     pg.once('dialog',lambda d:d.accept());pg.locator('[data-delete-task="task-00"]').click()
     pg.wait_for_function('!PSApp.state.tasks.some(t=>t.id==="task-00")')

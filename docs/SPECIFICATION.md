@@ -43,7 +43,7 @@ flowchart TD
 
 - `core.js`：正規化、日期、任務、派工規則、KML/XML parser、索引與幾何。
 - `app.js`：管理／現場畫面、持久狀態、入口、匯入及完整快照發布。
-- `db.js`：IndexedDB `photosheet-static-v1`，version 2；state／geo／photos 三個 object store，照片以 person＋taskId 索引。
+- `db.js`：IndexedDB `photosheet-static-v1`，version 3；state／geo／photos／geometryCache 四個 object store，照片以 person＋taskId 索引。
 - `geo-worker.js`：背景解壓／解析，避免把完整地籍匯入放在主 UI 執行緒。範圍每1000筆分片儲存；還原 state＋geo 使用同一交易。
 - `dispatch-plan.js` 是無網路／儲存的純規劃器；`dispatch-tools.js` 為獨立發布工作區。
 - `manual-tasks.js` 為手動表單；`whiteboard.js` 為白板直接輸出；`documents.js` 與 `field-camera.js` 為文件／現場照片；管理端 `camera.js` 保留獨立行為，不套用現場相機所有規則。
@@ -135,6 +135,8 @@ flowchart TD
 | 照片記錄 | id、person、taskId、taskSnapshot、capturedAt、gps、blob／位元組等 | IDB私有記錄，不在上述JSON中自動同步 |
 
 保留未知業務欄位，避免僅按縮減的文件欄位重建資料。還原會經驗證後確認取代state＋geo；不覆寫照片。新舊版本相容範圍依parser驗證，不宣稱任意schema可讀。
+
+**R-29 線上地籍範圍圖庫（本機實作，未部署）**：管理啟動及Excel／手動新增／改地號／文件交換／還原後，按縣市＋唯一四碼段碼＋地號讀兩級索引及所需幾何分片，4並行、hash校驗與IDB快取。只追加需求geo，不寫任務或照片；本機同鍵保留人工ID及形狀並記來源衝突，不覆蓋或聯集。提交前同交易比對state／geo防過期結果。提供操作錯誤及重試，不新增配對徽章；還原保留快取，現場不讀全庫，發布仍為任務子集。公開僅白名單。見[圖庫操作](land-geometry.md)、[ADR-0023](adr/0023-online-parcel-catalog.md)。
 
 ## 8. 已知平台與資料限制
 

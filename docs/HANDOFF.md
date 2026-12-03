@@ -1,5 +1,18 @@
 # photosheet 交接紀錄
 
+## 本機接續：線上地籍範圍圖庫（2026-12-03，Asia/Taipei）
+
+- 在既有 `D:\MyGithub\photosheet` 接續，未clone。先讀外部交接包所有docs及本庫AGENTS／規格／ADR／交接；開工main工作目錄乾淨。fetch最初受網路沙箱阻擋，讀取授權後成功；HEAD及最新origin/main均為`7c582dc0d0d294581d31b6ccea6361d8c0f048a8`。建立`codex/online-parcel-catalog`，無使用者未提交改動需搬移。交付commit查`git log -1 -- docs/verification/online-parcel-catalog.json`。
+- 新增重用core.js的唯讀KML轉換器、白名單／hash／重跑驗證器、兩級按需圖庫、管理專用載入與IDB v3快取。管理render涵蓋啟動／匯入／手動／修改地號／文件交換／還原；最多4並行，hash校驗、20秒逾時、重試與過期取消。state／geo同交易比對後只追加需求geo；來源meta及衝突同交易寫入，不寫任務／照片或改導航、面積。既有本機同鍵原ID及人工選擇保留，不自動聯集或替換；多邊形順序不作假衝突。新版分頁升級阻擋有提示。
+- 真資料5306 KML／172482322 bytes；205294 Placemark、205292可解析、185135唯一地號、204705片段、3821孔洞；587重複片段、14211多片段鍵。2地物無效邊界排除，4提醒，0轉換錯誤。來源前後hash皆相同。輸出890段／1780 hash檔＋catalog，119485141 bytes；最大幾何分片957756 bytes，catalog243987 bytes；版本`3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d`。兩份實際輸出逐檔一致，全檔白名單、hash、索引引用及幾何檢查通過。XML無需重新匯出，未改來源、未公開原檔。
+- 使用者提供的私人備份唯讀核對：957案／1767地號列、原geo4831；空geo能從圖庫取631筆，保留備份則補491至5322筆。既有4831筆逐筆保留，任務JSON於啟動既有日期政策後到圖庫完成完全不變，2筆導航及2筆人工選擇保留。合併後941案完整、7案部分、9案無範圍，無歧義及實際形狀衝突。細節僅 `.local/backup-unmatched-private.json`；未複製備份到庫內，備份檔與六份公開派工JSON的SHA皆未改。
+- 實際驗證：5檔Node單元／必要回歸、新瀏覽器圖庫suite（真資料＋私人備份、空geo／保留geo／實際還原UI、版本快取、離線／404／逾時／壞JSON/schema/hash、刪除／跨頁競態、cache quota／真交易abort與重試）、既有code_kml／selected_task_map／parcel_add／admin_basemap／manual_delete及Node文件匯入瀏覽器共7組瀏覽器套件通過。圖庫suite頁面錯誤0；JS語法及diff檢查通過。完整命令、測量機器、結果、失敗原因及A01–A18範圍見[驗證紀錄](verification/online-parcel-catalog.json)，不稱全套或全部驗收完成。
+- 固定957案集合首次411請求／27111526 bytes／本機loopback約2–3秒，最多4並行；同版重開1請求／243987 bytes。正式build16.648秒、重跑17.731秒、冷讀盤點91.632秒，非網路速度承諾或效能門檻。
+- 開發失敗保留：新module括號、測試server charset／路徑與等待競態均已修；Windows套件／暫存路徑／cp950、舊Playwright關閉錯誤及HTTP日誌阻塞造成的首輪失敗，改用本機忽略的Python3.12依賴與安靜伺服器後重跑。部分並行首輪有DocumentTaskCore暫時未定義，獨立重跑無誤，根因未證明；未隱藏assert。真IDB abort測試抓到重複abort已完成交易的例外，已防護並以零pageerror重驗。
+- 未採全KML全載、後端、登入、寫入憑證、全圖庫發現場、來源原檔上Git或自動取代人工範圍。同步[規格R-29](SPECIFICATION.md)、[ADR-0023](adr/0023-online-parcel-catalog.md)、[圖庫操作與發布](land-geometry.md)。備份還原保留獨立快取／照片，geo可重新補抓；舊hash檔不自動清理。
+- 待辦／限制：A08尚未逐一用每種匯入UI隔離驗證新自動載入時序，A15未實際逐一下載全部六入口的新包；既有對應回歸及共用程式通過。未實機、WebKit、真公網速度、獨立GIS核界；2無效來源地物及16缺漏任務需後續補資料，禁止猜配。來源公開授權文件尚未提供。未推送、合併或部署，A18待取得發布授權後核對Pages來源commit、新索引與真任務抽樣；P0原生多頁GPS未解等歷史限制保留。
+
+
 ## 最新修正：管理頁可逐筆刪除匯入任務（2026-11-26，Asia/Taipei）
 
 - 開工核對：工作目錄乾淨，重新fetch main為`ddad59222b17e435dd0f2c070524a56cf20b8639`，保留11/26最新公開資料。從origin/main建立`fix/delete-imported-tasks`，PR直接對main；使用者「繼續」後核對保留同一工作目錄變更，未重做或覆蓋其他改動。

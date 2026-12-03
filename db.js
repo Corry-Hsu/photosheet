@@ -4,16 +4,24 @@
     async open() {
       if (!db)
         db = await new Promise((yes, no) => {
-          let r = indexedDB.open("photosheet-static-v1", 2);
+          let r = indexedDB.open("photosheet-static-v1", 3), blocked = false;
+          r.onblocked = () => {
+            blocked = true;
+            no(Error("請關閉其他舊版派工分頁後重新載入，以升級地籍快取"));
+          };
           r.onupgradeneeded = () => {
-            for (const n of ["state", "geo", "photos"])
+            for (const n of ["state", "geo", "photos", "geometryCache"])
               if (!r.result.objectStoreNames.contains(n))
                 r.result.createObjectStore(n, { keyPath: "id" });
             const photos = r.transaction.objectStore("photos");
             if (!photos.indexNames.contains("personTask"))
               photos.createIndex("personTask", ["person", "taskId"]);
           };
-          r.onsuccess = () => yes(r.result);
+          r.onsuccess = () => {
+            if (blocked) { r.result.close(); return; }
+            r.result.onversionchange = () => { r.result.close(); db = null; };
+            yes(r.result);
+          };
           r.onerror = () => no(r.error);
         });
       return db;
@@ -83,6 +91,34 @@
         t.oncomplete = yes;
         t.onerror = () => no(t.error);
         t.onabort = () => no(t.error || Error("地籍儲存失敗"));
+      });
+    },
+    async appendCatalogGeometry(expectedState, expectedGeo, additions, valid, conflictRecord) {
+      const d = await this.open();
+      return new Promise((yes, no) => {
+        const t = d.transaction(["state", "geo", "geometryCache"], "readwrite");
+        const sr = t.objectStore("state").get("manager"), gr = t.objectStore("geo").getAll();
+        let result, failure;
+        const check = () => {
+          if (sr.readyState !== "done" || gr.readyState !== "done") return;
+          try {
+            const rows = new Map(gr.result.map(r => [r.id, r])), meta = rows.get("catalogue");
+            let current = [];
+            if (meta?.features) current = meta.features;
+            else for (let i=0;i<(meta?.chunks||0);i++) {
+              if (!rows.has("chunk-"+i)) throw Error("地籍索引缺片");
+              current.push(...rows.get("chunk-"+i).features);
+            }
+            if (!valid() || JSON.stringify(sr.result) !== JSON.stringify(expectedState) || JSON.stringify(current) !== JSON.stringify(expectedGeo)) throw Error("資料已變更，請重試取得範圍");
+            result = additions;
+            this.writeGeo(t, {features:result, counts:meta?.counts});
+            if (conflictRecord) t.objectStore("geometryCache").put(conflictRecord);
+          } catch(e) {failure=e;try {t.abort();} catch (_) { /* Already aborted. */ }}
+        };
+        sr.onsuccess=check;gr.onsuccess=check;
+        t.oncomplete=()=>yes(result);
+        t.onerror=()=>no(failure||t.error||Error("圖庫儲存失敗"));
+        t.onabort=()=>no(failure||t.error||Error("圖庫儲存取消"));
       });
     },
     async getGeo() {

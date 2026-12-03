@@ -14,7 +14,7 @@ document=copy.deepcopy(excel);document.update(id='document:duplicate',source='cw
 state=dict(id='manager',schemaVersion=1,people=[dict(id='p1',name='我自己'),dict(id='p2',name='人員二'),dict(id='p3',name='人員三')],tasks=manuals+[excel,document],settings={},sectionReference=[])
 feature=dict(id='0582:1',code='0582',lot='1',lands=excel['parcels'],polygons=[[[[120.5,22.5],[120.501,22.5],[120.501,22.501],[120.5,22.5]]]],bbox=[120.5,22.5,120.501,22.501])
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
- browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);ctx=browser.new_context(viewport=dict(width=390,height=844),is_mobile=True,accept_downloads=True);writes=[]
+ browser=p.chromium.launch(executable_path=os.getenv('PHOTOSHEET_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox']);ctx=browser.new_context(viewport=dict(width=390,height=844),is_mobile=True,accept_downloads=True);writes=[]
  for host in ['tile.openstreetmap.org','wmts.nlsc.gov.tw','storage.geodac.tw']:ctx.route('https://'+host+'/**',lambda r:r.abort())
  ctx.on('request',lambda r:writes.append(r.method) if r.method not in ['GET','HEAD'] else None)
  pg=ctx.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.clock.set_fixed_time(datetime(2026,11,14,tzinfo=timezone.utc));pg.goto(BASE);pg.wait_for_function('window.PSApp&&PSApp.map')

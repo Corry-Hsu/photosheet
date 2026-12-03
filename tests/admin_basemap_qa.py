@@ -12,7 +12,7 @@ task=dict(id='map-test',type='雜草垃圾',caseNo='MAP',serial='MAP',district='
 feature=dict(id='0582/1',code='0582',lot='1',lands=task['parcels'],polygons=[[[[lng-.0005,lat-.0005],[lng+.0005,lat-.0005],[lng+.0005,lat+.0005],[lng-.0005,lat-.0005]]]],bbox=[lng-.0005,lat-.0005,lng+.0005,lat+.0005])
 state=dict(id='manager',schemaVersion=1,people=[dict(id='p1',name='我自己'),dict(id='p2',name='人員二'),dict(id='p3',name='人員三')],tasks=[task],settings={},sectionReference=[])
 with sync_playwright() as p:
- browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);ctx=browser.new_context(viewport=dict(width=1440,height=960));requests=[];writes=[];fail={'uav':False,'national':False};errors=[]
+ browser=p.chromium.launch(executable_path=os.getenv('PHOTOSHEET_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox']);ctx=browser.new_context(viewport=dict(width=1440,height=960));requests=[];writes=[];fail={'uav':False,'national':False};errors=[]
  def image_route(r):
   requests.append(r.request.url);bad=fail['uav'] if 'storage.geodac.tw' in r.request.url else fail['national'] if 'wmts.nlsc.gov.tw' in r.request.url else False
   r.fulfill(status=503,body='unavailable') if bad else r.fulfill(status=200,content_type='image/jpeg',body=tile)

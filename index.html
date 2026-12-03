@@ -62,6 +62,7 @@
           </div>
         </details>
         <div id="geo-summary" class="status-bar">尚未匯入地籍資料</div>
+        <div class="status-bar"><span id="geometry-status" role="status"></span> <button id="retry-geometry" type="button">重試線上範圍</button></div>
         <div id="progress" hidden></div>
         <button id="cancel-geo" hidden>取消地籍匯入</button>
       </section>
@@ -191,7 +192,9 @@
     <script src="admin-monthly-stats.js?v=20261120-month1"></script>
     <script src="document-task-core.js?v=20261123-bridge1"></script>
     <script src="document-task-import.js?v=20261123-bridge1"></script>
-    <script src="app.js?v=delete-imported-tasks1"></script>
+    <script src="parcel-geometry-core.js?v=20261203-1"></script>
+    <script src="parcel-geometry.js?v=20261203-1"></script>
+    <script src="app.js?v=20261203-geometry1"></script>
   </body>
 </html>
 

@@ -1,5 +1,7 @@
 # ADR-0005：精簡 XML 面積資料與精確加總
 
+2026-12-03補充：[ADR-0023](0023-online-parcel-catalog.md)新增獨立幾何圖庫；本決策的登記面積來源、精確加總與明確套用流程不變。
+
 - 狀態：已採用（本次回溯整理；原始實作時間見PR）。
 - 整理日：2026-11-20；核對基準：8258a42。
 - 證據與範圍：[PR #32](https://github.com/Corry-Hsu/photosheet/pull/32)、[#33](https://github.com/Corry-Hsu/photosheet/pull/33)；[操作](../land-area.md)、[land-area-core.js](../../land-area-core.js)、[轉換器](../../tools/build_land_area_catalog.py)。
