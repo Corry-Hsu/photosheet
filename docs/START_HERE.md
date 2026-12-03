@@ -1,5 +1,7 @@
 # 新對話接力指令
 
+2026-12-03本機接續為`codex/online-parcel-catalog`線上地籍圖庫，尚未推送或部署。先讀HANDOFF最新節及ADR-0023；私人備份與缺漏明細只留原路徑／忽略的.local，不能提交。A08／A15的驗收範圍及待發布A18見verification/online-parcel-catalog.json。
+
 請在 photosheet 的乾淨 checkout 貼上以下內容。不要把整段歷史聊天、私人管理備份或大量試錯日誌當起始上下文。
 
 ```text

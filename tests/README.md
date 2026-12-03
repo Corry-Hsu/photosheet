@@ -2,6 +2,10 @@
 
 現行規格見 [SPECIFICATION](../docs/SPECIFICATION.md)，本次commit／真實成功與失敗見 [HANDOFF](../docs/HANDOFF.md)，可讀取的結果為 [2026-11-20 baseline](../docs/verification/2026-11-20-baseline.json)。**歷史基準16/18，另2組失敗；P0接續修復兩組並執行必要回歸共4組通過，未重跑全套18組，不能合稱全套綠燈。** 詳見 [P0紀錄](../docs/verification/2026-11-20-p0.json)與[ADR-0014](../docs/adr/0014-clock-consistent-browser-gps-fixtures.md)。
 
+## 線上地籍範圍圖庫
+
+單元：`node --test tests/parcel-geometry.test.cjs`；瀏覽器：`node tests/parcel-geometry-browser.test.cjs`；全圖庫白名單／hash／重跑比較：`node tools/check-parcel-catalog.cjs data/land-geometry`（第二參數可指定另一份輸出）。可用PHOTOSHEET_PRIVATE_BACKUP指定唯讀私人備份，結果僅存.local。Node測試使用PHOTOSHEET_TEST_NODE_MODULES指定Playwright位置；既有Python回歸以PHOTOSHEET_CHROMIUM指定瀏覽器，Windows設定PYTHONUTF8=1。見[操作](../docs/land-geometry.md)及[驗證](../docs/verification/online-parcel-catalog.json)，私人資料與evidence不提交。
+
 ## 各來源任務刪除
 
 在網站根目錄啟動8820伺服器後：

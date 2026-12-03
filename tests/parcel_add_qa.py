@@ -9,7 +9,7 @@ state=dict(id='manager',schemaVersion=1,people=[dict(id='p1',name='我自己'),d
 def feature(code,lot):return dict(id=code+'/'+lot,code=code,lot=lot,lands=[],polygons=[[[[120.5,22.5],[120.51,22.5],[120.51,22.51],[120.5,22.5]]]],bbox=[120.5,22.5,120.51,22.51])
 geo=dict(id='catalogue',features=[feature('0582','326'),feature('0582','341-3'),feature('0583','100')],counts=dict(kml=1,xml=0,vertices=12))
 with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
- b=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);c=b.new_context(viewport=dict(width=390,height=844),is_mobile=True,accept_downloads=True)
+ b=p.chromium.launch(executable_path=os.getenv('PHOTOSHEET_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox']);c=b.new_context(viewport=dict(width=390,height=844),is_mobile=True,accept_downloads=True)
  for host in ['tile.openstreetmap.org','wmts.nlsc.gov.tw']:c.route('https://'+host+'/**',lambda r:r.abort())
  pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.clock.set_fixed_time(datetime(2026,11,11,tzinfo=timezone.utc));pg.goto(BASE);pg.wait_for_function('window.PSApp&&PSApp.map')
  original['parcelChoices']=pg.evaluate('t=>({[PSCore.key(t.parcels[0])]:"0582/326"})',original)

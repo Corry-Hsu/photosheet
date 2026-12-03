@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "baseline": "7c582dc0d0d294581d31b6ccea6361d8c0f048a8",
+  "branch": "codex/online-parcel-catalog",
+  "deliveryCommit": "git log -1 -- docs/verification/online-parcel-catalog.json",
+  "deployment": "not requested; not pushed, merged or deployed",
+  "environment": {
+    "node": "v24.22.3",
+    "os": "10.0.19045",
+    "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+    "logicalCpus": 12,
+    "memoryBytes": 17126526976,
+    "browser": "local Microsoft Edge, headless; isolated contexts",
+    "python": "bundled Python 3.12 + local ignored Playwright dependencies"
+  },
+  "inventory": {
+    "files": 5306,
+    "kmlFiles": 5306,
+    "inputBytes": 172482322,
+    "placemarks": 205294,
+    "parsed": 205292,
+    "uniqueParcels": 185135,
+    "fragments": 204705,
+    "duplicateFragments": 587,
+    "multipleFragmentKeys": 14211,
+    "invalidOrMissing": 2,
+    "sensitiveFiles": 0,
+    "fields": {
+      "SECTNO": 205294,
+      "PARCELNO": 205294
+    },
+    "sourceHashesUnchanged": true,
+    "errors": 0,
+    "warnings": 4,
+    "outputBytes": 119485141,
+    "indexBytes": 243987,
+    "maxChunkBytes": 957756,
+    "artifacts": 1780,
+    "sections": 890,
+    "holes": 3821,
+    "version": "3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d",
+    "buildMs": 16648,
+    "reproBuildMs": 17731,
+    "coldInventoryMs": 91632
+  },
+  "backupCoverage": {
+    "tasks": 957,
+    "parcelEntries": 1767,
+    "uniqueRequestedParcels": 644,
+    "missingRequestedParcels": 13,
+    "requestedSections": 206,
+    "catalogFeatures": 631,
+    "existingFeatures": 4831,
+    "addedFeatures": 491,
+    "conflictingKeys": 0,
+    "completeTasks": 941,
+    "partialTasks": 7,
+    "noMatchTasks": 9,
+    "ambiguousTasks": 0
+  },
+  "browser": {
+    "synthetic": [
+      "new content version fetches new artifacts and retains prior local geometry",
+      "lazy 3 requests, persistent hash cache, protected task fields, holes/parts, quota rollback/retry, local conflict retention",
+      "404, offline, malformed JSON/schema and corrupt hash preserve geo",
+      "delete during fetch cancels stale result",
+      "other-tab state compare-and-swap rejection",
+      "cache quota failure/retry and actual IDB abort preserve geo/photos/conflict metadata",
+      "fetch timeout retains existing store"
+    ],
+    "realData": {
+      "emptyGeo": {
+        "requests": 411,
+        "bytes": 27111526,
+        "timeMs": 1976,
+        "maxActive": 4,
+        "features": 631,
+        "reloadRequests": 1,
+        "reloadBytes": 243987,
+        "version": "3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d",
+        "protectedStateUnchanged": true
+      },
+      "existingBackup": {
+        "requests": 411,
+        "bytes": 27111526,
+        "timeMs": 2353,
+        "maxActive": 4,
+        "features": 5322,
+        "reloadRequests": 1,
+        "reloadBytes": 243987,
+        "version": "3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d",
+        "protectedStateUnchanged": true,
+        "actualRestoreUiPreservesPhotosAndState": true,
+        "manualKmlConflictPreservesExistingOnlineGeometry": true
+      }
+    },
+    "pageErrors": []
+  },
+  "checks": [
+    {
+      "command": "node --test tests/parcel-geometry.test.cjs tests/core.test.cjs tests/land-area.test.cjs tests/dispatch-plan.test.cjs tests/document-task-core.test.cjs",
+      "result": "PASS; 5 files, core legacy 21 checks + node runner 24 tests (includes legacy file wrappers)"
+    },
+    {
+      "command": "node tools/build-parcel-catalog.cjs --input <readonly KML folder> --output data/land-geometry --county <explicit county> --reference data/land-area/catalog.json --report .local/kml-build.json",
+      "result": "PASS; dry-run, actual build and independent second output; no original input edits"
+    },
+    {
+      "command": "node tools/check-parcel-catalog.cjs data/land-geometry .local/geometry-repro",
+      "result": "PASS; every artifact hash/bytes/whitelist, complete index membership and byte-for-byte reproducibility"
+    },
+    {
+      "command": "PHOTOSHEET_PRIVATE_BACKUP=<private readonly backup> node tests/parcel-geometry-browser.test.cjs",
+      "result": "PASS; real output + real backup; independent empty geo/existing geo; actual restore UI; injected network/cache/transaction/race failures; no page errors"
+    },
+    {
+      "command": "python tests/code_kml_qa.py",
+      "result": "PASS; existing manual KML + Excel exact matching and person export"
+    },
+    {
+      "command": "python tests/selected_task_map_qa.py",
+      "result": "PASS; existing single/multi-selection maps, holes, navigation, responsive and field isolation"
+    },
+    {
+      "command": "python tests/parcel_add_qa.py",
+      "result": "PASS; parcel changes, atomic failure/retry, person/vendor subsets"
+    },
+    {
+      "command": "python tests/admin_basemap_qa.py",
+      "result": "PASS; basemap changes, navigation/state preservation and fallback"
+    },
+    {
+      "command": "python tests/manual_delete_qa.py",
+      "result": "PASS; task deletion, rollback, photos/shared geo retention"
+    },
+    {
+      "command": "node tests/document-task-import-browser.test.cjs",
+      "result": "PASS; actual document import/merge, protected fields, concurrency, rollback and vendor publication"
+    },
+    {
+      "command": "node --check <changed runtime/tool JS>; git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test tests/parcel-geometry.test.cjs",
+      "result": "PASS after final Windows canonical path/report-output protections"
+    },
+    {
+      "command": "python tests/code_kml_qa.py",
+      "result": "PASS after manual KML/online same-key preservation change"
+    },
+    {
+      "command": "git cat-file --batch for every staged data/land-geometry blob; git check-attr eol",
+      "result": "PASS; all 1781 staged blobs equal validated working bytes, all hash filenames match, eol=lf; no private/raw/dispatch files staged"
+    }
+  ],
+  "pythonTestEnvironment": {
+    "url": "http://127.0.0.1:8825/",
+    "PYTHONUTF8": "1",
+    "PYTHONPATH": ".local/pydeps312",
+    "PHOTOSHEET_CHROMIUM": "existing Edge executable; no browser install",
+    "specificUrlOverrides": [
+      "PHOTOSHEET_TEST_URL",
+      "PARCEL_TEST_URL",
+      "ADMIN_MAP_TEST_URL",
+      "DELETE_TEST_URL"
+    ]
+  },
+  "protection": {
+    "backupFileHashUnchanged": true,
+    "sixPublicDispatchFilesHashUnchanged": true,
+    "originalKmlReadOnly": true,
+    "originalXmlNotModifiedOrPublished": true,
+    "noPrivateReportsTracked": true
+  },
+  "acceptance": {
+    "A01": "PASS real input hashes/counts and invalid fixture errors",
+    "A02": "PASS complete real public output byte comparison",
+    "A03": "PASS synthetic normalization/county/ambiguity plus real catalog",
+    "A04": "PASS shared parser and full geometry validation; synthetic holes/parts; real holes preserved; no independent survey verification",
+    "A05": "PASS real 957-task backup with empty geo; 631 catalog parcels",
+    "A06": "PASS 411 lazy requests / max 4; no full county download",
+    "A07": "PASS shared matching unit + selected map regression",
+    "A08": "PARTIAL: startup and actual restore auto-fill tested; existing Excel/manual/parcel/document workflows pass, shared render hook inspected; automatic-fill timing not separately driven through every import UI",
+    "A09": "PASS persistent cache reload, new version hash artifacts, retained immutable old files",
+    "A10": "PASS injected offline/404/timeout/malformed JSON/schema/hash failure",
+    "A11": "PASS actual state and local ID preservation + synthetic geometry conflict; no auto replacement UI",
+    "A12": "PASS delete during fetch and another-tab state CAS; rapid sequences not exhaustively stress tested",
+    "A13": "PASS injected cache quota and actual transaction abort/retry; photo and geo/meta rollback; v2 upgrade exercised",
+    "A14": "PASS existing map regression + 320/390/1440 widths; not physical devices",
+    "A15": "PASS existing person/vendor exports and dispatch unit validation of six current packets; no all-six actual new UI download sweep",
+    "A16": "PASS post-startup task JSON unchanged, real local features prefix identical, backup/six dispatch SHA unchanged",
+    "A17": "PASS all output whitelist/hash/path checks; source license documentation not supplied; no deployment authorization",
+    "A18": "NOT RUN: deployment not authorized"
+  },
+  "developmentFailures": [
+    "First new module had a missing parenthesis, fixed before passing syntax/unit checks.",
+    "Browser harness lacked UTF-8 response charset and used a markdown download route, fixed test server.",
+    "Test cache-reset fixture initially did not reset stored geo; CAS correctly rejected it. Fixture now resets both.",
+    "First browser completion wait raced the 150ms scheduler; now waits for catalog response before completion.",
+    "Existing Linux /tmp paths and missing browser env override blocked Windows suites; made targeted portable changes, no assertions removed.",
+    "System Python 3.8 could only install old Playwright; close errors and cp950 reads occurred. Bundled Python 3.12/current local packages plus UTF-8 used for final runs.",
+    "Local verbose HTTP server log pipe blocked requests; quiet server used for final runs.",
+    "Concurrent early regression runs reported an intermittent missing DocumentTaskCore and one empty page-error assertion; isolated final runs passed without suppressing errors. Exact transient cause not proven.",
+    "Actual IDB abort injection exposed a redundant abort throwing after transaction finished; guarded second abort, final suite asserts zero page errors."
+  ],
+  "limitations": [
+    "2 invalid source Placemarks omitted; original files untouched",
+    "16 backup tasks still partial/unmatched; exact details only in ignored private local report",
+    "No physical mobile/WebKit, public network performance, GIS survey verification or Pages deployment",
+    "First timings are local loopback measurements, not performance thresholds",
+    "Original KML/XML/backup, detailed paths, source hashes and private case details excluded from Git"
+  ],
+  "finalNotes": [
+    "Manual KML imports also preserve existing online same-key IDs/shapes instead of creating duplicate matches; tested with actual import UI.",
+    "Converter rejects source/output/report overlap using real paths and Windows case folding.",
+    "Generated geometry JSON uses .gitattributes text eol=lf so Git Windows checkout preserves content hashes."
+  ]
+}

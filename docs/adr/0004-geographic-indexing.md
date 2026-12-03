@@ -1,5 +1,7 @@
 # ADR-0004：KML／XML 精確鍵、背景匯入與分片
 
+2026-12-03補充：[ADR-0023](0023-online-parcel-catalog.md)擴充管理端來源為受控靜態圖庫；任意KML NetworkLink不自動讀取，原精確配對、幾何與現場子集規則保留。
+
 - 狀態：已採用（本次回溯整理；原始實作時間見PR）。
 - 整理日：2026-11-20；核對基準：8258a42。
 - 證據與範圍：[PR #1](https://github.com/Corry-Hsu/photosheet/pull/1)、[#4](https://github.com/Corry-Hsu/photosheet/pull/4)；[core.js](../../core.js)、[geo-worker.js](../../geo-worker.js)、[db.js](../../db.js)。

@@ -1,0 +1,7 @@
+evidence/
+.local/
+__pycache__/
+*.kml
+*.kmz
+*.xml
+管理備份*.json
