@@ -1,0 +1,33 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+global.sax=require('../vendor/sax.js');
+const C=require('../core.js'),G=require('../parcel-geometry-core.js'),{build}=require('../tools/build-parcel-catalog.cjs');
+const ring=[[120,22],[120.01,22],[120.01,22.01],[120,22]];
+const shape=(rings=[ring])=>'<Polygon>'+rings.map((r,i)=>'<'+(i?'inner':'outer')+'BoundaryIs><LinearRing><coordinates>'+r.map(p=>p.join(',')).join(' ')+'</coordinates></LinearRing></'+(i?'inner':'outer')+'BoundaryIs>').join('')+'</Polygon>';
+const mark=(name,poly=shape())=>'<Placemark><name>'+name+'</name><description>PRIVATE_OWNER token secret</description>'+poly+'</Placemark>';
+test('converter is reproducible, readonly, white-listed; holes, parts, codes and duplicate fragments survive',()=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'parcel-測試 ')),input=path.join(root,'原始');fs.mkdirSync(input);
+  const raw='<kml>'+mark('0582/1198',shape([ring,ring])+shape())+mark('0582/1198')+mark('0001/0001-0002')+'</kml>';
+  fs.writeFileSync(path.join(input,'a.kml'),raw);
+  const opts={input,output:path.join(root,'out'),county:'屏東縣'};
+  const a=build({...opts,dryRun:true}),b=build(opts),c=build(opts);
+  assert.equal(a.version,b.version);assert.equal(b.version,c.version);assert.equal(b.uniqueParcels,2);assert.equal(b.duplicateFragments,1);assert.equal(b.fragments,3);assert.equal(b.sensitiveFiles,1);assert(b.sourceHashes.every(s=>s.unchanged));assert.equal(fs.readFileSync(path.join(input,'a.kml'),'utf8'),raw);
+  const contents=fs.readdirSync(opts.output).map(f=>fs.readFileSync(path.join(opts.output,f),'utf8')).join('');assert(!/PRIVATE_OWNER|secret|description|source|lands/.test(contents));assert(contents.includes('1-2'));
+  const cat=JSON.parse(fs.readFileSync(path.join(opts.output,'catalog.json')));assert.equal(cat.sections.length,2);
+  const f=[...fs.readdirSync(opts.output)].map(n=>JSON.parse(fs.readFileSync(path.join(opts.output,n)))).find(v=>v.features?.[0]?.lot==='1198').features[0];assert.equal(f.polygons.length,2);assert.equal(f.polygons[0].length+f.polygons[1].length,3);
+  fs.writeFileSync(path.join(input,'bad.kml'),'<!DOCTYPE kml><kml/>');const bad=build({...opts,output:path.join(root,'bad-out')});assert(bad.errors.length);assert(!fs.existsSync(path.join(root,'bad-out')));
+  assert.throws(()=>build({...opts,output:input}));
+  assert.throws(()=>build({...opts,report:path.join(input,'private.json')}));
+  assert.throws(()=>build({...opts,report:path.join(opts.output,'private.json')}));
+  if(process.platform==='win32')assert.throws(()=>build({...opts,output:input.toUpperCase()}));
+});
+test('county isolation, authoritative ambiguity and conflicting local geometry are protected',()=>{
+  const p={county:'屏東縣',district:'東港鎮',section:'關帝段',lot:'1198'},t={parcels:[p],navigation:{point:[120,22]},parcelChoices:{x:'local'},unknown:42};
+  const s={county:'屏東縣',district:p.district,section:p.section,code:'0582'};
+  assert.equal(G.requests([t],[s]).length,1);assert.equal(G.requests([t],[s,{...s,code:'0583'}]).length,0);assert.equal(G.requests([{...t,parcels:[{...p,county:'台中市'}]}],[s]).length,0);
+  assert.equal(G.requests([{...t,parcels:[{...p,sectionCode:'0583'}]}],[s,{...s,section:'別段',code:'0583'}]).length,0);
+  const f=G.feature({county:'屏東縣',code:'0582',lot:'1198',polygons:[[ring]]},'屏東縣','0582'),old={...f,id:'local',polygons:[[ring,ring]]};
+  const before=JSON.stringify(t),m=G.merge([old],[f],'v1');assert.equal(m.conflicts.length,1);assert.equal(m.features[0],old);assert.equal(before,JSON.stringify(t));
+  const other={...f,county:'台中市',id:'other'};assert.equal(G.merge([old],[other],'v1').features.length,2);
+  assert.throws(()=>G.geometry([[[[999999,1],[2,2],[3,3],[999999,1]]]]));assert.throws(()=>G.descriptor({file:'../private',hash:'a'.repeat(64),bytes:1}));
+});

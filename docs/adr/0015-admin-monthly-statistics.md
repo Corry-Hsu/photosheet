@@ -1,5 +1,7 @@
 # ADR-0015：管理頁依成果月份統計案件與地號
 
+2026-12-08：管理頁月統計已由[ADR-0024](0024-remove-manager-monthly-statistics.md)取代並移除；以下保留歷史決策。
+
 - 狀態：已採用；呈現方式局部由[ADR-0016](0016-compact-manager-layout.md)取代，統計口徑與更新邏輯保留。
 - 日期：2026-11-20（Asia/Taipei）。
 - 起點：`7a1b75c0bd50e4b4292f1f618f19812cb06a2fbf`（PR #48 尚未合併；主線仍為 `2d0b13c`）。

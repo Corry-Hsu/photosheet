@@ -2,6 +2,42 @@
 
 現行規格見 [SPECIFICATION](../docs/SPECIFICATION.md)，本次commit／真實成功與失敗見 [HANDOFF](../docs/HANDOFF.md)，可讀取的結果為 [2026-11-20 baseline](../docs/verification/2026-11-20-baseline.json)。**歷史基準16/18，另2組失敗；P0接續修復兩組並執行必要回歸共4組通過，未重跑全套18組，不能合稱全套綠燈。** 詳見 [P0紀錄](../docs/verification/2026-11-20-p0.json)與[ADR-0014](../docs/adr/0014-clock-consistent-browser-gps-fixtures.md)。
 
+## 線上地籍範圍圖庫
+
+單元：`node --test tests/parcel-geometry.test.cjs`；瀏覽器：`node tests/parcel-geometry-browser.test.cjs`；全圖庫白名單／hash／重跑比較：`node tools/check-parcel-catalog.cjs data/land-geometry`（第二參數可指定另一份輸出）。可用PHOTOSHEET_PRIVATE_BACKUP指定唯讀私人備份，結果僅存.local。Node測試使用PHOTOSHEET_TEST_NODE_MODULES指定Playwright位置；既有Python回歸以PHOTOSHEET_CHROMIUM指定瀏覽器，Windows設定PYTHONUTF8=1。見[操作](../docs/land-geometry.md)及[驗證](../docs/verification/online-parcel-catalog.json)，私人資料與evidence不提交。
+
+## 文件來源整合（PR #57）
+
+現行管理頁無Excel匯入，文件JSON／手動建案為主。`document-task-import-browser.test.cjs`驗無Excel入口、JSON合併與保護、真XLSX下載、管理備份features／landArea及原發布。`code_kml_qa.py`／`auto_dispatch_qa.py`改用文件JSON匯入；新案不自動指派，再按自動分派驗既有規則。`admin_compact_qa.py`驗10個管理工具及月統計移除。`browser_qa.py`／`performance_qa.py`保留歷史Excel UI情境，已不屬現行管理頁驗收，不可用它們要求還原Excel入口。舊parser的core測試仍保留。
+
+## 各來源任務刪除
+
+在網站根目錄啟動8820伺服器後：
+
+```sh
+DELETE_TEST_URL=http://127.0.0.1:8820/ python tests/manual_delete_qa.py
+PHOTOSHEET_TEST_URL=http://127.0.0.1:8820/ python tests/selected_task_map_qa.py
+PHOTOSHEET_CHROMIUM=/usr/bin/chromium node tests/document-task-import-browser.test.cjs
+```
+
+manual_delete沿用歷史檔名，現為各來源管理刪除：同地號／不同ID／期限的文件與Excel案由使用者逐筆確認，取消、寫入失敗重試、空案號、重複／不存在ID、分頁／選取／地圖與照片地籍保護、人員／廠商無刪除。原「Excel不可刪」斷言依ADR-0022取代，未移除資料保護。合成資料不代表已替使用者清理真案，來源檔再次匯入仍可能再出現。結果見[驗證紀錄](../docs/verification/delete-imported-tasks.json)。
+
+## 管理多選KML總覽
+
+網站根目錄啟動8819本機伺服器：
+
+```sh
+PHOTOSHEET_TEST_URL=http://127.0.0.1:8819/ python tests/selected_task_map_qa.py
+DELETE_TEST_URL=http://127.0.0.1:8819/ python tests/manual_delete_qa.py
+ADMIN_MAP_TEST_URL=http://127.0.0.1:8819/ python tests/admin_basemap_qa.py
+PHOTOSHEET_TEST_URL=http://127.0.0.1:8819/ python tests/admin_scope_completion_qa.py
+HISTORY_TEST_URL=http://127.0.0.1:8819/ python tests/admin_history_qa.py
+PARCEL_TEST_URL=http://127.0.0.1:8819/ python tests/parcel_add_qa.py
+PHOTOSHEET_CHROMIUM=/usr/bin/chromium node tests/document-task-import-browser.test.cjs
+```
+
+新suite使用26件合成案，直接檢查Leaflet geometry／圖層、WGS84 bounds、孔洞、多區塊、共用去重、跨頁及篩選後保留的選取集合、缺漏／歧義、手機切頁籤與導航／照片保護。合成底圖與截圖不代表實際圖資可用性。Node文件匯入suite可用PHOTOSHEET_CHROMIUM指定瀏覽器；未設定時沿用原預設。結果見[選取總覽驗證](../docs/verification/selected-task-map-overview.json)。
+
 ## 僅檔案分享
 
 8817根目錄本機網站：
@@ -44,24 +80,16 @@ PHOTOSHEET_TEST_URL=http://127.0.0.1:8815/ python tests/field_photo_flow_qa.py
 
 ```sh
 PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_compact_qa.py
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_monthly_stats_qa.py
 PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_scope_completion_qa.py
 DELETE_TEST_URL=http://127.0.0.1:8814/ python tests/manual_delete_qa.py
 ADMIN_MAP_TEST_URL=http://127.0.0.1:8814/ python tests/admin_basemap_qa.py
 ```
 
-新suite以12件合成任務量測第一列位置、統計高度、控制尺寸、功能可達性與320–1440px無溢出。`--baseline`只量測未調整版本，不執行新版門檻；前後JSON／截圖存`/tmp`，不提交。結果見[緊湊版驗證](../docs/verification/2026-11-20-compact-admin.json)。外部圖資使用合成或攔截，不能代表供應商可用性。
+新suite以12件合成任務量測第一列位置、工具全寬與月統計移除、控制尺寸、功能可達性與320–1440px無溢出。`--baseline`只量測未調整版本，不執行新版門檻；前後JSON／截圖存`/tmp`，不提交。結果見[緊湊版驗證](../docs/verification/2026-11-20-compact-admin.json)。外部圖資使用合成或攔截，不能代表供應商可用性。
 
-## 管理月統計（2026-11-20新增）
+## 已移除的管理月統計
 
-```sh
-node --test tests/core.test.cjs tests/admin-monthly-stats.test.cjs
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8813/ python tests/admin_monthly_stats_qa.py
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8813/ python tests/admin_scope_completion_qa.py
-HISTORY_TEST_URL=http://127.0.0.1:8813/ python tests/admin_history_qa.py
-```
-
-需先在網站根目錄啟動8813伺服器。新suite以虛構資料驗證72件／153筆範例、月份切換、完成／隱藏案件、篩選獨立、真實管理新增／改地號／改日期／刪除及失敗回復、重載、臺灣跨年、零資料、手機版面與人員頁隔離。截圖只存`/tmp`，非真實案件，未提交。實際結果見[月統計紀錄](../docs/verification/2026-11-20-monthly-stats.json)；沒有重跑全套或宣稱GPS未解問題消失。
+2026-12-08依ADR-0024移除管理月統計實作與專用單元／瀏覽器測試。歷史驗證仍在docs/verification/2026-11-20-monthly-stats.json；現行移除與版面驗證由admin_compact_qa.py執行。
 
 ## 環境與安全
 
@@ -124,7 +152,7 @@ python tests/land_area_converter_test.py
 | 前月搜尋、加回與再發布 | `admin_history_qa.py` | 跨年、閏月、回滾、本機備份；HISTORY_TEST_URL |
 | 鄉鎮自派／選擇發布 | `auto_dispatch_qa.py` | 11鄉鎮、p3保留、舊案保護 |
 | 手動任務＋廠商綜合 | `vendor_manual_qa.py` | P0合成定位通過：GPS失敗零張／恢復重試一張；原生定位逾時仍另列 |
-| 只刪手動來源 | `manual_delete_qa.py` | 不把空號Excel誤刪；交易回復；DELETE_TEST_URL |
+| 管理各來源逐筆刪除 | `manual_delete_qa.py` | 沿用歷史檔名；確認ID／來源、文件與Excel刪除、缺／重複ID拒絕、交易回復及現場隔離；DELETE_TEST_URL |
 | 修改／新增多地號 | `parcel_add_qa.py` | 來源追溯、空白／重複、跨段；PARCEL_TEST_URL |
 | 差異整理工作區 | `dispatch_tools_qa.py` | 攔截公開基準、欄位核准／刪除、草稿、競態；DISPATCH_TEST_URL |
 | 線上登記面積 | `land_areas_qa.py` | 真實精簡JSON＋合成管理案，含輸出；AREA_TEST_URL |

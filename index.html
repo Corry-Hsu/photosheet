@@ -10,8 +10,7 @@
     <link rel="stylesheet" href="dispatch-tools.css?v=20261111-dispatch1" />
     <link rel="stylesheet" href="land-areas.css?v=20261111-area1" />
     <link rel="stylesheet" href="admin-basemap.css?v=20261111-ortho1" />
-    <link rel="stylesheet" href="admin-monthly-stats.css?v=20261120-month1" />
-    <link rel="stylesheet" href="admin-compact.css?v=20261120-compact1" />
+    <link rel="stylesheet" href="admin-compact.css?v=20261208-document-source" />
   <link rel="stylesheet" href="document-task-import.css?v=20261123-bridge1" />
   </head>
   <body data-tab="list">
@@ -61,6 +60,7 @@
           </div>
         </details>
         <div id="geo-summary" class="status-bar">尚未匯入地籍資料</div>
+        <div class="status-bar"><span id="geometry-status" role="status"></span> <button id="retry-geometry" type="button">重試線上範圍</button></div>
         <div id="progress" hidden></div>
         <button id="cancel-geo" hidden>取消地籍匯入</button>
       </section>
@@ -70,15 +70,6 @@
         <p>
           照片只存於這台裝置，不會回傳。請下載備份；清除瀏覽器資料會移除暫存照片。
         </p>
-      </section>
-      <section class="panel monthly-stats" id="monthly-stats" aria-labelledby="monthly-stats-title">
-        <div class="monthly-stats-heading">
-          <h2 id="monthly-stats-title">每月統計</h2>
-          <label>成果月份<select aria-label="統計月份" id="statistics-month"></select></label>
-        </div>
-        <table aria-label="各類型案件件數與地號筆數" aria-live="polite">
-          <tbody></tbody>
-        </table>
       </section>
       </div>
       <section class="admin-list-controls" aria-label="任務篩選">
@@ -135,6 +126,7 @@
           </div>
           <div id="batch" class="batch" hidden>
             <strong id="selected-count"></strong
+            ><button id="batch-map">查看選取範圍</button
             ><button id="batch-assign">分派／日期</button
             ><button id="batch-complete">標記已完成</button
             ><button id="boards">輸出白板</button
@@ -185,10 +177,11 @@
     <script src="land-area-core.js?v=20261111-area1"></script>
     <script src="land-areas.js?v=20261111-area-codes1"></script>
     <script src="admin-basemap.js?v=20261111-ortho1"></script>
-    <script src="admin-monthly-stats.js?v=20261120-month1"></script>
     <script src="document-task-core.js?v=20261123-bridge1"></script>
     <script src="document-task-import.js?v=20261123-bridge1"></script>
-    <script src="app.js?v=20261123-document-tasks2"></script>
+    <script src="parcel-geometry-core.js?v=20261203-1"></script>
+    <script src="parcel-geometry.js?v=20261203-1"></script>
+    <script src="app.js?v=20261208-document-source"></script>
   </body>
 </html>
 

@@ -1,5 +1,61 @@
 # photosheet 交接紀錄
 
+## 整合PR #57：文件來源與地籍回傳（2026-12-08）
+
+- 使用者在授權直接部署月統計移除後，要求一併解決草稿PR #57。最新主線`6638f27ce020815da28212cbe01674ae1193c771`已含PR #61月統計移除及PR #60地籍圖庫；PR #57原頭為`6b9f8880a8101b68e663e611e259e794d7b4f4d5`。由原PR頭建立同名本機分支`codex/document-source-geo-return`，合併origin/main保留原兩筆提交，不重寫歷史。
+- 三個實際內容衝突：index.html資源版本、規格R-28、ADR索引編號。保留多選地圖R-28、圖庫R-29、ADR-0021至0024、完整月統計移除及最新公開data，草稿新增決策改編ADR-0025、文件來源規格改R-30。移除Excel入口／file input／excel.js／事件，保留ExcelJS文件輸出與舊parser檔、歷史任務ID、手動新增、備份／還原及派工。schema不變；實際下載備份檢查features與task.landArea保留。
+- 本輪實測：4檔Node單元／必要回歸通過；文件匯入瀏覽器（新增真XLSX下載／解壓內容與管理備份下載檢查）、緊湊管理、文件來源KML配對、人員／廠商發布、自動分派、圖庫瀏覽器共5支瀏覽器suite通過。自動分派改驗文件JSON新案未指派，再明確點自動分派，保留第三人、舊案鎖／完成與儲存失敗回復。320／390／844／1440px工具10鈕、無月統計、無溢出。完整命令與結果見verification/pr57-document-source-integration.json。
+- 開發中首輪兩支Python瀏覽器同時啟動，在人員篩選初始化等待逾時；診斷獨立頁options=5且document input存在。改用明確UTF-8 MIME的Node本機伺服器並序列重跑，兩支均過，無調寬timeout／移除assert；根因未證明，不將此寫成產品資料問題。
+- 本輪未讀私人來源，不改公開data、六個現場HTML、照片或備份格式，未修改CW015專案。原PR聲稱的CW015九組及跨兩專案測試為原作者歷史結果，本輪未重跑；不合併成今日全綠。舊browser_qa／performance_qa的Excel UI場景屬歷史，現行文件接收與效能證據依新來源suite，不恢復Excel入口迎合舊測試。未手機實機、WebKit、相機全套或外部圖資。
+- 月統計版本PR #61已合併，Pages [run 48037458762](https://github.com/Corry-Hsu/photosheet/actions/runs/48037458762) completed/success，來源6638f27。本輪PR #57將依使用者部署授權推送、轉ready並合併；最終合併及部署狀態以PR #57／其來源commit的Actions及線上版本檢查為準，完成前不聲稱新版已上線。交付提交以git log查本節。
+
+
+## 移除管理頁每月統計（2026-12-08，Asia/Taipei）
+
+- 使用者截圖圈選每月統計，表示功能已加入地籍文件產生器，要求管理頁移除。先讀AGENTS／規格／ADR／交接，工作目錄乾淨，fetch確認origin/main為`c785c1735f0326b67cd495453954e851f94ef1cc`；由此建立`codex/remove-manager-monthly-stats`。未改另一專案或據此宣稱其統計已驗收。
+- 移除管理HTML統計區塊、月份選單、專用JS／CSS及app掛接更新，刪除已無用途的專用測試。工具改全寬，更新管理CSS及app資源版本；任務清單摘要、搜尋／日期／類型／完成篩選、匯入文件、備份、地籍圖庫、派工與廠商入口保留。
+- 規格R-26／D17／D18同步，[ADR-0024](adr/0024-remove-manager-monthly-statistics.md)取代0015管理統計並局部取代0016並排；歷史ADR及驗證紀錄保留。
+- 實際執行既有admin_compact_qa.py，更新為驗證統計DOM／資源／模組不存在、11個管理按鈕及工具全寬；320／390／844／1440px無橫向溢出，手機控制44px、桌面36px，第一筆任務top為723／723／643／358px。篩選、日期展開、廠商入口、新增對話框、發布確認、刪除取消、地圖切換及導航入口可用，頁面錯誤0。node --check app.js及git diff --check通過。詳見verification/remove-manager-monthly-statistics.json。
+- 沒有資料遷移或state／geo／photos寫入改動，公開data與原始地籍檔／私人備份未變。截圖僅合成資料存系統暫存目錄，不提交。未跑全套、實機、WebKit或另一專案；尚未推送、合併或部署。交付commit查`git log -1 -- docs/verification/remove-manager-monthly-statistics.json`。
+
+
+## 本機接續：線上地籍範圍圖庫（2026-12-03，Asia/Taipei）
+
+- 在既有 `D:\MyGithub\photosheet` 接續，未clone。先讀外部交接包所有docs及本庫AGENTS／規格／ADR／交接；開工main工作目錄乾淨。fetch最初受網路沙箱阻擋，讀取授權後成功；HEAD及最新origin/main均為`7c582dc0d0d294581d31b6ccea6361d8c0f048a8`。建立`codex/online-parcel-catalog`，無使用者未提交改動需搬移。交付commit查`git log -1 -- docs/verification/online-parcel-catalog.json`。
+- 新增重用core.js的唯讀KML轉換器、白名單／hash／重跑驗證器、兩級按需圖庫、管理專用載入與IDB v3快取。管理render涵蓋啟動／匯入／手動／修改地號／文件交換／還原；最多4並行，hash校驗、20秒逾時、重試與過期取消。state／geo同交易比對後只追加需求geo；來源meta及衝突同交易寫入，不寫任務／照片或改導航、面積。既有本機同鍵原ID及人工選擇保留，不自動聯集或替換；多邊形順序不作假衝突。新版分頁升級阻擋有提示。
+- 真資料5306 KML／172482322 bytes；205294 Placemark、205292可解析、185135唯一地號、204705片段、3821孔洞；587重複片段、14211多片段鍵。2地物無效邊界排除，4提醒，0轉換錯誤。來源前後hash皆相同。輸出890段／1780 hash檔＋catalog，119485141 bytes；最大幾何分片957756 bytes，catalog243987 bytes；版本`3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d`。兩份實際輸出逐檔一致，全檔白名單、hash、索引引用及幾何檢查通過。XML無需重新匯出，未改來源、未公開原檔。
+- 使用者提供的私人備份唯讀核對：957案／1767地號列、原geo4831；空geo能從圖庫取631筆，保留備份則補491至5322筆。既有4831筆逐筆保留，任務JSON於啟動既有日期政策後到圖庫完成完全不變，2筆導航及2筆人工選擇保留。合併後941案完整、7案部分、9案無範圍，無歧義及實際形狀衝突。細節僅 `.local/backup-unmatched-private.json`；未複製備份到庫內，備份檔與六份公開派工JSON的SHA皆未改。
+- 實際驗證：5檔Node單元／必要回歸、新瀏覽器圖庫suite（真資料＋私人備份、空geo／保留geo／實際還原UI、版本快取、離線／404／逾時／壞JSON/schema/hash、刪除／跨頁競態、cache quota／真交易abort與重試）、既有code_kml／selected_task_map／parcel_add／admin_basemap／manual_delete及Node文件匯入瀏覽器共7組瀏覽器套件通過。圖庫suite頁面錯誤0；JS語法及diff檢查通過。完整命令、測量機器、結果、失敗原因及A01–A18範圍見[驗證紀錄](verification/online-parcel-catalog.json)，不稱全套或全部驗收完成。
+- 固定957案集合首次411請求／27111526 bytes／本機loopback約2–3秒，最多4並行；同版重開1請求／243987 bytes。正式build16.648秒、重跑17.731秒、冷讀盤點91.632秒，非網路速度承諾或效能門檻。
+- 開發失敗保留：新module括號、測試server charset／路徑與等待競態均已修；Windows套件／暫存路徑／cp950、舊Playwright關閉錯誤及HTTP日誌阻塞造成的首輪失敗，改用本機忽略的Python3.12依賴與安靜伺服器後重跑。部分並行首輪有DocumentTaskCore暫時未定義，獨立重跑無誤，根因未證明；未隱藏assert。真IDB abort測試抓到重複abort已完成交易的例外，已防護並以零pageerror重驗。
+- 未採全KML全載、後端、登入、寫入憑證、全圖庫發現場、來源原檔上Git或自動取代人工範圍。同步[規格R-29](SPECIFICATION.md)、[ADR-0023](adr/0023-online-parcel-catalog.md)、[圖庫操作與發布](land-geometry.md)。備份還原保留獨立快取／照片，geo可重新補抓；舊hash檔不自動清理。
+- 待辦／限制：A08尚未逐一用每種匯入UI隔離驗證新自動載入時序，A15未實際逐一下載全部六入口的新包；既有對應回歸及共用程式通過。未實機、WebKit、真公網速度、獨立GIS核界；2無效來源地物及16缺漏任務需後續補資料，禁止猜配。來源公開授權文件尚未提供。未推送、合併或部署，A18待取得發布授權後核對Pages來源commit、新索引與真任務抽樣；P0原生多頁GPS未解等歷史限制保留。
+
+
+## 最新修正：管理頁可逐筆刪除匯入任務（2026-11-26，Asia/Taipei）
+
+- 開工核對：工作目錄乾淨，重新fetch main為`ddad59222b17e435dd0f2c070524a56cf20b8639`，保留11/26最新公開資料。從origin/main建立`fix/delete-imported-tasks`，PR直接對main；使用者「繼續」後核對保留同一工作目錄變更，未重做或覆蓋其他改動。
+- 問題：既有R-04只允許manual來源，Excel／文件等跨來源重複案沒有刪除入口。使用者截圖兩案期限不同，未取得實際task.id及來源，重複產生完整歷史未確認；不猜哪筆應保留。
+- 修改／理由：管理清單與詳情各來源均可逐筆刪除，確認列來源、ID、類型／案號、全部地號、成果日與期限；詳情顯示來源與可換行ID，文件來源不再顯示原表第0列。只刪唯一task.id，缺／空／重複ID拒絕；沿用儲存中停用、失敗回復、選取／地圖／分頁及統計更新，照片與共用地籍不刪、人員／廠商不能刪。R-04／D03與[ADR-0022](adr/0022-manager-delete-imported-tasks.md)同步取代舊來源限制。
+- 未採／影響：不自動合併或判重、不依地號／期限猜保留案、不批次清舊案、不改來源檔、公開data或GitHub，不新增刪除墓碑。本機刪除已發布案仍需工作區另行移除重發；重匯原檔可能重新加入。只改app.js刪除來源／顯示、管理ID換行CSS與index資源版本，不改相機、資料契約或檔案內容。
+- 實際驗證：各來源刪除（沿用檔名manual_delete_qa.py）、多選地圖、月統計、文件任務匯入四組瀏覽器測試通過；node --check app.js及git diff --check通過。驗證相同地號但不同ID與期限保留為兩案、文件刪除取消／失敗／重試、空serial Excel刪除、重複／不存在ID阻擋、原交易／選取／地圖／分頁、未刪案／照片／共用地籍與人員／廠商隔離。命令與hash見[驗證紀錄](verification/delete-imported-tasks.json)。
+- 開發中失敗：原測試假定只有一個刪除鈕，新版有三個而strict locator失敗，改以精確目標ID操作；文件寫入失敗後重試逾時，診斷為測試重載後沿用已失效window.originalPut，改在當前頁重新保存／還原Store.put後通過。未將這些fixture問題改寫為產品交易故障，沒有刪去保護斷言求綠。
+- Pages：main ddad592的[run 45778790614](https://github.com/Corry-Hsu/photosheet/actions/runs/45778790614) completed/success；本修正尚未部署，交付commit由git log -1 -- app.js查詢。沒有讀取或刪除使用者本機真案，也未提交使用者截圖、原Excel／XML、照片、備份或原始evidence。
+- 限制／下一步：無自動跨來源去重與永久排除重匯；照片仍存本機但建議刪前備份，若task.id本身重複需先備份核對。未跑全套、實機、WebKit，P0原生多頁GPS未解仍保留。審查本PR合入main、核對Pages後，由管理者在原瀏覽器核對來源／期限逐筆刪多出的一案，必要時另處理公開派工。
+
+
+## 最新功能：管理多選任務KML總覽
+
+- 開工：工作目錄乾淨，fetch主線已到`11b1c236395e52d55bdb43a21c1d91382d8caaaf`，包含文件任務交換與後續資料補充；從origin/main建立`feat/selected-task-map-overview`，PR直接對main，沒有覆蓋使用者改動。前次交接SHA不是本次HEAD。
+- 修改與理由：管理多選後畫全部選取任務的唯一配對地籍，共用feature.id去重，一案多地號／孔洞／MultiPolygon保留。新增批次「查看選取範圍」，手機可直接切圖並縮放；原地圖縮放鈕也採選取集合。跨頁與仍保留勾選的篩選外任務納入；一般重繪不強制拉回視野。
+- 導航與缺漏：多選時移除單案導航釘、取消入口設定模式並停用地圖入口修改，避免誤改。單筆／清除恢復單案；刪除／可見來源變更清理選取與圖層。缺漏或歧義不猜測，無範圍不畫假導航地籍；狀態簡短提示。選取集合優先於聚焦；需單案地圖核對時可清除選取。
+- 未採與影響：不只畫當頁、不重複疊共用範圍、不改任務ID或拆地號，不新增後端／路線排序。只改app.js管理分支、index批次按鈕與JS版本；公開data、文件交換契約、現場相機、照片都不改。[ADR-0021](adr/0021-selected-task-map-overview.md)與R-28同步；沿用0004／0006／0012，其多選單案呈現由本次擴充。
+- 實測：新`selected_task_map_qa.py`及`manual_delete_qa.py`、`admin_basemap_qa.py`、`admin_scope_completion_qa.py`、`admin_history_qa.py`、`parcel_add_qa.py`、`document-task-import-browser.test.cjs`共七組通過。新suite以26筆合成案件／7圖形驗證多地號、共用去重、孔洞／多區塊、跨頁／篩選、缺漏／歧義、fitBounds、320–1440px、導航不誤寫、刪選中案但留照片地籍及現場單案隔離。JS語法／diff檢查通過，命令及hash見[驗證紀錄](verification/selected-task-map-overview.json)。
+- 初次失敗與修正：新suite在手機已切地圖後點清單內的批次鈕，因清單頁籤隱藏而逾時；改成先切回任務清單再操作，未用force繞過。Node文件匯入回歸找不到預設Chromium，為該suite加PHOTOSHEET_CHROMIUM選項，指定/usr/bin/chromium後完整通過。沒有忽略失敗或改產品規則求綠。
+- Pages：查main11b1c23的[run 45160815326](https://github.com/Corry-Hsu/photosheet/actions/runs/45160815326) completed/success；本版尚未部署。交付commit可用`git log -1 -- app.js`查詢。截圖只含虛構資料存/tmp，未提交私人evidence、照片、原Excel/XML或管理備份。
+- 限制／下一步：未跑全套、實機、WebKit、大量KML效能與圖資真實可用性；P0原生多頁GPS仍未解。總覽只能畫本機已有且唯一配對範圍，遠距多案縮放後每塊可能較小。審查本PR合入main後核對Pages，於原管理裝置匯入地籍後勾選並查看總覽。
+
+
 ## 文件任務交換與差異合併（2026-11-23，Asia/Taipei）
 
 - 基準main為`6bb7a1560c382c7d45a4817c8d5f8c7a59846bf6`；本機獨立快照保留#55及原資料，不修改公開data。
@@ -219,11 +275,11 @@ git log -8 --oneline
 
 文書更正用新的docs提交；產品回退只選授權的程式變更，不整包把main/data退回舊月。每次公開JSON提交核對入口、任務ID與欄位／KML引用；Pages完成後比對對應來源。要開始新對話，使用START_HERE與本次目標，不把整份試錯聊天餵回去。
 
-## 最新修訂：文件作案件主來源、備份回傳地籍（2026-11-23）
+## 原PR #57草稿紀錄：文件作案件主來源（2026-11-23，歷史）
 
 主線基準 `33c3b4e5125ea38be1ddda118ed7bf9d695dedb8`（#56已合併，Pages成功）；本次使用者要求移除管理頁Excel匯入，並詢問既有XML/KML可否回到文件工具。移除管理頁按鈕、file input、事件與excel.js載入；保留ExcelJS以便文件下載，手動新增、原任務、地籍配對與發布保留。沒有修改公開data、照片或六個現場入口。
 
-備份既有features、task.landArea已足以提供KML範圍與逐地號面積證據，無需新格式。使用者在原管理裝置按「下載備份」，再於本機文件工具「地籍圖與圖例→匯入派工地籍」預覽勾選。文件端保留日期、工作項目、徑級與原欄，衝突KML須確認，失效面積拒用，不是即時同步。詳見ADR-0021及交換操作。
+備份既有features、task.landArea已足以提供KML範圍與逐地號面積證據，無需新格式。使用者在原管理裝置按「下載備份」，再於本機文件工具「地籍圖與圖例→匯入派工地籍」預覽勾選。文件端保留日期、工作項目、徑級與原欄，衝突KML須確認，失效面積拒用，不是即時同步。詳見現行ADR-0025及交換操作。
 
 測試：`node tests/document-task-core.test.cjs`、`node tests/document-task-import-browser.test.cjs`；後者增加管理頁無Excel入口檢查，保留JSON匯入、派工鎖／照片保護、競態、原子回滾及原發布驗證。文件工具另測真正管理頁下載→文件端選擇性帶回三工種XML面積/KML、重匯、ZIP恢復及原欄保護，合成fixture與私人證據不提交。不是手機／相機全套驗收。本節是修改交接，尚未合併部署本次後續PR。
 

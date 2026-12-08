@@ -1,4 +1,8 @@
-# 本機地籍面積精簡工具
+# 本機地籍工具
+
+線上範圍圖庫使用 `build-parcel-catalog.cjs`；驗證公開白名單、hash及重跑內容使用 `check-parcel-catalog.cjs`。參數、版本與發布步驟見[圖庫操作](../docs/land-geometry.md)。私人報告留忽略的.local，不提交原KML／XML或備份。
+
+## 本機地籍面積精簡工具
 
 下載 [Windows 工具 ZIP](../downloads/land-area-converter.zip)，解壓縮後執行 `run_land_area_converter.bat`。需要 Python 3，無第三方套件。預設來源 `F:\T_XML`，亦可把另一個資料夾拖到 BAT 檔。程式不連線、不修改原檔；產出帶時間的新目錄、報告及 ZIP。
 
