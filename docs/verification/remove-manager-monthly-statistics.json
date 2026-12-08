@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Taipei",
+  "baseline": "c785c1735f0326b67cd495453954e851f94ef1cc",
+  "branch": "codex/remove-manager-monthly-stats",
+  "deliveryCommit": "git log -1 -- docs/verification/remove-manager-monthly-statistics.json",
+  "change": "Remove manager monthly statistics DOM, assets, mount/update and retired dedicated tests; full-width manager tools",
+  "checks": [
+    {
+      "command": "PHOTOSHEET_TEST_URL=http://127.0.0.1:8826/ python tests/admin_compact_qa.py",
+      "result": "PASS",
+      "environment": "bundled Python 3.12; PYTHONPATH=.local/pydeps312; PYTHONUTF8=1; PHOTOSHEET_CHROMIUM=existing Microsoft Edge executable",
+      "metrics": {
+        "320": {
+          "first_task_top": 723,
+          "task_height": 173.640625,
+          "tools_height": 337,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 11,
+          "tools_full_width": true
+        },
+        "390": {
+          "first_task_top": 723,
+          "task_height": 173.640625,
+          "tools_height": 337,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 11,
+          "tools_full_width": true
+        },
+        "844": {
+          "first_task_top": 643,
+          "task_height": 173.640625,
+          "tools_height": 331,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 11,
+          "tools_full_width": true
+        },
+        "1440": {
+          "first_task_top": 358,
+          "task_height": 134,
+          "tools_height": 156,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 36,
+          "tools_buttons": 11,
+          "tools_full_width": true
+        }
+      },
+      "coverage": [
+        "statistics DOM/month selector/assets/global module absent",
+        "11 manager toolbar controls retained",
+        "full-width tools at 320/390/844/1440",
+        "no horizontal overflow, mobile 44px and desktop 36px controls",
+        "date/completion filters, vendor links, manual dialog, publication confirmation, delete cancel, map/nav controls",
+        "no page errors"
+      ]
+    },
+    {
+      "command": "node --check app.js",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --exit-code -- data",
+      "result": "PASS; public dispatch and geometry catalog unchanged"
+    },
+    {
+      "command": "Visual inspection of synthetic desktop screenshot",
+      "result": "PASS; monthly panel absent, tools span overview width"
+    }
+  ],
+  "dataMigration": false,
+  "privateInputsReadOrChanged": false,
+  "pushed": false,
+  "deployed": false,
+  "limitations": [
+    "Synthetic browser on local Edge only; no physical devices or WebKit",
+    "No full-suite rerun; no changes or verification of separate document-generator project",
+    "No merge, push or GitHub Pages deployment"
+  ]
+}

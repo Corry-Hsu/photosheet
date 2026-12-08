@@ -39,7 +39,7 @@ details > summary {
 }
 .admin-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   align-items: start;
 }
@@ -57,35 +57,6 @@ details > summary {
 }
 .status-bar {
   margin: 4px 0 0;
-}
-.monthly-stats {
-  max-width: none;
-}
-.monthly-stats-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.monthly-stats h2 {
-  font-size: 16px;
-  margin: 0;
-}
-.monthly-stats label {
-  font-size: 13px;
-  gap: 5px;
-}
-.monthly-stats select {
-  font-size: 14px;
-}
-.monthly-stats table {
-  margin-top: 4px;
-  font-size: 14px;
-}
-.monthly-stats th,
-.monthly-stats td {
-  padding: 5px 4px;
 }
 .admin-list-summary {
   display: flex;
@@ -241,13 +212,6 @@ dialog {
   #admin-tools #dispatch-tools,
   #admin-tools #publish {
     grid-column: span 2;
-  }
-  .monthly-stats-heading {
-    gap: 4px;
-  }
-  .monthly-stats th,
-  .monthly-stats td {
-    padding: 4px;
   }
   .admin-filters > * {
     flex: 1 1 110px;
