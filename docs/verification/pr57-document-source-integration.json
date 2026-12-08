@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Taipei",
+  "pr": 57,
+  "branch": "codex/document-source-geo-return",
+  "originalPrHead": "6b9f8880a8101b68e663e611e259e794d7b4f4d5",
+  "integratedMain": "6638f27ce020815da28212cbe01674ae1193c771",
+  "mergeStrategy": "Merge latest origin/main into original PR branch; retain original two commits; no forced history rewrite",
+  "resolutions": {
+    "index.html": "Remove Excel entry, preserve geometry scripts and no-monthly panel, update app version",
+    "docs/SPECIFICATION.md": "Retain R28 selected map and R29 geometry; document source becomes R30",
+    "docs/adr/README.md": "Retain ADR0021-0024; original draft document-source decision renumbered ADR0025"
+  },
+  "schemaChanged": false,
+  "publicDataDiffAgainstMain": false,
+  "fieldHtmlChanged": false,
+  "checks": [
+    {
+      "command": "node --test tests/core.test.cjs tests/document-task-core.test.cjs tests/dispatch-plan.test.cjs tests/parcel-geometry.test.cjs",
+      "result": "PASS; 4 files, legacy core 21 checks; node runner 13 tests includes wrapper files"
+    },
+    {
+      "command": "node tests/document-task-import-browser.test.cjs",
+      "result": "PASS",
+      "coverage": [
+        "No Excel import button/input/script",
+        "Document JSON append/selective merge and stable IDs",
+        "Protected navigation, assignment/completion locks, settings, photos, unknown fields",
+        "Concurrent write rejection and atomic rollback",
+        "Actual backup JSON retains schema1/features/task.landArea",
+        "Actual XLSX download unzipped and workbook/sheet/shared strings validated",
+        "Vendor publication validates; no page errors"
+      ]
+    },
+    {
+      "command": "python tests/admin_compact_qa.py",
+      "result": "PASS",
+      "metrics": {
+        "320": {
+          "first_task_top": 673,
+          "task_height": 173.640625,
+          "tools_height": 287,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 10,
+          "tools_full_width": true
+        },
+        "390": {
+          "first_task_top": 673,
+          "task_height": 173.640625,
+          "tools_height": 287,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 10,
+          "tools_full_width": true
+        },
+        "844": {
+          "first_task_top": 593,
+          "task_height": 173.640625,
+          "tools_height": 281,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 44,
+          "tools_buttons": 10,
+          "tools_full_width": true
+        },
+        "1440": {
+          "first_task_top": 358,
+          "task_height": 134,
+          "tools_height": 156,
+          "statistics_count": 0,
+          "overflow": false,
+          "min_control_height": 36,
+          "tools_buttons": 10,
+          "tools_full_width": true
+        }
+      }
+    },
+    {
+      "command": "python tests/code_kml_qa.py",
+      "result": "PASS",
+      "report": {
+        "no_xml": true,
+        "kml_placemark_name": "0582/1198",
+        "document_source": true,
+        "reference_code": "0582",
+        "matched_parcels": 2,
+        "whole_row_tasks": 1,
+        "pairing_hints_hidden": true,
+        "published_codes": [
+          "0582",
+          "0582"
+        ],
+        "worker_match": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "python tests/auto_dispatch_qa.py",
+      "result": "PASS",
+      "report": {
+        "engine": "chromium",
+        "document_import_unassigned_then_explicit_auto_assign_11_self_2_other": true,
+        "existing_tasks_update": true,
+        "manual_person3_preserved": true,
+        "old_completed_locked_preserved": true,
+        "storage_failure_rollback": true,
+        "selected_person_json_only": true,
+        "unselected_invalid_tasks_do_not_block": true,
+        "mobile_no_overflow": true,
+        "parcel_counts_hidden": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "node tests/parcel-geometry-browser.test.cjs",
+      "result": "PASS",
+      "report": {
+        "synthetic": [
+          "new content version fetches new artifacts and retains prior local geometry",
+          "lazy 3 requests, persistent hash cache, protected task fields, holes/parts, quota rollback/retry, local conflict retention",
+          "404, offline, malformed JSON/schema and corrupt hash preserve geo",
+          "delete during fetch cancels stale result",
+          "other-tab state compare-and-swap rejection",
+          "cache quota failure/retry and actual IDB abort preserve geo/photos/conflict metadata",
+          "fetch timeout retains existing store"
+        ],
+        "realData": {
+          "emptyGeo": {
+            "requests": 3,
+            "bytes": 329817,
+            "timeMs": 342,
+            "maxActive": 1,
+            "features": 1,
+            "reloadRequests": 1,
+            "reloadBytes": 243987,
+            "version": "3d700ee5efa638048110035691efb631e49546062086010c4594d1bd516a500d",
+            "protectedStateUnchanged": true
+          }
+        },
+        "pageErrors": []
+      }
+    },
+    {
+      "command": "node --check app.js; git diff --check; git diff --quiet origin/main -- data",
+      "result": "PASS; no conflict markers remain"
+    }
+  ],
+  "environment": {
+    "browser": "isolated headless Edge",
+    "node": "v24.22.3",
+    "python": "bundled Python 3.12; local ignored .local/pydeps312",
+    "PHOTOSHEET_TEST_URL": "http://127.0.0.1:8828/",
+    "localServer": "explicit UTF-8 MIME Node static server"
+  },
+  "failures": [
+    "First parallel Python runs timed out waiting for person-filter initialization on Python server. Independent diagnosis returned five options and valid document import. Sequential runs on explicit-MIME Node server passed without increased timeouts or removed assertions; exact root cause not established."
+  ],
+  "deployment": {
+    "authorized": true,
+    "monthlyRemovalPr": 61,
+    "monthlyRemovalCommit": "6638f27ce020815da28212cbe01674ae1193c771",
+    "monthlyRemovalRun": "https://github.com/Corry-Hsu/photosheet/actions/runs/48037458762",
+    "monthlyRemovalConclusion": "success",
+    "thisPr": "Pending merge and Pages; final status must be queried by actual merge SHA"
+  },
+  "limitations": [
+    "CW015 project untouched; original author nine-suite/cross-project historical results not rerun or claimed as current",
+    "No phone hardware, WebKit, complete camera suite or external imagery validation",
+    "Historical browser_qa/performance_qa Excel UI scripts are retired source scenarios; current source acceptance uses document import suites",
+    "No private source or backup read/modified in this integration; source KML/XML and photo evidence excluded"
+  ]
+}

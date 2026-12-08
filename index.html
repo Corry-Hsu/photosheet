@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="dispatch-tools.css?v=20261111-dispatch1" />
     <link rel="stylesheet" href="land-areas.css?v=20261111-area1" />
     <link rel="stylesheet" href="admin-basemap.css?v=20261111-ortho1" />
-    <link rel="stylesheet" href="admin-compact.css?v=20261208-no-monthly-stats" />
+    <link rel="stylesheet" href="admin-compact.css?v=20261208-document-source" />
   <link rel="stylesheet" href="document-task-import.css?v=20261123-bridge1" />
   </head>
   <body data-tab="list">
@@ -24,8 +24,7 @@
       <div class="admin-overview">
       <section class="panel" id="admin-tools">
         <div class="toolbar">
-          <button class="primary" id="import-excel">匯入 Excel</button
-          ><button id="import-document-tasks">匯入文件任務</button
+          <button class="primary" id="import-document-tasks">匯入文件任務</button
           ><button id="manual-task">新增任務</button
           ><button id="import-geo">匯入地籍</button
           ><button id="land-areas">配對面積</button
@@ -146,7 +145,7 @@
       </div>
     </main>
     <div id="message" role="status" hidden></div>
-    <input id="excel-file" type="file" accept=".xlsx" hidden /><input
+    <input
       id="geo-files"
       type="file"
       multiple
@@ -167,7 +166,6 @@
     <script src="vendor/exifr.js"></script>
     <script src="vendor/jspdf.js"></script>
     <script src="core.js?v=20261105-history1"></script>
-    <script src="excel.js?v=20261029-1"></script>
     <script src="db.js"></script>
     <script src="whiteboard.js?v=20261029-1"></script>
     <script src="documents.js?v=20261029-1"></script>
@@ -183,7 +181,7 @@
     <script src="document-task-import.js?v=20261123-bridge1"></script>
     <script src="parcel-geometry-core.js?v=20261203-1"></script>
     <script src="parcel-geometry.js?v=20261203-1"></script>
-    <script src="app.js?v=20261208-no-monthly-stats"></script>
+    <script src="app.js?v=20261208-document-source"></script>
   </body>
 </html>
 

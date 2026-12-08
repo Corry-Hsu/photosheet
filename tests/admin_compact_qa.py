@@ -41,7 +41,7 @@ with sync_playwright() as p:
         if not baseline:
             assert not metrics['overflow'],(width,metrics)
             assert metrics['min_control_height'] >= (44 if width<=980 else 36)
-            assert metrics['tools_buttons']==11
+            assert metrics['tools_buttons']==10
             assert metrics['statistics_count']==0
             assert metrics['tools_full_width']
             if width==1440:

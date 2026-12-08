@@ -6,6 +6,10 @@
 
 單元：`node --test tests/parcel-geometry.test.cjs`；瀏覽器：`node tests/parcel-geometry-browser.test.cjs`；全圖庫白名單／hash／重跑比較：`node tools/check-parcel-catalog.cjs data/land-geometry`（第二參數可指定另一份輸出）。可用PHOTOSHEET_PRIVATE_BACKUP指定唯讀私人備份，結果僅存.local。Node測試使用PHOTOSHEET_TEST_NODE_MODULES指定Playwright位置；既有Python回歸以PHOTOSHEET_CHROMIUM指定瀏覽器，Windows設定PYTHONUTF8=1。見[操作](../docs/land-geometry.md)及[驗證](../docs/verification/online-parcel-catalog.json)，私人資料與evidence不提交。
 
+## 文件來源整合（PR #57）
+
+現行管理頁無Excel匯入，文件JSON／手動建案為主。`document-task-import-browser.test.cjs`驗無Excel入口、JSON合併與保護、真XLSX下載、管理備份features／landArea及原發布。`code_kml_qa.py`／`auto_dispatch_qa.py`改用文件JSON匯入；新案不自動指派，再按自動分派驗既有規則。`admin_compact_qa.py`驗10個管理工具及月統計移除。`browser_qa.py`／`performance_qa.py`保留歷史Excel UI情境，已不屬現行管理頁驗收，不可用它們要求還原Excel入口。舊parser的core測試仍保留。
+
 ## 各來源任務刪除
 
 在網站根目錄啟動8820伺服器後：

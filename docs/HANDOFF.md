@@ -1,5 +1,15 @@
 # photosheet 交接紀錄
 
+## 整合PR #57：文件來源與地籍回傳（2026-12-08）
+
+- 使用者在授權直接部署月統計移除後，要求一併解決草稿PR #57。最新主線`6638f27ce020815da28212cbe01674ae1193c771`已含PR #61月統計移除及PR #60地籍圖庫；PR #57原頭為`6b9f8880a8101b68e663e611e259e794d7b4f4d5`。由原PR頭建立同名本機分支`codex/document-source-geo-return`，合併origin/main保留原兩筆提交，不重寫歷史。
+- 三個實際內容衝突：index.html資源版本、規格R-28、ADR索引編號。保留多選地圖R-28、圖庫R-29、ADR-0021至0024、完整月統計移除及最新公開data，草稿新增決策改編ADR-0025、文件來源規格改R-30。移除Excel入口／file input／excel.js／事件，保留ExcelJS文件輸出與舊parser檔、歷史任務ID、手動新增、備份／還原及派工。schema不變；實際下載備份檢查features與task.landArea保留。
+- 本輪實測：4檔Node單元／必要回歸通過；文件匯入瀏覽器（新增真XLSX下載／解壓內容與管理備份下載檢查）、緊湊管理、文件來源KML配對、人員／廠商發布、自動分派、圖庫瀏覽器共5支瀏覽器suite通過。自動分派改驗文件JSON新案未指派，再明確點自動分派，保留第三人、舊案鎖／完成與儲存失敗回復。320／390／844／1440px工具10鈕、無月統計、無溢出。完整命令與結果見verification/pr57-document-source-integration.json。
+- 開發中首輪兩支Python瀏覽器同時啟動，在人員篩選初始化等待逾時；診斷獨立頁options=5且document input存在。改用明確UTF-8 MIME的Node本機伺服器並序列重跑，兩支均過，無調寬timeout／移除assert；根因未證明，不將此寫成產品資料問題。
+- 本輪未讀私人來源，不改公開data、六個現場HTML、照片或備份格式，未修改CW015專案。原PR聲稱的CW015九組及跨兩專案測試為原作者歷史結果，本輪未重跑；不合併成今日全綠。舊browser_qa／performance_qa的Excel UI場景屬歷史，現行文件接收與效能證據依新來源suite，不恢復Excel入口迎合舊測試。未手機實機、WebKit、相機全套或外部圖資。
+- 月統計版本PR #61已合併，Pages [run 48037458762](https://github.com/Corry-Hsu/photosheet/actions/runs/48037458762) completed/success，來源6638f27。本輪PR #57將依使用者部署授權推送、轉ready並合併；最終合併及部署狀態以PR #57／其來源commit的Actions及線上版本檢查為準，完成前不聲稱新版已上線。交付提交以git log查本節。
+
+
 ## 移除管理頁每月統計（2026-12-08，Asia/Taipei）
 
 - 使用者截圖圈選每月統計，表示功能已加入地籍文件產生器，要求管理頁移除。先讀AGENTS／規格／ADR／交接，工作目錄乾淨，fetch確認origin/main為`c785c1735f0326b67cd495453954e851f94ef1cc`；由此建立`codex/remove-manager-monthly-stats`。未改另一專案或據此宣稱其統計已驗收。
@@ -264,4 +274,12 @@ git log -8 --oneline
 乾淨checkout啟動本機伺服器後，依 [tests/README](../tests/README.md) 設定各suite URL。不要服務含私人備份的工作區上層目錄。測試使用固定日期，但使用者工作與顯示日期採Asia/Taipei。
 
 文書更正用新的docs提交；產品回退只選授權的程式變更，不整包把main/data退回舊月。每次公開JSON提交核對入口、任務ID與欄位／KML引用；Pages完成後比對對應來源。要開始新對話，使用START_HERE與本次目標，不把整份試錯聊天餵回去。
+
+## 原PR #57草稿紀錄：文件作案件主來源（2026-11-23，歷史）
+
+主線基準 `33c3b4e5125ea38be1ddda118ed7bf9d695dedb8`（#56已合併，Pages成功）；本次使用者要求移除管理頁Excel匯入，並詢問既有XML/KML可否回到文件工具。移除管理頁按鈕、file input、事件與excel.js載入；保留ExcelJS以便文件下載，手動新增、原任務、地籍配對與發布保留。沒有修改公開data、照片或六個現場入口。
+
+備份既有features、task.landArea已足以提供KML範圍與逐地號面積證據，無需新格式。使用者在原管理裝置按「下載備份」，再於本機文件工具「地籍圖與圖例→匯入派工地籍」預覽勾選。文件端保留日期、工作項目、徑級與原欄，衝突KML須確認，失效面積拒用，不是即時同步。詳見現行ADR-0025及交換操作。
+
+測試：`node tests/document-task-core.test.cjs`、`node tests/document-task-import-browser.test.cjs`；後者增加管理頁無Excel入口檢查，保留JSON匯入、派工鎖／照片保護、競態、原子回滾及原發布驗證。文件工具另測真正管理頁下載→文件端選擇性帶回三工種XML面積/KML、重匯、ZIP恢復及原欄保護，合成fixture與私人證據不提交。不是手機／相機全套驗收。本節是修改交接，尚未合併部署本次後續PR。
 
