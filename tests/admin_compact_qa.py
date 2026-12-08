@@ -1,6 +1,7 @@
 """Measure manager density using synthetic tasks; preserve usable controls."""
 import json
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -28,30 +29,32 @@ with sync_playwright() as p:
         page.evaluate('window.scrollTo(0,0)')
         metrics=page.evaluate('''()=>{
           const rect=s=>document.querySelector(s).getBoundingClientRect();
-          const controls=[...document.querySelectorAll('#admin-tools button,#statistics-month,.admin-filters select,.admin-filters button')].filter(e=>e.getClientRects().length);
+          const controls=[...document.querySelectorAll('#admin-tools button,.admin-filters select,.admin-filters button')].filter(e=>e.getClientRects().length);
           return {first_task_top:rect('.task').top,task_height:rect('.task').height,
-            tools_height:rect('#admin-tools').height,statistics_height:rect('#monthly-stats').height,
+            tools_height:rect('#admin-tools').height,statistics_count:document.querySelectorAll('#monthly-stats,#statistics-month').length,
             overflow:document.documentElement.scrollWidth>innerWidth,
             min_control_height:Math.min(...controls.map(e=>e.getBoundingClientRect().height)),
             tools_buttons:document.querySelectorAll('#admin-tools > .toolbar button').length,
-            same_top:Math.abs(rect('#admin-tools').top-rect('#monthly-stats').top)<2};
+            tools_full_width:Math.abs(rect('#admin-tools').width-rect('.admin-overview').width)<2};
         }''')
         report[str(width)]=metrics
         if not baseline:
             assert not metrics['overflow'],(width,metrics)
             assert metrics['min_control_height'] >= (44 if width<=980 else 36)
-            assert metrics['tools_buttons']==10
-            assert metrics['statistics_height']<260
+            assert metrics['tools_buttons']==11
+            assert metrics['statistics_count']==0
+            assert metrics['tools_full_width']
             if width==1440:
-                assert metrics['same_top'] and metrics['first_task_top']<500,metrics
+                assert metrics['first_task_top']<500,metrics
             else:
                 assert metrics['first_task_top']<850,metrics
         if width in [390,1440]:
-            page.screenshot(path=f'/tmp/admin-compact-{phase}-{width}.png')
+            page.screenshot(path=str(Path(tempfile.gettempdir())/f'admin-compact-{phase}-{width}.png'))
     if not baseline:
         assert not page.locator('#admin-tools > p,#monthly-stats > p').count()
         assert page.locator('#summary').inner_text().startswith('12')
-        assert page.locator('#monthly-stats tr').last.inner_text().replace('\t',' ').strip()=='合計 12件 地號24筆'
+        assert page.locator('script[src*="admin-monthly-stats"],link[href*="admin-monthly-stats"]').count()==0
+        assert page.evaluate('typeof window.AdminMonthlyStats')=='undefined'
         page.locator('#date-filters summary').click()
         page.fill('#date-from','2026-11-21');assert page.locator('.task').count()==0
         page.fill('#date-from','');page.locator('#date-filters summary').click()
@@ -78,6 +81,6 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if width<=980:page.click('button[data-tab="list"]')
     assert not errors,errors
-    Path(f'/tmp/admin-compact-{phase}.json').write_text(json.dumps(report,indent=2))
+    Path(tempfile.gettempdir(),f'admin-compact-{phase}.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
     browser.close()

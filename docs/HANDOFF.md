@@ -1,5 +1,14 @@
 # photosheet 交接紀錄
 
+## 移除管理頁每月統計（2026-12-08，Asia/Taipei）
+
+- 使用者截圖圈選每月統計，表示功能已加入地籍文件產生器，要求管理頁移除。先讀AGENTS／規格／ADR／交接，工作目錄乾淨，fetch確認origin/main為`c785c1735f0326b67cd495453954e851f94ef1cc`；由此建立`codex/remove-manager-monthly-stats`。未改另一專案或據此宣稱其統計已驗收。
+- 移除管理HTML統計區塊、月份選單、專用JS／CSS及app掛接更新，刪除已無用途的專用測試。工具改全寬，更新管理CSS及app資源版本；任務清單摘要、搜尋／日期／類型／完成篩選、匯入文件、備份、地籍圖庫、派工與廠商入口保留。
+- 規格R-26／D17／D18同步，[ADR-0024](adr/0024-remove-manager-monthly-statistics.md)取代0015管理統計並局部取代0016並排；歷史ADR及驗證紀錄保留。
+- 實際執行既有admin_compact_qa.py，更新為驗證統計DOM／資源／模組不存在、11個管理按鈕及工具全寬；320／390／844／1440px無橫向溢出，手機控制44px、桌面36px，第一筆任務top為723／723／643／358px。篩選、日期展開、廠商入口、新增對話框、發布確認、刪除取消、地圖切換及導航入口可用，頁面錯誤0。node --check app.js及git diff --check通過。詳見verification/remove-manager-monthly-statistics.json。
+- 沒有資料遷移或state／geo／photos寫入改動，公開data與原始地籍檔／私人備份未變。截圖僅合成資料存系統暫存目錄，不提交。未跑全套、實機、WebKit或另一專案；尚未推送、合併或部署。交付commit查`git log -1 -- docs/verification/remove-manager-monthly-statistics.json`。
+
+
 ## 本機接續：線上地籍範圍圖庫（2026-12-03，Asia/Taipei）
 
 - 在既有 `D:\MyGithub\photosheet` 接續，未clone。先讀外部交接包所有docs及本庫AGENTS／規格／ADR／交接；開工main工作目錄乾淨。fetch最初受網路沙箱阻擋，讀取授權後成功；HEAD及最新origin/main均為`7c582dc0d0d294581d31b6ccea6361d8c0f048a8`。建立`codex/online-parcel-catalog`，無使用者未提交改動需搬移。交付commit查`git log -1 -- docs/verification/online-parcel-catalog.json`。

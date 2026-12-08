@@ -13,7 +13,6 @@
 ```sh
 DELETE_TEST_URL=http://127.0.0.1:8820/ python tests/manual_delete_qa.py
 PHOTOSHEET_TEST_URL=http://127.0.0.1:8820/ python tests/selected_task_map_qa.py
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8820/ python tests/admin_monthly_stats_qa.py
 PHOTOSHEET_CHROMIUM=/usr/bin/chromium node tests/document-task-import-browser.test.cjs
 ```
 
@@ -77,24 +76,16 @@ PHOTOSHEET_TEST_URL=http://127.0.0.1:8815/ python tests/field_photo_flow_qa.py
 
 ```sh
 PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_compact_qa.py
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_monthly_stats_qa.py
 PHOTOSHEET_TEST_URL=http://127.0.0.1:8814/ python tests/admin_scope_completion_qa.py
 DELETE_TEST_URL=http://127.0.0.1:8814/ python tests/manual_delete_qa.py
 ADMIN_MAP_TEST_URL=http://127.0.0.1:8814/ python tests/admin_basemap_qa.py
 ```
 
-新suite以12件合成任務量測第一列位置、統計高度、控制尺寸、功能可達性與320–1440px無溢出。`--baseline`只量測未調整版本，不執行新版門檻；前後JSON／截圖存`/tmp`，不提交。結果見[緊湊版驗證](../docs/verification/2026-11-20-compact-admin.json)。外部圖資使用合成或攔截，不能代表供應商可用性。
+新suite以12件合成任務量測第一列位置、工具全寬與月統計移除、控制尺寸、功能可達性與320–1440px無溢出。`--baseline`只量測未調整版本，不執行新版門檻；前後JSON／截圖存`/tmp`，不提交。結果見[緊湊版驗證](../docs/verification/2026-11-20-compact-admin.json)。外部圖資使用合成或攔截，不能代表供應商可用性。
 
-## 管理月統計（2026-11-20新增）
+## 已移除的管理月統計
 
-```sh
-node --test tests/core.test.cjs tests/admin-monthly-stats.test.cjs
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8813/ python tests/admin_monthly_stats_qa.py
-PHOTOSHEET_TEST_URL=http://127.0.0.1:8813/ python tests/admin_scope_completion_qa.py
-HISTORY_TEST_URL=http://127.0.0.1:8813/ python tests/admin_history_qa.py
-```
-
-需先在網站根目錄啟動8813伺服器。新suite以虛構資料驗證72件／153筆範例、月份切換、完成／隱藏案件、篩選獨立、真實管理新增／改地號／改日期／刪除及失敗回復、重載、臺灣跨年、零資料、手機版面與人員頁隔離。截圖只存`/tmp`，非真實案件，未提交。實際結果見[月統計紀錄](../docs/verification/2026-11-20-monthly-stats.json)；沒有重跑全套或宣稱GPS未解問題消失。
+2026-12-08依ADR-0024移除管理月統計實作與專用單元／瀏覽器測試。歷史驗證仍在docs/verification/2026-11-20-monthly-stats.json；現行移除與版面驗證由admin_compact_qa.py執行。
 
 ## 環境與安全
 
