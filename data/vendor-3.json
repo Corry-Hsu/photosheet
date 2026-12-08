@@ -373,6 +373,49 @@
         "exportId": "b2e98bed-4eee-4cec-8780-d72403df3fd3"
       },
       "completedAt": ""
+    },
+    {
+      "id": "doc-cdde0b29-b54c-4d8d-a031-b728fee65ed6",
+      "type": "圍籬",
+      "district": "里港鄉",
+      "section": "定國段",
+      "sectionCode": "0248",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "里港鄉",
+          "section": "定國段",
+          "sectionCode": "0248",
+          "lot": "662"
+        }
+      ],
+      "items": [],
+      "serial": "72",
+      "caseNo": "1208-72",
+      "notice": "2026-12-08",
+      "resultDate": "2026-12-08",
+      "due": "2026-12-11T17:00",
+      "vendor": "全威測量工程有限公司",
+      "sourcePerson": "",
+      "area": "9094.33",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-08T10:01:24.984Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.52786440787008,
+          22.819126
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-cdde0b29-b54c-4d8d-a031-b728fee65ed6",
+        "exportId": "9fd2e624-5282-48d5-88b7-8652ab629bc9"
+      }
     }
   ],
   "features": [
@@ -1162,6 +1205,48 @@
         22.515291,
         120.514508,
         22.515362
+      ]
+    },
+    {
+      "id": "0248:662",
+      "code": "0248",
+      "lot": "662",
+      "lands": [],
+      "polygons": [
+        [
+          [
+            [
+              120.527742,
+              22.819393
+            ],
+            [
+              120.527264,
+              22.818859
+            ],
+            [
+              120.527219,
+              22.817998
+            ],
+            [
+              120.528648,
+              22.819599
+            ],
+            [
+              120.528196,
+              22.819557
+            ],
+            [
+              120.527742,
+              22.819393
+            ]
+          ]
+        ]
+      ],
+      "bbox": [
+        120.527219,
+        22.817998,
+        120.528648,
+        22.819599
       ]
     }
   ]
