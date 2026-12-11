@@ -11,6 +11,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  browser=p.chromium.launch(executable_path=CHROMIUM,args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']) if engine=='chromium' else p.webkit.launch()
  ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,permissions=['geolocation']+(['camera'] if engine=='chromium' else []),geolocation={'latitude':22.628,'longitude':120.291,'accuracy':8},accept_downloads=True)
  if engine=='webkit':ctx.add_init_script(media_shim)
+ # Exercise the initial download fallback deterministically: current Edge may
+ # expose native file sharing even when headless. Later cases install explicit
+ # success/cancel/failure sharing shims and retain all files-only assertions.
+ ctx.add_init_script("Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false})")
  ctx.add_init_script("""window.ImageCapture=undefined;window.failGPS=true;Object.defineProperty(navigator,'geolocation',{configurable:true,value:{watchPosition(ok,bad){bad({message:'測試定位失敗'});return 1},clearWatch(){},getCurrentPosition(ok,bad){if(failGPS)bad({message:'測試定位失敗'});else ok({coords:{latitude:22.628,longitude:120.291,accuracy:8},timestamp:Date.now()})}}});""");ctx.route('https://tile.openstreetmap.org/**',lambda r:r.abort());ctx.route('**/data/worker-1.json',lambda r:r.fulfill(json=fixture));pg=ctx.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.clock.set_fixed_time(QA_NOW);pg.goto(BASE+'worker-1.html');pg.wait_for_function('PSApp.state.tasks.length>0')
  assert pg.locator('#worker-map-jump').count()==0;assert pg.locator('#worker-filter-toggle').count()==1
  assert pg.locator('#worker-camera').is_disabled();assert pg.locator('#worker-board').count()==0 and pg.locator('#worker-open-task').count()==0 and pg.locator('#pin-mode').count()==0
@@ -30,7 +34,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  stamps=pg.evaluate('stamps');assert len(stamps)==2 and 'GPS' in stamps[1]['text'] and all(s['align']=='center' and s['x']==s['width']/2 for s in stamps)
  (ROOT/'evidence/field-photo-flow').mkdir(parents=True,exist_ok=True);pg.screenshot(path=str(ROOT/'evidence/field-photo-flow'/f'{engine}-review.png'))
  with pg.expect_download() as download:pg.click('#capture-save')
- path=Path(tmp)/'saved.jpg';download.value.save_as(str(path));im=Image.open(path);assert abs(im.width/im.height-expected_ratio)<.01
+ path=Path(tmp)/'saved.jpg';download.value.save_as(str(path))
+ with Image.open(path) as im:assert abs(im.width/im.height-expected_ratio)<.01
  # Share the saved JPEG without sending an accompanying title/text/url.
  pg.evaluate('''()=>{
   window.jpegShareMode='success';window.jpegShareCalls=[];

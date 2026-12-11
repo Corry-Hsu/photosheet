@@ -1,5 +1,14 @@
 # photosheet 交接紀錄
 
+## Photosheet 端接續PR #62（2026-12-11，本機驗證）
+
+- 讀取原草稿PR #62、契約、ADR-0026及最新主線；開工main乾淨，fetch後origin/main為aea7e61c16c659757b38b802c4c4ece4aed4e85f，PR頭c9eec48d2a8c7d5759aec0cb744bf91e7b3c9a8d，無衝突。切至同名本機codex/photo-task-id-zip，不覆寫使用者改動。
+- 獨立重跑node tests/photo-export-identity.test.cjs及Windows Edge隔離相簿bulk_photos_qa.py通過；不是沿用原作者的報告。實際ZIP解壓逐張驗原JPEG位元組／photoId／taskId／SHA-256，人員及廠商files-only分享、取消／重新手勢、ZIP失敗保留、批次刪除交易失敗／重試及重載均過，pageerror=0。
+- 審查發現六個現場入口未更新field-camera.js資源版本，補為field-photo-task-id-20261211，避免日後發布讀到舊快取；僅HTML引用更新，不改拍攝、資料或分享演算法。現場拍照流程必要回歸、實際命令及結果見verification/pr62-photosheet-maintainer.json。
+- field_photo_flow首輪在等待下載逾時，探針確認headless Edge原生navigator.canShare回true，進入分享而非測試預設下載；先明確設不支援分享驗下載回退，後段保留原成功／取消／失敗shim。第二輪全部斷言通過但Windows清理暫存saved.jpg失敗，原因Pillow Image.open未關閉；改用with關閉檔案。第三輪完整exit 0且pageerror=0；沒有改產品行為、調寬timeout或略過驗證。
+- 沒有連接真手機、Safari或LINE；補入docs/photo-export-identity.md待驗清單。獨立照片編排器未修改／未在本輪重跑。此輪只做本機接續，仍維持Draft PR，未推送、合併或部署；先取得能載入此版本的HTTPS測試環境，再由實機驗收，不用桌面模擬宣稱手機通過。交付commit查git log -1 -- docs/verification/pr62-photosheet-maintainer.json。
+
+
 ## 照片 ZIP 原始任務 ID 清單（2026-12-11，草稿待整合）
 
 基準 main：aea7e61c16c659757b38b802c4c4ece4aed4e85f。現場批次 ZIP 增加 photosheet-photos.json（photosheet-photo-export/schemaVersion 1），逐張記 file、photoId、照片記錄的原始 taskId、實際匯出 JPEG 的小寫 SHA-256。JPEG 位元組、命名／排序、勾選範圍及 files-only 分享保持原樣。當案與照片 taskId 不符、照片ID／檔名重複時停止打包並保留資料。單張 JPEG 分享不額外附清單。

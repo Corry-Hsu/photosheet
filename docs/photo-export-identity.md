@@ -29,3 +29,16 @@
 2. 啟動本機靜態預覽，以 `PHOTOSHEET_TEST_URL` 指向它，再執行 `python tests/bulk_photos_qa.py`。Windows須採UTF-8模式並以`PHOTOSHEET_CHROMIUM`指定已安裝Chromium／Edge。既有相簿選取、分享取消／再次手勢、ZIP失敗、原子刪除與重載檢查都保留，新增逐張photoId、taskId與SHA-256核對。
 3. 整合前以真手機分別從人員及廠商頁匯出ZIP，確認清單原ID與同來源管理備份相符；在照片編排器驗證同地號跨工種、多地號、同案多張與缺失ID。照片編排器保持獨立，由其維護者處理消費端問題。
 4. 此次交付為草稿PR，沒有部署；合併與發布另由維護者依使用者後續授權處理。瀏覽器模擬通過不等於iPhone Safari／LINE實機已通過。
+
+## Photosheet 端接續（2026-12-11）
+
+本機重新執行契約及相簿瀏覽器測試通過；六個現場HTML的field-camera.js版本更新為field-photo-task-id-20261211，避免後續發布仍沿用舊快取URL。沒有改動派工JSON、原JPEG、照片ID或taskId；這項接續尚未推送、合併或部署。
+
+實機請在可載入本PR版本的HTTPS測試網址進行，先確認入口已讀新腳本，勿在仍為舊版的正式站誤判功能：
+
+- Android／Chrome及iPhone／Safari各測人員與廠商入口，勾選一張、部分、全部，下載ZIP並保留原檔；分享取消後照片仍在，再按「分享ZIP」可重試。
+- iPhone選LINE傳送ZIP，接收端將同一ZIP另存後檢查photosheet-photos.json仍在，逐JPEG的SHA-256均符合；不要以LINE相簿逐張傳送代替ZIP原檔驗收。
+- 使用同來源的管理備份在獨立編排器測同地號不同工種、同案多張、多地號與缺失ID。核對是原taskId歸位，不能按檔名猜配或覆寫不相符案件。
+- 紀錄裝置／OS／瀏覽器／LINE版本、測試網址與commit、入口、操作、通過／失敗；私有照片、備份、原ZIP及傳檔證據留本機，不提交Git。
+
+目前未連接真手機或LINE，以上仍是待執行項目；桌面Edge及分享shim只驗證程式流程。若手機不支援ZIP分享，下載ZIP後以檔案附件轉交，另記此限制。

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Taipei",
+  "pr": 62,
+  "baselineMain": "aea7e61c16c659757b38b802c4c4ece4aed4e85f",
+  "reviewedPrHead": "c9eec48d2a8c7d5759aec0cb744bf91e7b3c9a8d",
+  "branch": "codex/photo-task-id-zip",
+  "scope": "Photosheet maintainer local handoff; retain draft/no deployment",
+  "change": "Update six field HTML resource versions; deterministic initial download fixture and close Pillow file handle; no runtime algorithm changes",
+  "checks": [
+    {
+      "command": "node tests/photo-export-identity.test.cjs",
+      "result": "PASS; taskId/photoId, original bytes, SHA256, collisions, wrong task, duplicate IDs, unsafe paths"
+    },
+    {
+      "command": "python tests/bulk_photos_qa.py",
+      "result": "PASS; isolated Edge synthetic worker/vendor records",
+      "report": {
+        "engine": "chromium",
+        "only_selected_jpegs_and_identity_manifest_in_zip": true,
+        "collision_safe_names": true,
+        "all_and_partial_selection": true,
+        "share_success_cancel_and_fresh_gesture": true,
+        "files_only_share_payload_worker_and_vendor": true,
+        "zip_failure_retains_data": true,
+        "atomic_delete_error_and_retry": true,
+        "only_current_task_person_deleted": true,
+        "late_ack_no_resurrection_and_webkit_bytes": true,
+        "deletion_persists_after_reload": true,
+        "empty_gallery_and_vendor": true,
+        "responsive": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "python tests/field_photo_flow_qa.py",
+      "result": "PASS final complete exit 0; fake camera and deterministic GPS/share fixtures",
+      "report": {
+        "engine": "chromium",
+        "task_auto_scroll_preserved": true,
+        "map_camera_and_detail_whiteboard_actions": true,
+        "fullscreen_portrait_landscape": true,
+        "instant_stamped_review": true,
+        "gps_failure_retry_without_retake": true,
+        "storage_failure_keeps_pending_image": true,
+        "save_stamped_jpeg": true,
+        "files_only_jpeg_share_review_and_viewer": true,
+        "jpeg_cancel_keeps_data_failure_downloads_same_bytes": true,
+        "continue_shooting": true,
+        "gallery_inline_viewer_no_original_controls": true,
+        "vendor_filter_removed_person_filter_preserved": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "node --check field-camera.js; git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "Check all six field script URLs; git diff --quiet origin/main -- data",
+      "result": "PASS; all use field-photo-task-id-20261211, no public data changes"
+    }
+  ],
+  "environment": {
+    "node": "v24.22.3",
+    "python": "bundled Python3.12 with ignored .local/pydeps312",
+    "browser": "installed headless Microsoft Edge, isolated profiles",
+    "url": "http://127.0.0.1:8828/",
+    "PYTHONUTF8": "1",
+    "PHOTOSHEET_CHROMIUM": "existing local Edge executable"
+  },
+  "failures": [
+    {
+      "scenario": "Existing field photo download expectation",
+      "result": "First run timed out waiting for download; native share probe showed navigator.share=function and canShare=true even headless. Initial download test now explicitly disables file sharing; subsequent success/cancel/failure share assertions remain."
+    },
+    {
+      "scenario": "Windows temporary-directory cleanup",
+      "result": "Second run all product assertions passed but cleanup failed due saved.jpg open Pillow handle. Replaced Image.open with context manager; final complete run exit0."
+    }
+  ],
+  "privacy": {
+    "originalPhotosReadOrModified": false,
+    "privateBackupsReadOrModified": false,
+    "publicDataChanged": false,
+    "syntheticScreenshotsAndEvidenceIgnored": true
+  },
+  "pendingRealDevice": [
+    "Android/Chrome worker/vendor JPEG+manifest ZIP",
+    "iPhone/Safari ZIP download and fresh-gesture retry",
+    "LINE ZIP file transfer/receive with original archive and per-JPEG hashes",
+    "Same-source backup plus independent arranger: cross-job shared parcels, multi-parcel case, multiple photos, missing/ambiguous IDs"
+  ],
+  "limitations": [
+    "No physical phone, Safari or LINE connected; desktop emulation is not real-device acceptance",
+    "Independent photo arranger project unchanged and consumer not rerun in this maintainer pass",
+    "No push, merge or deployment; remote PR remains draft",
+    "Device testing requires HTTPS preview serving this PR version; current production does not contain unmerged feature"
+  ]
+}
