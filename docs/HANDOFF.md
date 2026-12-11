@@ -1,5 +1,15 @@
 # photosheet 交接紀錄
 
+## 照片 ZIP 原始任務 ID 清單（2026-12-11，草稿待整合）
+
+基準 main：aea7e61c16c659757b38b802c4c4ece4aed4e85f。現場批次 ZIP 增加 photosheet-photos.json（photosheet-photo-export/schemaVersion 1），逐張記 file、photoId、照片記錄的原始 taskId、實際匯出 JPEG 的小寫 SHA-256。JPEG 位元組、命名／排序、勾選範圍及 files-only 分享保持原樣。當案與照片 taskId 不符、照片ID／檔名重複時停止打包並保留資料。單張 JPEG 分享不額外附清單。
+
+此為 Photosheet 輸出端修改，交由本專案審查；不安裝或改寫獨立照片編排器。格式可供編排器1.14.0既有ZIP消費端依原ID配對；SHA-256只檢查完整性，不認證來源。不同來源重用ID仍須核對備份批次。無ID舊照片不能從安全化檔名復原原ID。公開data、原照片／備份、派工狀態、完成判斷均不改；不新增回傳API、資料庫或OCR。
+
+實測：node tests/photo-export-identity.test.cjs 通過；更新 tests/bulk_photos_qa.py 的ZIP驗收後，以 pinned main 靜態頁及完全相符的 vendor Git blob、合成資料、Windows Edge/Chromium 隔離設定檔通過。涵蓋清單原photoId／taskId／SHA-256、JPEG原位元組、碰撞安全檔名、勾選／全選、人員／廠商、分享成功／取消／再次手勢、ZIP失敗保留、刪除原子回滾／重試、其他任務／人員保留、重載一致及360／390／844px寬度。Windows測試用PYTHONUTF8=1及PHOTOSHEET_CHROMIUM指定Edge；只使用127.0.0.1，證據留本機不提交。
+
+未驗證 iPhone Safari、LINE與真正手機拍照／傳檔，不把瀏覽器模擬當實機結果。此交付只建草稿PR，不合併、不部署。維護者後續先用手機匯出含清單ZIP，搭配同來源管理備份在編排器核對跨工種同地號、同案多張、缺失ID，再決定整合發布。契約見[照片ZIP任務識別](photo-export-identity.md)，決策見[ADR-0026](adr/0026-photo-task-identity.md)。
+
 ## 整合PR #57：文件來源與地籍回傳（2026-12-08）
 
 - 使用者在授權直接部署月統計移除後，要求一併解決草稿PR #57。最新主線`6638f27ce020815da28212cbe01674ae1193c771`已含PR #61月統計移除及PR #60地籍圖庫；PR #57原頭為`6b9f8880a8101b68e663e611e259e794d7b4f4d5`。由原PR頭建立同名本機分支`codex/document-source-geo-return`，合併origin/main保留原兩筆提交，不重寫歷史。
@@ -282,4 +292,5 @@ git log -8 --oneline
 備份既有features、task.landArea已足以提供KML範圍與逐地號面積證據，無需新格式。使用者在原管理裝置按「下載備份」，再於本機文件工具「地籍圖與圖例→匯入派工地籍」預覽勾選。文件端保留日期、工作項目、徑級與原欄，衝突KML須確認，失效面積拒用，不是即時同步。詳見現行ADR-0025及交換操作。
 
 測試：`node tests/document-task-core.test.cjs`、`node tests/document-task-import-browser.test.cjs`；後者增加管理頁無Excel入口檢查，保留JSON匯入、派工鎖／照片保護、競態、原子回滾及原發布驗證。文件工具另測真正管理頁下載→文件端選擇性帶回三工種XML面積/KML、重匯、ZIP恢復及原欄保護，合成fixture與私人證據不提交。不是手機／相機全套驗收。本節是修改交接，尚未合併部署本次後續PR。
+
 

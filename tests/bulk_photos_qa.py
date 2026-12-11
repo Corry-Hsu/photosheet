@@ -41,12 +41,20 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     assert pg.evaluate("""async()=>{window.beforeDelete=await Store.get('photos','photo:a');await Store.updatePhotoIfPresent({...beforeDelete,uploaded:true});const db=await Store.open();return await new Promise((yes,no)=>{const r=db.transaction('photos').objectStore('photos').get('photo:a');r.onsuccess=()=>yes(r.result._photoBytes instanceof ArrayBuffer&&!r.result.blob);r.onerror=()=>no(r.error)})}""")
     pg.locator('[data-detail]').first.click();pg.wait_for_selector('[data-photo-select]')
     def rows():return pg.evaluate('(async()=> (await Store.photosFor("p1",PSApp.state.tasks[0].id)).map(p=>p.id))()')
-    def validate_zip(data,ids):
+    def validate_zip(data,ids,photo_ids=None):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
-            assert len(z.namelist())==len(ids) and len(set(z.namelist()))==len(ids)
-            for name,ident in zip(z.namelist(),ids):
+            names=z.namelist(); manifest_name='photosheet-photos.json'
+            assert len(names)==len(ids)+1 and len(set(names))==len(names)
+            manifest=json.loads(z.read(manifest_name))
+            assert manifest['kind']=='photosheet-photo-export' and manifest['schemaVersion']==1
+            assert [row['photoId'] for row in manifest['photos']]==(photo_ids or ids)
+            assert {row['file'] for row in manifest['photos']}==set(names)-{manifest_name}
+            for row,ident in zip(manifest['photos'],ids):
+                name=row['file']
                 assert name.endswith('.jpg') and '/' not in name and '\\' not in name
+                assert row['taskId']==pg.evaluate('PSApp.state.tasks[0].id')
                 actual=z.read(name);assert actual==bytes(expected[ident]),ident
+                assert row['sha256']==hashlib.sha256(actual).hexdigest()
                 assert Image.open(io.BytesIO(actual)).size==(640,360)
     assert pg.locator('[data-photo-select]').count()==3
     assert pg.locator('[data-photo-save],[data-photo-delete]').count()==0
@@ -112,7 +120,8 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     vp.evaluate("shareMode='success'");vp.click('[data-photos-export]')
     vp.wait_for_function('document.querySelector("[data-photos-status]").textContent.includes("已交給")')
     assert vp.evaluate('shareCalls.at(-1).keys')==['files']
-    validate_zip(bytes(vp.evaluate('sharedBytes')),['other-person'])
+    validate_zip(bytes(vp.evaluate('sharedBytes')),['other-person'],photo_ids=['vendor-photo'])
     assert not errors,errors
-    result={'engine':engine,'only_selected_stamped_jpegs_in_zip':True,'collision_safe_names':True,'all_and_partial_selection':True,'share_success_cancel_and_fresh_gesture':True,'files_only_share_payload_worker_and_vendor':True,'zip_failure_retains_data':True,'atomic_delete_error_and_retry':True,'only_current_task_person_deleted':True,'late_ack_no_resurrection_and_webkit_bytes':True,'deletion_persists_after_reload':True,'empty_gallery_and_vendor':True,'responsive':True,'errors':errors}
+    result={'engine':engine,'only_selected_jpegs_and_identity_manifest_in_zip':True,'collision_safe_names':True,'all_and_partial_selection':True,'share_success_cancel_and_fresh_gesture':True,'files_only_share_payload_worker_and_vendor':True,'zip_failure_retains_data':True,'atomic_delete_error_and_retry':True,'only_current_task_person_deleted':True,'late_ack_no_resurrection_and_webkit_bytes':True,'deletion_persists_after_reload':True,'empty_gallery_and_vendor':True,'responsive':True,'errors':errors}
     (out/f'{engine}.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False,indent=2));browser.close()
+
