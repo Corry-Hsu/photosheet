@@ -1,3 +1,22 @@
+(function(root){
+ 'use strict';
+ const NAME='photosheet-photos.json',KIND='photosheet-photo-export';
+ const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+ const id=v=>typeof v==='string'&&v.trim()&&v.length<=200&&!/[\x00-\x1f]/.test(v);
+ const safe=n=>typeof n==='string'&&n.length<512&&!n.startsWith('/')&&!/[\\:\x00-\x1f]/.test(n)&&!n.split('/').some(p=>!p||p==='.'||p==='..');
+ async function pack(task,rows,filename){
+  if(!id(task.id)||!Array.isArray(rows)||!rows.length)throw Error('照片任務ID或照片清單缺漏');
+  const files=Object.create(null),photos=[],ids=new Set();
+  for(const [i,p]of rows.entries()){
+   if(!id(p.id)||p.taskId!==task.id||ids.has(p.id))throw Error('照片來源任務ID不符或照片ID重複');ids.add(p.id);
+   const name=filename(p,i);if(!safe(name)||! /\.jpe?g$/i.test(name)||files[name])throw Error('照片檔名不安全或重複');
+   const bytes=new Uint8Array(await p.blob.arrayBuffer());files[name]=bytes;
+   photos.push({file:name,photoId:p.id,taskId:p.taskId,sha256:await hash(bytes)});
+  }
+  files[NAME]=new TextEncoder().encode(JSON.stringify({kind:KIND,schemaVersion:1,photos},null,2));return files;
+ }
+ const api={NAME,KIND,pack};root.PSPhotoExchange=api;
+})(globalThis);
 /* Field-only camera. Admin keeps the original camera module and interface. */
 (function () {
   "use strict";
@@ -861,12 +880,8 @@
     );
   }
   async function photoZip(task, rows) {
-    const files = Object.create(null);
-    for (const [index, photo] of rows.entries()) {
-      const name =
-        String(index + 1).padStart(3, "0") + "_" + fileName(task, photo.id);
-      files[name] = new Uint8Array(await photo.blob.arrayBuffer());
-    }
+    const files = await PSPhotoExchange.pack(task, rows, (photo, index) =>
+      String(index + 1).padStart(3, "0") + "_" + fileName(task, photo.id));
     // JPEGs are already compressed. Store them losslessly in a standard ZIP.
     return new File(
       [fflate.zipSync(files, { level: 0 })],
@@ -1055,3 +1070,4 @@
   addEventListener("pagehide", cleanup);
   window.FieldCamera = { open: openCamera, gallery, stop: cleanup, viewImage };
 })();
+

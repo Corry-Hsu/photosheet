@@ -1,5 +1,15 @@
 # photosheet 規格書
 
+## 照片 ZIP 原始任務 ID 清單（2026-12-11，草稿待整合）
+
+基準 main：aea7e61c16c659757b38b802c4c4ece4aed4e85f。現場批次 ZIP 增加 photosheet-photos.json（photosheet-photo-export/schemaVersion 1），逐張記 file、photoId、照片記錄的原始 taskId、實際匯出 JPEG 的小寫 SHA-256。JPEG 位元組、命名／排序、勾選範圍及 files-only 分享保持原樣。當案與照片 taskId 不符、照片ID／檔名重複時停止打包並保留資料。單張 JPEG 分享不額外附清單。
+
+此為 Photosheet 輸出端修改，交由本專案審查；不安裝或改寫獨立照片編排器。格式可供編排器1.14.0既有ZIP消費端依原ID配對；SHA-256只檢查完整性，不認證來源。不同來源重用ID仍須核對備份批次。無ID舊照片不能從安全化檔名復原原ID。公開data、原照片／備份、派工狀態、完成判斷均不改；不新增回傳API、資料庫或OCR。
+
+實測：node tests/photo-export-identity.test.cjs 通過；更新 tests/bulk_photos_qa.py 的ZIP驗收後，以 pinned main 靜態頁及完全相符的 vendor Git blob、合成資料、Windows Edge/Chromium 隔離設定檔通過。涵蓋清單原photoId／taskId／SHA-256、JPEG原位元組、碰撞安全檔名、勾選／全選、人員／廠商、分享成功／取消／再次手勢、ZIP失敗保留、刪除原子回滾／重試、其他任務／人員保留、重載一致及360／390／844px寬度。Windows測試用PYTHONUTF8=1及PHOTOSHEET_CHROMIUM指定Edge；只使用127.0.0.1，證據留本機不提交。
+
+未驗證 iPhone Safari、LINE與真正手機拍照／傳檔，不把瀏覽器模擬當實機結果。此交付只建草稿PR，不合併、不部署。維護者後續先用手機匯出含清單ZIP，搭配同來源管理備份在編排器核對跨工種同地號、同案多張、缺失ID，再決定整合發布。契約見[照片ZIP任務識別](photo-export-identity.md)，決策見[ADR-0026](adr/0026-photo-task-identity.md)。
+
 文件整理日：2026-11-20（Asia/Taipei）。既有派工／公開資料基準：`8258a4226ab3f62e10c0d1ebdcd83f58f631161f`。此為目前可查證規格，不把早期構想當成現行功能。P0版（起點`2d0b13c`）僅修測試／文件，見[ADR-0014](adr/0014-clock-consistent-browser-gps-fixtures.md)。本次在`7a1b75c`上加入管理月統計，見[ADR-0015](adr/0015-admin-monthly-statistics.md)，未變更公開派工資料。本次再以`2dc0593`為起點緊湊化管理版面，見[ADR-0016](adr/0016-compact-manager-layout.md)。測試與未決事項以 [交接紀錄](HANDOFF.md) 為準，決策沿革見 [ADR](adr/README.md)。
 
 ## 1. 目標、界線與角色
@@ -114,7 +124,7 @@ flowchart TD
 
 **R-23 本機相簿**：新現場靜態照片主要保存含浮水印JPEG；不另重複保存原圖，舊 Blob／原圖資料仍相容。成果JPEG經Canvas重編碼，**不保證保留EXIF GPS**，浮水印及照片記錄gps是不同資料來源。照片不回傳；管理備份不含照片。現行人員相簿顯示本機張數，廠商不顯示完成張數；兩者都不自動完成任務。歷史要求每案至少2張，但現場頁沒有最低張數設定或強制門檻，明確2張提示仍見於管理用舊camera.js；不能寫成現場已完成此檢查。
 
-詳情相簿以勾選／全選做ZIP與批次刪除；ZIP只含選中浮水印JPEG、原位元組不重編碼、不含其他任務／人員或原圖。單張逐列儲存／刪除按鈕移除，但拍後及放大檢視保留單張儲存。刪除先確認，IDB交易失敗整批回復；變更勾選使舊ZIP失效。分享取消不刪資料；需要再次手勢時可重試分享或直接下載。 單張JPEG（拍後／放大檢視）及ZIP使用Web Share時只傳files，不附title、text、url，避免接收端在檔案前另送標題文字；檔名與內容不變。JPEG分享失敗仍可下載；LINE實際接收呈現需實機驗證，見[ADR-0019](adr/0019-file-only-photo-sharing.md)。
+詳情相簿以勾選／全選做ZIP與批次刪除；ZIP含選中浮水印JPEG及photosheet-photos.json任務ID／SHA-256清單（[ADR-0026](adr/0026-photo-task-identity.md)），JPEG原位元組不重編碼、不含其他任務／人員或原圖。單張逐列儲存／刪除按鈕移除，但拍後及放大檢視保留單張儲存。刪除先確認，IDB交易失敗整批回復；變更勾選使舊ZIP失效。分享取消不刪資料；需要再次手勢時可重試分享或直接下載。 單張JPEG（拍後／放大檢視）及ZIP使用Web Share時只傳files，不附title、text、url，避免接收端在檔案前另送標題文字；檔名與內容不變。JPEG分享失敗仍可下載；LINE實際接收呈現需實機驗證，見[ADR-0019](adr/0019-file-only-photo-sharing.md)。
 
 ## 7. 發布、差異與資料契約
 
@@ -164,7 +174,7 @@ flowchart TD
 | D10 | 0.5／0.75／1固定，真實能力才啟用，後置超廣角優先與後置備援，遲到串流釋放 | full_width_camera、camera_optics；實機仍待測 |
 | D11 | 直橫原尺寸／四角／EXIF方向不失，長邊浮水印預覽與JPEG一致 | full_frame_live |
 | D12 | GPS或寫入失敗保留照片，成功才可點空白回取景，連拍不反覆重開 | field_photo_flow、camera_optics、full_width_camera |
-| D13 | ZIP只含勾選當案JPEG、分享取消保留、批刪失敗交易回復、重載一致 | bulk_photos |
+| D13 | ZIP只含勾選當案JPEG與ID雜湊清單、分享取消保留、批刪失敗交易回復、重載一致 | bulk_photos |
 | D14 | 單批白板PDF／PNG有實際內容、中文字地號完整；工作單整案量不重計 | mobile_worker、field_photo_flow、land_areas；實機列印另測 |
 | D15 | 管理備份原始資料與地籍同交易還原，壞檔不取代，照片另備份 | core與相關工作流；完整跨裝置原檔還原另待驗 |
 | D16 | runtime不含寫入憑證，私檔不進公開repo；所選data差異、去重與Pages實際提交可核對 | DispatchPlan.validate、Git diff／資料盤點、Pages metadata |
@@ -194,4 +204,5 @@ flowchart TD
 依使用者最新指示，管理頁移除Excel匯入按鈕、隱藏輸入、事件處理及excel.js載入。案件改由文件工具匯出JSON，管理頁仍可手動新增；任務ID、舊案保護、XML/KML匯入、面積配對、備份／還原與發布維持。ExcelJS保留供既有文件輸出。此規則取代先前規格中管理頁仍可Excel匯入的部分。
 
 管理頁「下載備份」已包含KML features及task.landArea逐地號配對面積，文件工具可用專門地籍回傳入口讀取；無須改備份schema。原XML未配對內容不在備份中，不能宣稱復原所有原始XML。操作見[地籍回傳](document-task-exchange.md)，決策見[ADR-0025](adr/0025-document-source-and-geo-return.md)。
+
 
