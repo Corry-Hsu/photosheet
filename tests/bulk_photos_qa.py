@@ -7,6 +7,7 @@ import base64, copy, hashlib, io, json, os, tempfile, zipfile
 
 engine=os.getenv('PS_TEST_ENGINE','chromium')
 fixture=json.loads((ROOT/'tests/fixtures/worker-1.json').read_text())
+fixture['tasks'][0]['id']='doc-synthetic-readable-photo-task'
 share_shim=r'''(()=>{
 window.shareMode='unsupported';window.shareCalls=[];
 Object.defineProperty(navigator,'canShare',{configurable:true,value:({files})=>shareMode!=='unsupported'&&files[0].type==='application/zip'});
@@ -41,7 +42,8 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     assert pg.evaluate("""async()=>{window.beforeDelete=await Store.get('photos','photo:a');await Store.updatePhotoIfPresent({...beforeDelete,uploaded:true});const db=await Store.open();return await new Promise((yes,no)=>{const r=db.transaction('photos').objectStore('photos').get('photo:a');r.onsuccess=()=>yes(r.result._photoBytes instanceof ArrayBuffer&&!r.result.blob);r.onerror=()=>no(r.error)})}""")
     pg.locator('[data-detail]').first.click();pg.wait_for_selector('[data-photo-select]')
     def rows():return pg.evaluate('(async()=> (await Store.photosFor("p1",PSApp.state.tasks[0].id)).map(p=>p.id))()')
-    def validate_zip(data,ids,photo_ids=None):
+    def validate_zip(data,ids,photo_ids=None,task=None):
+        task=task or fixture['tasks'][0]
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             names=z.namelist(); manifest_name='photosheet-photos.json'
             assert len(names)==len(ids)+1 and len(set(names))==len(names)
@@ -49,8 +51,9 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
             assert manifest['kind']=='photosheet-photo-export' and manifest['schemaVersion']==1
             assert [row['photoId'] for row in manifest['photos']]==(photo_ids or ids)
             assert {row['file'] for row in manifest['photos']}==set(names)-{manifest_name}
-            for row,ident in zip(manifest['photos'],ids):
+            for i,(row,ident) in enumerate(zip(manifest['photos'],ids),1):
                 name=row['file']
+                assert name==f"{task['type']}_{task['serial']}_{i:03d}.jpg",name
                 assert name.endswith('.jpg') and '/' not in name and '\\' not in name
                 assert row['taskId']==pg.evaluate('PSApp.state.tasks[0].id')
                 actual=z.read(name);assert actual==bytes(expected[ident]),ident
@@ -64,6 +67,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     assert pg.locator('[data-photos-count]').inner_text()=='已選 2 張'
     pg.locator('[data-photo-view]').first.click();pg.wait_for_selector('.field-image-dialog img');pg.click('.field-image-close')
     with pg.expect_download() as dl:pg.click('[data-photos-export]')
+    assert dl.value.suggested_filename==f"{fixture['tasks'][0]['type']}_{fixture['tasks'][0]['serial']}_照片.zip"
     zip_path=Path(temp)/'selected.zip';dl.value.save_as(str(zip_path));validate_zip(zip_path.read_bytes(),['photo:a','photo-c'])
     assert pg.locator('[data-photos-share]').is_hidden()
     assert len(rows())==3
@@ -76,6 +80,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     pg.wait_for_function('document.querySelector("[data-photos-status]").textContent.includes("已交給")')
     validate_zip(bytes(pg.evaluate('sharedBytes')),['photo/a'])
     assert pg.evaluate('shareCalls.at(-1).type')=='application/zip'
+    assert pg.evaluate('shareCalls.at(-1).name')==f"{fixture['tasks'][0]['type']}_{fixture['tasks'][0]['serial']}_照片.zip"
     assert pg.evaluate('shareCalls.at(-1).keys')==['files']
     assert pg.evaluate('shareCalls.at(-1).count')==1
     # A cancelled share never triggers a fallback download or changes the photos.
@@ -120,7 +125,8 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     vp.evaluate("shareMode='success'");vp.click('[data-photos-export]')
     vp.wait_for_function('document.querySelector("[data-photos-status]").textContent.includes("已交給")')
     assert vp.evaluate('shareCalls.at(-1).keys')==['files']
-    validate_zip(bytes(vp.evaluate('sharedBytes')),['other-person'],photo_ids=['vendor-photo'])
+    assert vp.evaluate('shareCalls.at(-1).name')==f"雜草垃圾_{vendor['tasks'][0]['serial']}_照片.zip"
+    validate_zip(bytes(vp.evaluate('sharedBytes')),['other-person'],photo_ids=['vendor-photo'],task=vendor['tasks'][0])
     assert not errors,errors
     result={'engine':engine,'only_selected_jpegs_and_identity_manifest_in_zip':True,'collision_safe_names':True,'all_and_partial_selection':True,'share_success_cancel_and_fresh_gesture':True,'files_only_share_payload_worker_and_vendor':True,'zip_failure_retains_data':True,'atomic_delete_error_and_retry':True,'only_current_task_person_deleted':True,'late_ack_no_resurrection_and_webkit_bytes':True,'deletion_persists_after_reload':True,'empty_gallery_and_vendor':True,'responsive':True,'errors':errors}
     (out/f'{engine}.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False,indent=2));browser.close()

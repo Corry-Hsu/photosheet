@@ -1,5 +1,13 @@
 # photosheet 交接紀錄
 
+## 現場照片恢復工種／序號檔名（2026-12-14，本機實作）
+
+- 使用者提供實際照片ZIP並要求改回可辨識名稱。開工工作目錄乾淨；fetch後origin/main為`86a484569459efe855a51c0910bad0d4e48294c7`（保留12/12最新派工），由此建立`codex/readable-photo-filenames`。使用者原ZIP、原JPEG及私人備份未改。
+- field-camera.js新增共用命名函式：ZIP工種_序號_照片.zip，選取JPEG工種_序號_001.jpg，缺序號依案號／短碼回退；前導零與0保留、檔名安全清理及長度限制。拍後與相簿單張下載／分享用工種／序號＋臺灣拍攝時間，缺時間用照片短碼。JSON file同步新名稱，原taskId／photoId、SHA-256、JPEG位元組、任務及照片記錄均不改；不以檔名重新識別。六個現場相機資源更新為field-readable-photo-names-20261214。
+- 實測node tests/photo-export-identity.test.cjs通過，涵蓋三工種、文件UUID、前導零、0、缺欄、非法字元／容量、臺灣跨日、原ID與bytes／hash、錯案／重複／路徑阻擋。更新既有bulk_photos_qa.py，真正下載及分享ZIP核對工種／序號／張次與原JPEG／manifest；人員及廠商、勾選／全選、分享取消／重試、ZIP失敗及原子刪除保護通過。field_photo_flow_qa.py單張命名及既有拍照／保存／分享／GPS失敗回復回歸通過。兩支均隔離Edge、合成資料、pageerror=0；node語法、diff及公開data不變檢查通過，詳verification/readable-photo-filenames.json。
+- [ADR-0027](adr/0027-readable-photo-filenames.md)局部取代0026舊檔名部分；規格R-23及照片契約同步。未改管理舊camera.js、獨立編排器或舊ZIP，不新增schema／儲存欄位。未手機實機、Safari／LINE；此輪尚未推送、合併或部署，僅交付本機版本。提交查git log -1 -- docs/verification/readable-photo-filenames.json。既有照片在新版重新匯出即可，不需重拍。
+
+
 ## Photosheet 端接續PR #62（2026-12-11，本機驗證）
 
 - 讀取原草稿PR #62、契約、ADR-0026及最新主線；開工main乾淨，fetch後origin/main為aea7e61c16c659757b38b802c4c4ece4aed4e85f，PR頭c9eec48d2a8c7d5759aec0cb744bf91e7b3c9a8d，無衝突。切至同名本機codex/photo-task-id-zip，不覆寫使用者改動。

@@ -124,7 +124,9 @@ flowchart TD
 
 **R-23 本機相簿**：新現場靜態照片主要保存含浮水印JPEG；不另重複保存原圖，舊 Blob／原圖資料仍相容。成果JPEG經Canvas重編碼，**不保證保留EXIF GPS**，浮水印及照片記錄gps是不同資料來源。照片不回傳；管理備份不含照片。現行人員相簿顯示本機張數，廠商不顯示完成張數；兩者都不自動完成任務。歷史要求每案至少2張，但現場頁沒有最低張數設定或強制門檻，明確2張提示仍見於管理用舊camera.js；不能寫成現場已完成此檢查。
 
-詳情相簿以勾選／全選做ZIP與批次刪除；ZIP含選中浮水印JPEG及photosheet-photos.json任務ID／SHA-256清單（[ADR-0026](adr/0026-photo-task-identity.md)），JPEG原位元組不重編碼、不含其他任務／人員或原圖。單張逐列儲存／刪除按鈕移除，但拍後及放大檢視保留單張儲存。刪除先確認，IDB交易失敗整批回復；變更勾選使舊ZIP失效。分享取消不刪資料；需要再次手勢時可重試分享或直接下載。 單張JPEG（拍後／放大檢視）及ZIP使用Web Share時只傳files，不附title、text、url，避免接收端在檔案前另送標題文字；檔名與內容不變。JPEG分享失敗仍可下載；LINE實際接收呈現需實機驗證，見[ADR-0019](adr/0019-file-only-photo-sharing.md)。
+詳情相簿以勾選／全選做ZIP與批次刪除；ZIP含選中浮水印JPEG及photosheet-photos.json任務ID／SHA-256清單（[ADR-0026](adr/0026-photo-task-identity.md)），JPEG原位元組不重編碼、不含其他任務／人員或原圖。單張逐列儲存／刪除按鈕移除，但拍後及放大檢視保留單張儲存。刪除先確認，IDB交易失敗整批回復；變更勾選使舊ZIP失效。分享取消不刪資料；需要再次手勢時可重試分享或直接下載。 單張JPEG（拍後／放大檢視）及ZIP使用Web Share時只傳files，不附title、text、url，避免接收端在檔案前另送標題文字；JPEG內容不變，檔名依ADR-0027使用工種／序號。JPEG分享失敗仍可下載；LINE實際接收呈現需實機驗證，見[ADR-0019](adr/0019-file-only-photo-sharing.md)。
+
+現場照片命名（2026-12-14，本機實作）：ZIP為工種_序號_照片.zip；選中JPEG按本次選取順序為工種_序號_001.jpg。缺序號使用案號，兩者皆缺用未編號加任務短碼；序號前導零及0保留，非法檔名字元清理。單張JPEG附臺灣拍攝時間到毫秒，缺有效時間使用照片短碼。JSON的file同步指向實際新名稱，原taskId／photoId及JPEG／SHA-256保留，不改任何既有任務、照片或舊ZIP。見[ADR-0027](adr/0027-readable-photo-filenames.md)。
 
 ## 7. 發布、差異與資料契約
 
