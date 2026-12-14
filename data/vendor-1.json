@@ -20,236 +20,208 @@
   },
   "tasks": [
     {
-      "id": "雜草垃圾:704",
+      "id": "doc-65269aad-b6f3-4970-a480-513f71d228cf",
       "type": "雜草垃圾",
-      "row": 706,
-      "serial": "704",
-      "caseNo": "1116-701",
-      "district": "琉球鄉",
-      "section": "本漁段",
-      "sectionCode": "0568",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "琉球鄉",
-          "section": "本漁段",
-          "lot": "349",
-          "sectionCode": "0568"
-        }
-      ],
-      "notice": "2026-11-17",
-      "resultDate": "2026-11-17",
-      "due": "",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "26.52",
-      "items": [],
-      "assignee": "p1",
-      "navigation": {
-        "point": [
-          120.38760405564516,
-          22.3460235
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "originalArea": "26.52",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "26.52",
-        "signature": "[[\"屏東縣\",\"琉球鄉\",\"本漁段\",\"349\",\"0568\"]]",
-        "checkedAt": "2026-11-23T08:11:07.345Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "琉球鄉",
-            "section": "本漁段",
-            "lot": "349",
-            "sectionCode": "0568",
-            "area": "26.52",
-            "source": "0568.json"
-          }
-        ]
-      },
-      "completed": false,
-      "completedAt": ""
-    },
-    {
-      "id": "雜草垃圾:716",
-      "type": "雜草垃圾",
-      "row": 718,
-      "serial": "716",
-      "caseNo": "1123-713",
-      "district": "恆春鎮",
-      "section": "湖內段",
-      "sectionCode": "0732",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "恆春鎮",
-          "section": "湖內段",
-          "lot": "576",
-          "sectionCode": "0732"
-        }
-      ],
-      "notice": "2026-11-24",
-      "resultDate": "2026-11-24",
-      "due": "",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "1842.38",
-      "items": [],
-      "assignee": "p2",
-      "navigation": {
-        "point": [
-          120.7490460263042,
-          21.99005
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "originalArea": "",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "1842.38",
-        "signature": "[[\"屏東縣\",\"恆春鎮\",\"湖內段\",\"576\",\"0732\"]]",
-        "checkedAt": "2026-11-23T08:11:07.345Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "恆春鎮",
-            "section": "湖內段",
-            "lot": "576",
-            "sectionCode": "0732",
-            "area": "1842.38",
-            "source": "0732.json"
-          }
-        ]
-      }
-    },
-    {
-      "id": "doc-7f6219d6-954c-46d2-98cf-aa7301a9984f",
-      "type": "雜草垃圾",
-      "district": "新園鄉",
-      "section": "上烏龍段",
-      "sectionCode": "1006",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "新園鄉",
-          "section": "上烏龍段",
-          "sectionCode": "1006",
-          "lot": "550"
-        },
-        {
-          "county": "屏東縣",
-          "district": "新園鄉",
-          "section": "上烏龍段",
-          "sectionCode": "1006",
-          "lot": "552"
-        },
-        {
-          "county": "屏東縣",
-          "district": "新園鄉",
-          "section": "上烏龍段",
-          "sectionCode": "1006",
-          "lot": "621-1"
-        }
-      ],
-      "items": [],
-      "serial": "718",
-      "caseNo": "1127-718",
-      "notice": "2026-11-27",
-      "resultDate": "2026-11-27",
-      "due": "2026-11-30T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "278.09",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-11-26T07:08:29.463Z",
-      "assignee": "",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.45991111578937,
-          22.500566367335733
-        ],
-        "source": "manual",
-        "confirmed": true
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-7f6219d6-954c-46d2-98cf-aa7301a9984f",
-        "exportId": "b2e98bed-4eee-4cec-8780-d72403df3fd3"
-      }
-    },
-    {
-      "id": "雜草垃圾:708",
-      "type": "雜草垃圾",
-      "row": 710,
-      "serial": "708",
-      "caseNo": "1118-705",
       "district": "東港鎮",
-      "section": "東新段",
-      "sectionCode": "0583",
+      "section": "新義段",
+      "sectionCode": "1000",
       "parcels": [
         {
           "county": "屏東縣",
           "district": "東港鎮",
-          "section": "東新段",
-          "lot": "677",
-          "sectionCode": "0583"
+          "section": "新義段",
+          "sectionCode": "1000",
+          "lot": "83"
         }
       ],
-      "notice": "2026-11-19",
-      "resultDate": "2026-11-19",
-      "due": "",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "192.53",
       "items": [],
+      "serial": "739",
+      "caseNo": "1210-739",
+      "notice": "2026-12-10",
+      "resultDate": "2026-12-10",
+      "due": "2026-12-13T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "669.02",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-12T06:15:32.495Z",
       "assignee": "p2",
+      "completed": false,
       "navigation": {
         "point": [
-          120.4667888607639,
-          22.4728505
+          120.45983039960629,
+          22.465736999999997
         ],
         "source": "auto",
         "confirmed": false
       },
-      "originalArea": "192.53",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "192.53",
-        "signature": "[[\"屏東縣\",\"東港鎮\",\"東新段\",\"677\",\"0583\"]]",
-        "checkedAt": "2026-11-23T08:11:07.345Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "東港鎮",
-            "section": "東新段",
-            "lot": "677",
-            "sectionCode": "0583",
-            "area": "192.53",
-            "source": "0583.json"
-          }
-        ]
-      },
-      "assignmentLockedTo": "p2"
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-65269aad-b6f3-4970-a480-513f71d228cf",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
+      }
     },
     {
-      "id": "雜草垃圾:709",
+      "id": "doc-8d0bcb41-ff8f-4d3b-93f4-f438c28cfbdf",
       "type": "雜草垃圾",
-      "row": 711,
-      "serial": "709",
-      "caseNo": "1120-706",
+      "district": "屏東市",
+      "section": "花園段",
+      "sectionCode": "0059",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "花園段",
+          "sectionCode": "0059",
+          "lot": "438"
+        },
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "花園段",
+          "sectionCode": "0059",
+          "lot": "436-1"
+        },
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "花園段",
+          "sectionCode": "0059",
+          "lot": "438-1"
+        }
+      ],
+      "items": [],
+      "serial": "740",
+      "caseNo": "1211-740",
+      "notice": "2026-12-11",
+      "resultDate": "2026-12-11",
+      "due": "2026-12-14T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "690.5",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-12T06:15:32.495Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.49981929371586,
+          22.67427
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-8d0bcb41-ff8f-4d3b-93f4-f438c28cfbdf",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
+      }
+    },
+    {
+      "id": "doc-ff6a8265-196e-41ff-944c-8da1998ddc8a",
+      "type": "雜草垃圾",
+      "district": "屏東市",
+      "section": "水源段二小段",
+      "sectionCode": "0045",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "水源段二小段",
+          "sectionCode": "0045",
+          "lot": "154"
+        },
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "水源段二小段",
+          "sectionCode": "0045",
+          "lot": "154-4"
+        }
+      ],
+      "items": [],
+      "serial": "741",
+      "caseNo": "1211-741",
+      "notice": "2026-12-11",
+      "resultDate": "2026-12-11",
+      "due": "2026-12-14T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "1258",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-12T06:15:32.495Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.50699102364865,
+          22.6737945
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-ff6a8265-196e-41ff-944c-8da1998ddc8a",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
+      }
+    },
+    {
+      "id": "doc-dacd436d-28b4-457c-82e2-e4b46e78feb3",
+      "type": "雜草垃圾",
+      "district": "屏東市",
+      "section": "水源段二小段",
+      "sectionCode": "0045",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "水源段二小段",
+          "sectionCode": "0045",
+          "lot": "762"
+        },
+        {
+          "county": "屏東縣",
+          "district": "屏東市",
+          "section": "水源段二小段",
+          "sectionCode": "0045",
+          "lot": "848"
+        }
+      ],
+      "items": [],
+      "serial": "742",
+      "caseNo": "1211-742",
+      "notice": "2026-12-11",
+      "resultDate": "2026-12-11",
+      "due": "2026-12-14T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "1727",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-12T06:15:32.495Z",
+      "assignee": "p1",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.50539961614173,
+          22.672325999999998
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-dacd436d-28b4-457c-82e2-e4b46e78feb3",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
+      }
+    },
+    {
+      "id": "doc-8173bd77-a25f-4d69-828f-5428fca4c814",
+      "type": "雜草垃圾",
       "district": "屏東市",
       "section": "橋福段",
       "sectionCode": "1733",
@@ -258,39 +230,45 @@
           "county": "屏東縣",
           "district": "屏東市",
           "section": "橋福段",
-          "lot": "574",
-          "sectionCode": "1733"
+          "sectionCode": "1733",
+          "lot": "574"
         },
         {
           "county": "屏東縣",
           "district": "屏東市",
           "section": "橋福段",
-          "lot": "550",
-          "sectionCode": "1733"
+          "sectionCode": "1733",
+          "lot": "550"
         },
         {
           "county": "屏東縣",
           "district": "屏東市",
           "section": "橋福段",
-          "lot": "549",
-          "sectionCode": "1733"
+          "sectionCode": "1733",
+          "lot": "549"
         },
         {
           "county": "屏東縣",
           "district": "屏東市",
           "section": "橋福段",
-          "lot": "524",
-          "sectionCode": "1733"
+          "sectionCode": "1733",
+          "lot": "524"
         }
       ],
-      "notice": "2026-11-21",
-      "resultDate": "2026-11-21",
-      "due": "",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "",
       "items": [],
+      "serial": "743",
+      "caseNo": "1211-743",
+      "notice": "2026-12-11",
+      "resultDate": "2026-12-11",
+      "due": "2026-12-14T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "9248.64",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-12T06:15:32.495Z",
       "assignee": "p1",
+      "completed": false,
       "navigation": {
         "point": [
           120.50007223494728,
@@ -299,685 +277,14 @@
         "source": "auto",
         "confirmed": false
       },
-      "originalArea": "",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "5801.08",
-        "signature": "[[\"屏東縣\",\"屏東市\",\"橋福段\",\"574\",\"1733\"],[\"屏東縣\",\"屏東市\",\"橋福段\",\"550\",\"1733\"],[\"屏東縣\",\"屏東市\",\"橋福段\",\"549\",\"1733\"]]",
-        "checkedAt": "2026-11-23T08:11:07.345Z",
-        "stale": true,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "屏東市",
-            "section": "橋福段",
-            "lot": "574",
-            "sectionCode": "1733",
-            "area": "265.24",
-            "source": "1733.json"
-          },
-          {
-            "county": "屏東縣",
-            "district": "屏東市",
-            "section": "橋福段",
-            "lot": "550",
-            "sectionCode": "1733",
-            "area": "2418.24",
-            "source": "1733.json"
-          },
-          {
-            "county": "屏東縣",
-            "district": "屏東市",
-            "section": "橋福段",
-            "lot": "549",
-            "sectionCode": "1733",
-            "area": "3117.6",
-            "source": "1733.json"
-          }
-        ]
-      },
-      "originalParcels": [
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "橋福段",
-          "lot": "574"
-        },
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "橋福段",
-          "lot": "550"
-        },
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "橋福段",
-          "lot": "549"
-        }
-      ],
-      "parcelChoices": {},
-      "assignmentLockedTo": "p1"
-    },
-    {
-      "id": "雜草垃圾:715",
-      "type": "雜草垃圾",
-      "row": 717,
-      "serial": "715",
-      "caseNo": "1123-712",
-      "district": "屏東市",
-      "section": "勝興段",
-      "sectionCode": "0030",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "勝興段",
-          "lot": "776-10",
-          "sectionCode": "0030"
-        }
-      ],
-      "notice": "2026-11-24",
-      "resultDate": "2026-11-24",
-      "due": "",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "116",
-      "items": [],
-      "assignee": "p1",
-      "navigation": {
-        "point": [
-          120.47378444180328,
-          22.683963499999997
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "originalArea": "",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "116",
-        "signature": "[[\"屏東縣\",\"屏東市\",\"勝興段\",\"776-10\",\"0030\"]]",
-        "checkedAt": "2026-11-23T08:11:07.345Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "屏東市",
-            "section": "勝興段",
-            "lot": "776-10",
-            "sectionCode": "0030",
-            "area": "116",
-            "source": "0030.json"
-          }
-        ]
-      },
-      "assignmentLockedTo": "p1"
-    },
-    {
-      "id": "doc-2c93815f-bd46-47b1-81a5-dc82ee8c3a04",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "華興段",
-      "sectionCode": "0481",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "華興段",
-          "sectionCode": "0481",
-          "lot": "117"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "華興段",
-          "sectionCode": "0481",
-          "lot": "118"
-        }
-      ],
-      "items": [],
-      "serial": "719",
-      "caseNo": "1130-719",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "范文彬",
-      "area": "329.96",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.5441732824074,
-          22.5484195
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
       "documentSource": {
         "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-2c93815f-bd46-47b1-81a5-dc82ee8c3a04",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
+        "taskId": "doc-8173bd77-a25f-4d69-828f-5428fca4c814",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
       }
     },
     {
-      "id": "doc-cad66be5-d8a7-4c73-9fbf-ae503fec8492",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "新光華段",
-      "sectionCode": "1514",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "85"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "86"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "87"
-        }
-      ],
-      "items": [],
-      "serial": "720",
-      "caseNo": "1130-720",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "1569.65",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.54375888536902,
-          22.5458145
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-cad66be5-d8a7-4c73-9fbf-ae503fec8492",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      }
-    },
-    {
-      "id": "doc-2b8ed2e3-a102-4272-a2f3-9e884874831c",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "新光華段",
-      "sectionCode": "1514",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "224-10"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "228"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "962"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "新光華段",
-          "sectionCode": "1514",
-          "lot": "962-2"
-        }
-      ],
-      "items": [],
-      "serial": "721",
-      "caseNo": "1130-721",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "4241.57",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.54586781884058,
-          22.5432225
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-2b8ed2e3-a102-4272-a2f3-9e884874831c",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      }
-    },
-    {
-      "id": "doc-006ac4f3-56ff-4d22-ae13-34a0e445c5e1",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "榮田段",
-      "sectionCode": "0442",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1424"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1429"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1430"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1431"
-        }
-      ],
-      "items": [],
-      "serial": "722",
-      "caseNo": "1130-722",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "3035.38",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.53482380898792,
-          22.546917
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-006ac4f3-56ff-4d22-ae13-34a0e445c5e1",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      },
-      "originalArea": "3035.38",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "3035.38",
-        "signature": "[[\"屏東縣\",\"潮州鎮\",\"榮田段\",\"1424\",\"0442\"],[\"屏東縣\",\"潮州鎮\",\"榮田段\",\"1429\",\"0442\"],[\"屏東縣\",\"潮州鎮\",\"榮田段\",\"1430\",\"0442\"],[\"屏東縣\",\"潮州鎮\",\"榮田段\",\"1431\",\"0442\"]]",
-        "checkedAt": "2026-12-01T02:41:36.951Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "潮州鎮",
-            "section": "榮田段",
-            "lot": "1424",
-            "sectionCode": "0442",
-            "area": "475.27",
-            "source": "0442.json"
-          },
-          {
-            "county": "屏東縣",
-            "district": "潮州鎮",
-            "section": "榮田段",
-            "lot": "1429",
-            "sectionCode": "0442",
-            "area": "865.71",
-            "source": "0442.json"
-          },
-          {
-            "county": "屏東縣",
-            "district": "潮州鎮",
-            "section": "榮田段",
-            "lot": "1430",
-            "sectionCode": "0442",
-            "area": "1250.87",
-            "source": "0442.json"
-          },
-          {
-            "county": "屏東縣",
-            "district": "潮州鎮",
-            "section": "榮田段",
-            "lot": "1431",
-            "sectionCode": "0442",
-            "area": "443.53",
-            "source": "0442.json"
-          }
-        ]
-      }
-    },
-    {
-      "id": "doc-726e8383-30ae-4004-b142-8bb0f0094875",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "五福段",
-      "sectionCode": "0439",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "五福段",
-          "sectionCode": "0439",
-          "lot": "182"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "五福段",
-          "sectionCode": "0439",
-          "lot": "183"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "五福段",
-          "sectionCode": "0439",
-          "lot": "183-2"
-        }
-      ],
-      "items": [],
-      "serial": "723",
-      "caseNo": "1130-723",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "5897.45",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.53221884491977,
-          22.547457
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-726e8383-30ae-4004-b142-8bb0f0094875",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      }
-    },
-    {
-      "id": "doc-5c8d5924-de76-44d7-8ee0-3bb438674afc",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "榮田段",
-      "sectionCode": "0442",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1432-2"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1443"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1444"
-        }
-      ],
-      "items": [],
-      "serial": "724",
-      "caseNo": "1130-724",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "1502.98",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.5336448,
-          22.547268
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-5c8d5924-de76-44d7-8ee0-3bb438674afc",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      }
-    },
-    {
-      "id": "doc-0a09b2e5-5860-47b4-ad31-97193aac250b",
-      "type": "雜草垃圾",
-      "district": "內埔鄉",
-      "section": "龍潭段",
-      "sectionCode": "0433",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "內埔鄉",
-          "section": "龍潭段",
-          "sectionCode": "0433",
-          "lot": "291"
-        }
-      ],
-      "items": [],
-      "serial": "725",
-      "caseNo": "1130-725",
-      "notice": "2026-12-01",
-      "resultDate": "2026-12-01",
-      "due": "2026-12-04T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "2157.81",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T02:39:18.267Z",
-      "assignee": "p1",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.5971537972973,
-          22.67663
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-0a09b2e5-5860-47b4-ad31-97193aac250b",
-        "exportId": "24d5d0b1-6ec4-442a-b263-960e67b21445"
-      },
-      "originalArea": "2157.81",
-      "landArea": {
-        "schemaVersion": 1,
-        "unit": "㎡",
-        "total": "2157.81",
-        "signature": "[[\"屏東縣\",\"內埔鄉\",\"龍潭段\",\"291\",\"0433\"]]",
-        "checkedAt": "2026-12-01T02:42:23.751Z",
-        "stale": false,
-        "parcels": [
-          {
-            "county": "屏東縣",
-            "district": "內埔鄉",
-            "section": "龍潭段",
-            "lot": "291",
-            "sectionCode": "0433",
-            "area": "2157.81",
-            "source": "0433.json"
-          }
-        ]
-      }
-    },
-    {
-      "id": "doc-522c7a5c-0326-49b7-9cd9-988b6bbc6749",
-      "type": "雜草垃圾",
-      "district": "萬丹鄉",
-      "section": "萬全段",
-      "sectionCode": "0119",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "萬丹鄉",
-          "section": "萬全段",
-          "sectionCode": "0119",
-          "lot": "326"
-        },
-        {
-          "county": "屏東縣",
-          "district": "萬丹鄉",
-          "section": "萬全段",
-          "sectionCode": "0119",
-          "lot": "339"
-        },
-        {
-          "county": "屏東縣",
-          "district": "萬丹鄉",
-          "section": "萬全段",
-          "sectionCode": "0119",
-          "lot": "340"
-        },
-        {
-          "county": "屏東縣",
-          "district": "萬丹鄉",
-          "section": "萬全段",
-          "sectionCode": "0119",
-          "lot": "341-2"
-        },
-        {
-          "county": "屏東縣",
-          "district": "萬丹鄉",
-          "section": "萬全段",
-          "sectionCode": "0119",
-          "lot": "341-3"
-        }
-      ],
-      "items": [],
-      "serial": "726",
-      "caseNo": "1202-726",
-      "notice": "2026-12-02",
-      "resultDate": "2026-12-02",
-      "due": "2026-12-05T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "3468",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T03:55:16.512Z",
-      "assignee": "p1",
-      "completed": false,
-      "navigation": null,
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-522c7a5c-0326-49b7-9cd9-988b6bbc6749",
-        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
-      },
-      "completedAt": ""
-    },
-    {
-      "id": "doc-b412e419-b4d6-4a3e-bea7-2a38c800b4c5",
-      "type": "雜草垃圾",
-      "district": "屏東市",
-      "section": "龍華段",
-      "sectionCode": "0182",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "龍華段",
-          "sectionCode": "0182",
-          "lot": "1385"
-        }
-      ],
-      "items": [],
-      "serial": "727",
-      "caseNo": "1202-727",
-      "notice": "2026-12-02",
-      "resultDate": "2026-12-02",
-      "due": "2026-12-05T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "3482.83",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T03:55:16.512Z",
-      "assignee": "p1",
-      "completed": false,
-      "navigation": null,
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-b412e419-b4d6-4a3e-bea7-2a38c800b4c5",
-        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
-      }
-    },
-    {
-      "id": "doc-79c09bb6-a33c-4dac-8aa3-6b78a8996b17",
+      "id": "doc-49097d58-12dc-49c8-be42-435a3516caf9",
       "type": "雜草垃圾",
       "district": "屏東市",
       "section": "香揚段",
@@ -988,590 +295,39 @@
           "district": "屏東市",
           "section": "香揚段",
           "sectionCode": "0058",
-          "lot": "88"
+          "lot": "752-8"
         }
       ],
       "items": [],
-      "serial": "728",
-      "caseNo": "1202-728",
-      "notice": "2026-12-02",
-      "resultDate": "2026-12-02",
-      "due": "2026-12-05T17:00",
+      "serial": "744",
+      "caseNo": "1211-744",
+      "notice": "2026-12-11",
+      "resultDate": "2026-12-11",
+      "due": "2026-12-14T17:00",
       "vendor": "迎騰工程行",
       "sourcePerson": "",
-      "area": "8398",
+      "area": "1311",
       "source": "cw015-document",
       "row": 0,
-      "createdAt": "2026-12-01T03:55:16.512Z",
+      "createdAt": "2026-12-12T06:15:32.495Z",
       "assignee": "p1",
       "completed": false,
       "navigation": {
         "point": [
-          120.50551620563394,
-          22.6687385
+          120.5022014713891,
+          22.6640825
         ],
         "source": "auto",
         "confirmed": false
       },
       "documentSource": {
         "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-79c09bb6-a33c-4dac-8aa3-6b78a8996b17",
-        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
-      }
-    },
-    {
-      "id": "doc-027516a6-dc54-4b6e-83c6-bf0e58ec67b6",
-      "type": "雜草垃圾",
-      "district": "屏東市",
-      "section": "舊酒廠段",
-      "sectionCode": "1713",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "舊酒廠段",
-          "sectionCode": "1713",
-          "lot": "3-1"
-        },
-        {
-          "county": "屏東縣",
-          "district": "屏東市",
-          "section": "舊酒廠段",
-          "sectionCode": "1713",
-          "lot": "3"
-        }
-      ],
-      "items": [],
-      "serial": "729",
-      "caseNo": "1202-729",
-      "notice": "2026-12-02",
-      "resultDate": "2026-12-02",
-      "due": "2026-12-05T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "19524.52",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-01T03:55:16.512Z",
-      "assignee": "p1",
-      "completed": false,
-      "navigation": null,
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-027516a6-dc54-4b6e-83c6-bf0e58ec67b6",
-        "exportId": "2f42ddb0-6ca8-41c7-8f93-1ea1cca65453"
-      }
-    },
-    {
-      "id": "doc-c8cabd65-be2d-4ccf-8dc9-573ff9f286fb",
-      "type": "雜草垃圾",
-      "district": "潮州鎮",
-      "section": "榮田段",
-      "sectionCode": "0442",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1424"
-        },
-        {
-          "county": "屏東縣",
-          "district": "潮州鎮",
-          "section": "榮田段",
-          "sectionCode": "0442",
-          "lot": "1431"
-        }
-      ],
-      "items": [],
-      "serial": "738",
-      "caseNo": "1209-738",
-      "notice": "2026-12-09",
-      "resultDate": "2026-12-09",
-      "due": "2026-12-12T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "918.8",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-08T10:01:24.984Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.53482380898792,
-          22.546917
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-c8cabd65-be2d-4ccf-8dc9-573ff9f286fb",
-        "exportId": "9fd2e624-5282-48d5-88b7-8652ab629bc9"
-      }
-    },
-    {
-      "id": "doc-54d36fac-6db0-44d7-8d34-dee34e652cf7",
-      "type": "雜草垃圾",
-      "district": "恆春鎮",
-      "section": "城北段",
-      "sectionCode": "0731",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "恆春鎮",
-          "section": "城北段",
-          "sectionCode": "0731",
-          "lot": "511"
-        },
-        {
-          "county": "屏東縣",
-          "district": "恆春鎮",
-          "section": "城北段",
-          "sectionCode": "0731",
-          "lot": "509"
-        }
-      ],
-      "items": [],
-      "serial": "730",
-      "caseNo": "1205-730",
-      "notice": "2026-12-05",
-      "resultDate": "2026-12-05",
-      "due": "2026-12-08T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "1787.09",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-08T10:01:24.984Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.74828538682151,
-          22.004699000000002
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-54d36fac-6db0-44d7-8d34-dee34e652cf7",
-        "exportId": "9fd2e624-5282-48d5-88b7-8652ab629bc9"
-      }
-    },
-    {
-      "id": "doc-39018a25-82d9-43b7-878e-c8cb3f080fe6",
-      "type": "雜草垃圾",
-      "district": "東港鎮",
-      "section": "大東段",
-      "sectionCode": "0585",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "東港鎮",
-          "section": "大東段",
-          "sectionCode": "0585",
-          "lot": "1323-5"
-        }
-      ],
-      "items": [],
-      "serial": "731",
-      "caseNo": "1208-731",
-      "notice": "2026-12-08",
-      "resultDate": "2026-12-08",
-      "due": "2026-12-11T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "747",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-08T10:01:24.984Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.4595274066265,
-          22.461759
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-39018a25-82d9-43b7-878e-c8cb3f080fe6",
-        "exportId": "9fd2e624-5282-48d5-88b7-8652ab629bc9"
-      }
-    },
-    {
-      "id": "doc-8ca1d9bb-445d-4884-85ef-e2effbbe655e",
-      "type": "雜草垃圾",
-      "district": "東港鎮",
-      "section": "大東段",
-      "sectionCode": "0585",
-      "parcels": [
-        {
-          "county": "屏東縣",
-          "district": "東港鎮",
-          "section": "大東段",
-          "sectionCode": "0585",
-          "lot": "1173"
-        },
-        {
-          "county": "屏東縣",
-          "district": "東港鎮",
-          "section": "大東段",
-          "sectionCode": "0585",
-          "lot": "1174"
-        },
-        {
-          "county": "屏東縣",
-          "district": "東港鎮",
-          "section": "大東段",
-          "sectionCode": "0585",
-          "lot": "1323-6"
-        }
-      ],
-      "items": [],
-      "serial": "732",
-      "caseNo": "1208-732",
-      "notice": "2026-12-08",
-      "resultDate": "2026-12-08",
-      "due": "2026-12-11T17:00",
-      "vendor": "迎騰工程行",
-      "sourcePerson": "",
-      "area": "3612.63",
-      "source": "cw015-document",
-      "row": 0,
-      "createdAt": "2026-12-08T10:01:24.984Z",
-      "assignee": "p2",
-      "completed": false,
-      "navigation": {
-        "point": [
-          120.45996879030304,
-          22.462071
-        ],
-        "source": "auto",
-        "confirmed": false
-      },
-      "documentSource": {
-        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
-        "taskId": "doc-8ca1d9bb-445d-4884-85ef-e2effbbe655e",
-        "exportId": "9fd2e624-5282-48d5-88b7-8652ab629bc9"
+        "taskId": "doc-49097d58-12dc-49c8-be42-435a3516caf9",
+        "exportId": "9e47ccb3-77f8-43a4-b5d8-5a3b2027008f"
       }
     }
   ],
   "features": [
-    {
-      "id": "0568:349",
-      "code": "0568",
-      "lot": "349",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.387542,
-              22.346039
-            ],
-            [
-              120.38754,
-              22.346028
-            ],
-            [
-              120.387672,
-              22.345997
-            ],
-            [
-              120.38768,
-              22.346019
-            ],
-            [
-              120.387542,
-              22.346039
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.38754,
-        22.345997,
-        120.38768,
-        22.346039
-      ]
-    },
-    {
-      "id": "0732:576",
-      "code": "0732",
-      "lot": "576",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.749151,
-              21.990776
-            ],
-            [
-              120.749095,
-              21.990745
-            ],
-            [
-              120.74908,
-              21.990737
-            ],
-            [
-              120.749071,
-              21.99059
-            ],
-            [
-              120.748987,
-              21.990194
-            ],
-            [
-              120.748975,
-              21.989905
-            ],
-            [
-              120.748926,
-              21.989438
-            ],
-            [
-              120.748956,
-              21.989357
-            ],
-            [
-              120.749058,
-              21.989419
-            ],
-            [
-              120.749038,
-              21.989474
-            ],
-            [
-              120.749104,
-              21.989906
-            ],
-            [
-              120.749127,
-              21.990377
-            ],
-            [
-              120.749197,
-              21.990722
-            ],
-            [
-              120.749188,
-              21.990796
-            ],
-            [
-              120.749151,
-              21.990776
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.748926,
-        21.989357,
-        120.749197,
-        21.990796
-      ]
-    },
-    {
-      "id": "1006:550",
-      "code": "1006",
-      "lot": "550",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.460592,
-              22.500502
-            ],
-            [
-              120.460579,
-              22.500413
-            ],
-            [
-              120.460659,
-              22.500391
-            ],
-            [
-              120.460683,
-              22.50049
-            ],
-            [
-              120.460662,
-              22.500493
-            ],
-            [
-              120.460592,
-              22.500502
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.460579,
-        22.500391,
-        120.460683,
-        22.500502
-      ]
-    },
-    {
-      "id": "1006:552",
-      "code": "1006",
-      "lot": "552",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.460592,
-              22.500502
-            ],
-            [
-              120.460558,
-              22.500507
-            ],
-            [
-              120.460544,
-              22.500423
-            ],
-            [
-              120.460579,
-              22.500413
-            ],
-            [
-              120.460592,
-              22.500502
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.460544,
-        22.500413,
-        120.460592,
-        22.500507
-      ]
-    },
-    {
-      "id": "1006:621-1",
-      "code": "1006",
-      "lot": "621-1",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.4598,
-              22.50034
-            ],
-            [
-              120.459842,
-              22.500295
-            ],
-            [
-              120.459916,
-              22.500565
-            ],
-            [
-              120.45987,
-              22.50057
-            ],
-            [
-              120.4598,
-              22.50034
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.4598,
-        22.500295,
-        120.459916,
-        22.50057
-      ]
-    },
-    {
-      "id": "0583:677",
-      "code": "0583",
-      "lot": "677",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.466839,
-              22.472998
-            ],
-            [
-              120.466778,
-              22.472906
-            ],
-            [
-              120.466774,
-              22.472875
-            ],
-            [
-              120.466746,
-              22.472785
-            ],
-            [
-              120.466705,
-              22.472451
-            ],
-            [
-              120.466715,
-              22.472448
-            ],
-            [
-              120.466756,
-              22.472776
-            ],
-            [
-              120.466768,
-              22.472826
-            ],
-            [
-              120.466784,
-              22.472777
-            ],
-            [
-              120.466743,
-              22.472442
-            ],
-            [
-              120.466762,
-              22.472438
-            ],
-            [
-              120.466772,
-              22.472528
-            ],
-            [
-              120.466806,
-              22.472822
-            ],
-            [
-              120.466839,
-              22.472998
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.466705,
-        22.472438,
-        120.466839,
-        22.472998
-      ]
-    },
     {
       "id": "1733:574",
       "code": "1733",
@@ -1797,3667 +553,725 @@
       ]
     },
     {
-      "id": "0030:776-10",
-      "code": "0030",
-      "lot": "776-10",
+      "id": "屏東縣|1000:83",
+      "code": "1000",
+      "lot": "83",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.47377,
-              22.683953
+              120.459977,
+              22.465829
             ],
             [
-              120.473773,
-              22.683953
+              120.459766,
+              22.46589
             ],
             [
-              120.473804,
-              22.683957
+              120.459681,
+              22.465636
             ],
             [
-              120.473799,
-              22.68397
+              120.459693,
+              22.465632
             ],
             [
-              120.473798,
-              22.683974
+              120.459734,
+              22.465621
             ],
             [
-              120.47379,
-              22.684006
+              120.459813,
+              22.465598
             ],
             [
-              120.473781,
-              22.684043
+              120.45989,
+              22.465576
             ],
             [
-              120.473772,
-              22.684078
+              120.459892,
+              22.465575
             ],
             [
-              120.473763,
-              22.684114
+              120.459903,
+              22.46561
             ],
             [
-              120.473754,
-              22.684151
+              120.459915,
+              22.465645
             ],
             [
-              120.473745,
-              22.684187
-            ],
-            [
-              120.473735,
-              22.684223
-            ],
-            [
-              120.473723,
-              22.68427
-            ],
-            [
-              120.473692,
-              22.684267
-            ],
-            [
-              120.473694,
-              22.684258
-            ],
-            [
-              120.47377,
-              22.683953
+              120.459977,
+              22.465829
             ]
           ]
         ]
       ],
       "bbox": [
-        120.473692,
-        22.683953,
-        120.473804,
-        22.68427
+        120.459681,
+        22.465575,
+        120.459977,
+        22.46589
       ]
     },
     {
-      "id": "0481:117",
-      "code": "0481",
-      "lot": "117",
+      "id": "屏東縣|0059:438",
+      "code": "0059",
+      "lot": "438",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.544169,
-              22.54862
+              120.499727,
+              22.674295
             ],
             [
-              120.544138,
-              22.548472
+              120.49971,
+              22.674245
             ],
             [
-              120.544135,
-              22.548435
+              120.499896,
+              22.674194
             ],
             [
-              120.544135,
-              22.548404
+              120.499954,
+              22.674377
             ],
             [
-              120.544213,
-              22.548404
+              120.499813,
+              22.674415
             ],
             [
-              120.544193,
-              22.54862
+              120.499803,
+              22.674409
             ],
             [
-              120.544169,
-              22.54862
+              120.499786,
+              22.674354
+            ],
+            [
+              120.499773,
+              22.674315
+            ],
+            [
+              120.49977,
+              22.674314
+            ],
+            [
+              120.499756,
+              22.674308
+            ],
+            [
+              120.499727,
+              22.674295
             ]
           ]
         ]
       ],
       "bbox": [
-        120.544135,
-        22.548404,
-        120.544213,
-        22.54862
+        120.49971,
+        22.674194,
+        120.499954,
+        22.674415
       ]
     },
     {
-      "id": "0481:118",
-      "code": "0481",
-      "lot": "118",
+      "id": "屏東縣|0059:436-1",
+      "code": "0059",
+      "lot": "436-1",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.544043,
-              22.548403
+              120.499954,
+              22.674377
             ],
             [
-              120.544135,
-              22.548404
+              120.499992,
+              22.674493
             ],
             [
-              120.544135,
-              22.548435
+              120.499848,
+              22.67453
             ],
             [
-              120.544138,
-              22.548472
+              120.49985,
+              22.674509
             ],
             [
-              120.544169,
-              22.54862
+              120.499848,
+              22.674509
             ],
             [
-              120.544193,
-              22.54862
+              120.499849,
+              22.674493
             ],
             [
-              120.54419,
-              22.548651
+              120.499848,
+              22.674492
             ],
             [
-              120.544128,
-              22.548651
+              120.499851,
+              22.67444
             ],
             [
-              120.544106,
-              22.548608
+              120.499851,
+              22.67443
             ],
             [
-              120.544054,
-              22.548419
+              120.49985,
+              22.674429
             ],
             [
-              120.544043,
-              22.548403
+              120.499824,
+              22.674419
+            ],
+            [
+              120.499813,
+              22.674415
+            ],
+            [
+              120.499954,
+              22.674377
             ]
           ]
         ]
       ],
       "bbox": [
-        120.544043,
-        22.548403,
-        120.544193,
-        22.548651
+        120.499813,
+        22.674377,
+        120.499992,
+        22.67453
       ]
     },
     {
-      "id": "1514:85",
-      "code": "1514",
-      "lot": "85",
+      "id": "屏東縣|0059:438-1",
+      "code": "0059",
+      "lot": "438-1",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.54367,
-              22.546352
+              120.49988,
+              22.674144
             ],
             [
-              120.543625,
-              22.54606
+              120.499896,
+              22.674194
             ],
             [
-              120.543616,
-              22.546002
+              120.49971,
+              22.674245
             ],
             [
-              120.543609,
-              22.545952
+              120.499689,
+              22.674178
             ],
             [
-              120.543601,
-              22.545902
+              120.499685,
+              22.674173
             ],
             [
-              120.543594,
-              22.545856
+              120.499762,
+              22.674164
             ],
             [
-              120.543588,
-              22.545815
+              120.499852,
+              22.674144
             ],
             [
-              120.54358,
-              22.545766
-            ],
-            [
-              120.543599,
-              22.545777
-            ],
-            [
-              120.543614,
-              22.545734
-            ],
-            [
-              120.543593,
-              22.54573
-            ],
-            [
-              120.543605,
-              22.545721
-            ],
-            [
-              120.54393,
-              22.545814
-            ],
-            [
-              120.543793,
-              22.546278
-            ],
-            [
-              120.543752,
-              22.546303
-            ],
-            [
-              120.54367,
-              22.546352
+              120.49988,
+              22.674144
             ]
           ]
         ]
       ],
       "bbox": [
-        120.54358,
-        22.545721,
-        120.54393,
-        22.546352
+        120.499685,
+        22.674144,
+        120.499896,
+        22.674245
       ]
     },
     {
-      "id": "1514:86",
-      "code": "1514",
-      "lot": "86",
+      "id": "屏東縣|0045:154",
+      "code": "0045",
+      "lot": "154",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.543605,
-              22.545721
+              120.506831,
+              22.673832
             ],
             [
-              120.543596,
-              22.545718
+              120.506827,
+              22.673757
             ],
             [
-              120.543557,
-              22.545707
+              120.507151,
+              22.673744
             ],
             [
-              120.543634,
-              22.545654
+              120.507157,
+              22.673892
             ],
             [
-              120.543678,
-              22.545666
+              120.507164,
+              22.674028
             ],
             [
-              120.543605,
-              22.545721
+              120.507013,
+              22.674033
+            ],
+            [
+              120.507017,
+              22.674102
+            ],
+            [
+              120.506995,
+              22.674104
+            ],
+            [
+              120.506987,
+              22.67401
+            ],
+            [
+              120.506898,
+              22.674016
+            ],
+            [
+              120.506879,
+              22.673858
+            ],
+            [
+              120.506831,
+              22.673832
             ]
           ]
         ]
       ],
       "bbox": [
-        120.543557,
-        22.545654,
-        120.543678,
-        22.545721
+        120.506827,
+        22.673744,
+        120.507164,
+        22.674104
       ]
     },
     {
-      "id": "1514:87",
-      "code": "1514",
-      "lot": "87",
+      "id": "屏東縣|0045:154-4",
+      "code": "0045",
+      "lot": "154-4",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.543591,
-              22.545641
+              120.506912,
+              22.674134
             ],
             [
-              120.543634,
-              22.545654
+              120.506898,
+              22.674016
             ],
             [
-              120.543557,
-              22.545707
+              120.506987,
+              22.67401
             ],
             [
-              120.54355,
-              22.545662
+              120.506995,
+              22.674104
             ],
             [
-              120.543591,
-              22.545641
+              120.507017,
+              22.674102
+            ],
+            [
+              120.507031,
+              22.674324
+            ],
+            [
+              120.506861,
+              22.674332
+            ],
+            [
+              120.50686,
+              22.674326
+            ],
+            [
+              120.506935,
+              22.674314
+            ],
+            [
+              120.506912,
+              22.674134
             ]
           ]
         ]
       ],
       "bbox": [
-        120.54355,
-        22.545641,
-        120.543634,
-        22.545707
+        120.50686,
+        22.67401,
+        120.507031,
+        22.674332
       ]
     },
     {
-      "id": "1514:224-10",
-      "code": "1514",
-      "lot": "224-10",
+      "id": "屏東縣|0045:762",
+      "code": "0045",
+      "lot": "762",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.545842,
-              22.543228
+              120.505029,
+              22.672237
             ],
             [
-              120.545854,
-              22.543192
+              120.505139,
+              22.672246
             ],
             [
-              120.545867,
-              22.543155
+              120.50534,
+              22.672262
             ],
             [
-              120.545879,
-              22.543122
+              120.505558,
+              22.672279
             ],
             [
-              120.545882,
-              22.5431
+              120.505705,
+              22.672291
             ],
             [
-              120.545887,
-              22.543074
+              120.505726,
+              22.672293
             ],
             [
-              120.545893,
-              22.543032
+              120.505757,
+              22.672359
             ],
             [
-              120.5459,
-              22.542988
+              120.505729,
+              22.672367
             ],
             [
-              120.545908,
-              22.54294
+              120.50507,
+              22.672364
             ],
             [
-              120.545916,
-              22.542894
-            ],
-            [
-              120.545923,
-              22.542848
-            ],
-            [
-              120.545936,
-              22.542765
-            ],
-            [
-              120.545943,
-              22.542725
-            ],
-            [
-              120.545949,
-              22.542688
-            ],
-            [
-              120.545982,
-              22.542708
-            ],
-            [
-              120.545913,
-              22.543126
-            ],
-            [
-              120.545902,
-              22.543177
-            ],
-            [
-              120.545893,
-              22.543217
-            ],
-            [
-              120.545888,
-              22.54324
-            ],
-            [
-              120.545842,
-              22.543228
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.545842,
-        22.542688,
-        120.545982,
-        22.54324
-      ]
-    },
-    {
-      "id": "1514:228",
-      "code": "1514",
-      "lot": "228",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.545878,
-              22.544045
-            ],
-            [
-              120.54576,
-              22.544036
-            ],
-            [
-              120.545777,
-              22.543892
-            ],
-            [
-              120.545781,
-              22.543892
-            ],
-            [
-              120.545789,
-              22.543839
-            ],
-            [
-              120.545796,
-              22.543801
-            ],
-            [
-              120.545801,
-              22.543766
-            ],
-            [
-              120.545809,
-              22.543731
-            ],
-            [
-              120.545815,
-              22.543694
-            ],
-            [
-              120.545821,
-              22.543659
-            ],
-            [
-              120.545829,
-              22.543627
-            ],
-            [
-              120.545752,
-              22.543616
-            ],
-            [
-              120.545764,
-              22.543583
-            ],
-            [
-              120.545837,
-              22.543592
-            ],
-            [
-              120.545847,
-              22.543557
-            ],
-            [
-              120.545776,
-              22.543549
-            ],
-            [
-              120.545782,
-              22.543532
-            ],
-            [
-              120.545789,
-              22.543514
-            ],
-            [
-              120.545797,
-              22.543515
-            ],
-            [
-              120.545816,
-              22.543481
-            ],
-            [
-              120.545831,
-              22.543448
-            ],
-            [
-              120.545833,
-              22.543449
-            ],
-            [
-              120.545888,
-              22.543465
-            ],
-            [
-              120.545898,
-              22.543442
-            ],
-            [
-              120.54592,
-              22.543403
-            ],
-            [
-              120.545862,
-              22.543378
-            ],
-            [
-              120.545839,
-              22.543375
-            ],
-            [
-              120.545858,
-              22.543324
-            ],
-            [
-              120.545954,
-              22.543336
-            ],
-            [
-              120.545966,
-              22.543259
-            ],
-            [
-              120.545888,
-              22.54324
-            ],
-            [
-              120.545893,
-              22.543217
-            ],
-            [
-              120.545902,
-              22.543177
-            ],
-            [
-              120.545913,
-              22.543126
-            ],
-            [
-              120.545982,
-              22.542708
-            ],
-            [
-              120.546021,
-              22.542732
-            ],
-            [
-              120.546025,
-              22.542688
-            ],
-            [
-              120.546029,
-              22.542641
-            ],
-            [
-              120.545996,
-              22.542622
-            ],
-            [
-              120.546045,
-              22.542326
-            ],
-            [
-              120.546057,
-              22.542325
-            ],
-            [
-              120.546069,
-              22.542325
-            ],
-            [
-              120.546081,
-              22.542324
-            ],
-            [
-              120.546094,
-              22.542325
-            ],
-            [
-              120.546106,
-              22.542325
-            ],
-            [
-              120.54622,
-              22.542331
-            ],
-            [
-              120.546234,
-              22.542332
-            ],
-            [
-              120.546247,
-              22.542332
-            ],
-            [
-              120.546261,
-              22.542332
-            ],
-            [
-              120.546246,
-              22.542401
-            ],
-            [
-              120.546178,
-              22.542722
-            ],
-            [
-              120.546111,
-              22.542963
-            ],
-            [
-              120.546104,
-              22.543198
-            ],
-            [
-              120.546121,
-              22.543237
-            ],
-            [
-              120.546044,
-              22.543462
-            ],
-            [
-              120.546013,
-              22.543567
-            ],
-            [
-              120.545989,
-              22.543568
-            ],
-            [
-              120.545973,
-              22.543593
-            ],
-            [
-              120.545974,
-              22.543625
-            ],
-            [
-              120.545953,
-              22.543729
-            ],
-            [
-              120.54595,
-              22.54377
-            ],
-            [
-              120.5459,
-              22.543765
-            ],
-            [
-              120.545899,
-              22.543777
-            ],
-            [
-              120.545885,
-              22.54397
-            ],
-            [
-              120.545892,
-              22.543971
-            ],
-            [
-              120.545879,
-              22.543989
-            ],
-            [
-              120.545885,
-              22.544023
-            ],
-            [
-              120.545878,
-              22.544045
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.545752,
-        22.542324,
-        120.546261,
-        22.544045
-      ]
-    },
-    {
-      "id": "1514:962",
-      "code": "1514",
-      "lot": "962",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.546285,
-              22.542231
-            ],
-            [
-              120.54627,
-              22.542232
-            ],
-            [
-              120.546256,
-              22.542233
-            ],
-            [
-              120.546194,
-              22.542221
-            ],
-            [
-              120.546137,
-              22.542211
-            ],
-            [
-              120.546154,
-              22.541906
-            ],
-            [
-              120.546151,
-              22.541881
-            ],
-            [
-              120.546258,
-              22.541915
-            ],
-            [
-              120.546285,
-              22.542231
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.546137,
-        22.541881,
-        120.546285,
-        22.542233
-      ]
-    },
-    {
-      "id": "1514:962-2",
-      "code": "1514",
-      "lot": "962-2",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.54606,
-              22.542226
-            ],
-            [
-              120.546082,
-              22.542086
-            ],
-            [
-              120.546097,
-              22.541961
-            ],
-            [
-              120.546108,
-              22.541867
-            ],
-            [
-              120.546122,
-              22.541872
-            ],
-            [
-              120.546122,
-              22.541873
-            ],
-            [
-              120.546125,
-              22.541903
-            ],
-            [
-              120.546108,
-              22.542226
-            ],
-            [
-              120.546092,
-              22.542225
-            ],
-            [
-              120.546076,
-              22.542225
-            ],
-            [
-              120.54606,
-              22.542226
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.54606,
-        22.541867,
-        120.546125,
-        22.542226
-      ]
-    },
-    {
-      "id": "0442:1424",
-      "code": "0442",
-      "lot": "1424",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.534376,
-              22.547005
-            ],
-            [
-              120.5345,
-              22.546926
-            ],
-            [
-              120.535105,
-              22.546855
-            ],
-            [
-              120.535142,
-              22.546908
-            ],
-            [
-              120.534376,
-              22.547005
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.534376,
-        22.546855,
-        120.535142,
-        22.547005
-      ]
-    },
-    {
-      "id": "0442:1429",
-      "code": "0442",
-      "lot": "1429",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.5345,
-              22.546926
-            ],
-            [
-              120.534945,
-              22.546623
-            ],
-            [
-              120.535105,
-              22.546855
-            ],
-            [
-              120.5345,
-              22.546926
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.5345,
-        22.546623,
-        120.535105,
-        22.546926
-      ]
-    },
-    {
-      "id": "0442:1430",
-      "code": "0442",
-      "lot": "1430",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533917,
-              22.546994
-            ],
-            [
-              120.534168,
-              22.546806
-            ],
-            [
-              120.53443,
-              22.546771
-            ],
-            [
-              120.534468,
-              22.546746
-            ],
-            [
-              120.534547,
-              22.546786
-            ],
-            [
-              120.534664,
-              22.54675
-            ],
-            [
-              120.534901,
-              22.546572
-            ],
-            [
-              120.534945,
-              22.546623
-            ],
-            [
-              120.5345,
-              22.546926
-            ],
-            [
-              120.533917,
-              22.546994
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.533917,
-        22.546572,
-        120.534945,
-        22.546994
-      ]
-    },
-    {
-      "id": "0442:1431",
-      "code": "0442",
-      "lot": "1431",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533853,
-              22.547071
-            ],
-            [
-              120.533793,
-              22.547079
-            ],
-            [
-              120.533902,
-              22.547006
-            ],
-            [
-              120.533917,
-              22.546994
-            ],
-            [
-              120.5345,
-              22.546926
-            ],
-            [
-              120.534376,
-              22.547005
-            ],
-            [
-              120.533853,
-              22.547071
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.533793,
-        22.546926,
-        120.5345,
-        22.547079
-      ]
-    },
-    {
-      "id": "0439:182",
-      "code": "0439",
-      "lot": "182",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.531774,
-              22.547612
-            ],
-            [
-              120.531685,
-              22.547597
-            ],
-            [
-              120.531703,
-              22.547522
-            ],
-            [
-              120.531535,
-              22.547549
-            ],
-            [
-              120.531454,
-              22.547539
-            ],
-            [
-              120.531419,
-              22.54754
-            ],
-            [
-              120.531832,
-              22.547463
-            ],
-            [
-              120.532528,
-              22.547375
-            ],
-            [
-              120.532529,
-              22.547375
-            ],
-            [
-              120.532575,
-              22.547379
-            ],
-            [
-              120.533373,
-              22.547274
-            ],
-            [
-              120.533383,
-              22.547267
-            ],
-            [
-              120.533499,
-              22.547252
-            ],
-            [
-              120.533497,
-              22.547254
-            ],
-            [
-              120.533472,
-              22.547295
-            ],
-            [
-              120.532635,
-              22.547451
-            ],
-            [
-              120.5322,
-              22.547485
-            ],
-            [
-              120.532248,
-              22.547523
-            ],
-            [
-              120.531774,
-              22.547612
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.531419,
-        22.547252,
-        120.533499,
-        22.547612
-      ]
-    },
-    {
-      "id": "0439:183",
-      "code": "0439",
-      "lot": "183",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533053,
-              22.547418
-            ],
-            [
-              120.532968,
-              22.547425
-            ],
-            [
-              120.533429,
-              22.547367
-            ],
-            [
-              120.533388,
-              22.547435
-            ],
-            [
-              120.533012,
-              22.547699
-            ],
-            [
-              120.533023,
-              22.547837
-            ],
-            [
-              120.532797,
-              22.547899
-            ],
-            [
-              120.532717,
-              22.548068
-            ],
-            [
-              120.532689,
-              22.548059
-            ],
-            [
-              120.532363,
-              22.547922
-            ],
-            [
-              120.532345,
-              22.547863
-            ],
-            [
-              120.532044,
-              22.547711
-            ],
-            [
-              120.531812,
-              22.547618
-            ],
-            [
-              120.531804,
-              22.547617
-            ],
-            [
-              120.532267,
-              22.547538
-            ],
-            [
-              120.532354,
-              22.547607
-            ],
-            [
-              120.532518,
-              22.547743
-            ],
-            [
-              120.532647,
-              22.547756
-            ],
-            [
-              120.5328,
-              22.547687
-            ],
-            [
-              120.533053,
-              22.547418
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.531804,
-        22.547367,
-        120.533429,
-        22.548068
-      ]
-    },
-    {
-      "id": "0439:183-2",
-      "code": "0439",
-      "lot": "183-2",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533446,
-              22.547338
-            ],
-            [
-              120.532968,
-              22.547425
-            ],
-            [
-              120.532635,
-              22.547451
-            ],
-            [
-              120.533472,
-              22.547295
-            ],
-            [
-              120.533446,
-              22.547338
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.532635,
-        22.547295,
-        120.533472,
-        22.547451
-      ]
-    },
-    {
-      "id": "0442:1432-2",
-      "code": "0442",
-      "lot": "1432-2",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533447,
-              22.547337
-            ],
-            [
-              120.533472,
-              22.547294
-            ],
-            [
-              120.533496,
-              22.547254
-            ],
-            [
-              120.5335,
-              22.547252
-            ],
-            [
-              120.533755,
-              22.54722
-            ],
-            [
-              120.533801,
-              22.547254
-            ],
-            [
-              120.533803,
-              22.547282
-            ],
-            [
-              120.533447,
-              22.547337
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.533447,
-        22.54722,
-        120.533803,
-        22.547337
-      ]
-    },
-    {
-      "id": "0442:1443",
-      "code": "0442",
-      "lot": "1443",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533645,
-              22.547501
-            ],
-            [
-              120.533637,
-              22.547466
-            ],
-            [
-              120.533811,
-              22.54736
-            ],
-            [
-              120.533823,
-              22.547481
-            ],
-            [
-              120.533772,
-              22.547486
-            ],
-            [
-              120.533645,
-              22.547501
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.533637,
-        22.54736,
-        120.533823,
-        22.547501
-      ]
-    },
-    {
-      "id": "0442:1444",
-      "code": "0442",
-      "lot": "1444",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.533637,
-              22.547466
-            ],
-            [
-              120.533634,
-              22.54745
-            ],
-            [
-              120.533271,
-              22.547532
-            ],
-            [
-              120.533303,
-              22.547682
-            ],
-            [
-              120.533095,
-              22.547817
-            ],
-            [
-              120.533022,
-              22.547837
-            ],
-            [
-              120.533012,
-              22.547698
-            ],
-            [
-              120.533388,
-              22.547435
-            ],
-            [
-              120.533428,
-              22.547367
-            ],
-            [
-              120.533772,
-              22.547325
-            ],
-            [
-              120.53381,
-              22.547353
-            ],
-            [
-              120.533811,
-              22.54736
-            ],
-            [
-              120.533637,
-              22.547466
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.533012,
-        22.547325,
-        120.533811,
-        22.547837
-      ]
-    },
-    {
-      "id": "0433:291",
-      "code": "0433",
-      "lot": "291",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.597274,
-              22.676566
-            ],
-            [
-              120.597281,
-              22.676572
-            ],
-            [
-              120.597431,
-              22.676688
-            ],
-            [
-              120.5973,
-              22.676871
-            ],
-            [
-              120.597252,
-              22.676877
-            ],
-            [
-              120.596712,
-              22.676433
-            ],
-            [
-              120.596895,
-              22.676249
-            ],
-            [
-              120.597079,
-              22.676262
-            ],
-            [
-              120.597067,
-              22.676283
-            ],
-            [
-              120.597016,
-              22.676365
-            ],
-            [
-              120.597274,
-              22.676566
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.596712,
-        22.676249,
-        120.597431,
-        22.676877
-      ]
-    },
-    {
-      "id": "0058:88",
-      "code": "0058",
-      "lot": "88",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.50604,
-              22.668549
-            ],
-            [
-              120.506055,
-              22.668549
-            ],
-            [
-              120.506088,
-              22.668552
-            ],
-            [
-              120.506109,
-              22.668556
-            ],
-            [
-              120.506129,
-              22.668561
-            ],
-            [
-              120.506157,
-              22.668571
-            ],
-            [
-              120.506182,
-              22.668581
-            ],
-            [
-              120.506603,
-              22.668819
-            ],
-            [
-              120.505941,
-              22.669184
-            ],
-            [
-              120.505942,
-              22.668904
-            ],
-            [
-              120.505944,
-              22.66856
-            ],
-            [
-              120.50604,
-              22.668549
+              120.505029,
+              22.672237
             ]
           ]
         ],
         [
           [
             [
-              120.504948,
-              22.668529
+              120.505071,
+              22.672363
             ],
             [
-              120.505011,
-              22.668559
+              120.50573,
+              22.672366
             ],
             [
-              120.505099,
-              22.668614
+              120.50562,
+              22.672397
             ],
             [
-              120.505229,
-              22.668626
+              120.505127,
+              22.672536
             ],
             [
-              120.505251,
-              22.668622
-            ],
-            [
-              120.50529,
-              22.668624
-            ],
-            [
-              120.505371,
-              22.668625
-            ],
-            [
-              120.505429,
-              22.66862
-            ],
-            [
-              120.505946,
-              22.668559
-            ],
-            [
-              120.505945,
-              22.668851
-            ],
-            [
-              120.505944,
-              22.669183
-            ],
-            [
-              120.505532,
-              22.66941
-            ],
-            [
-              120.505426,
-              22.669273
-            ],
-            [
-              120.505442,
-              22.669275
-            ],
-            [
-              120.505165,
-              22.668856
-            ],
-            [
-              120.504948,
-              22.668529
+              120.505071,
+              22.672363
             ]
           ]
         ]
       ],
       "bbox": [
-        120.504948,
-        22.668529,
-        120.506603,
-        22.66941
+        120.505029,
+        22.672237,
+        120.505757,
+        22.672536
       ]
     },
     {
-      "id": "0119:326",
-      "code": "0119",
-      "lot": "326",
+      "id": "屏東縣|0045:848",
+      "code": "0045",
+      "lot": "848",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.491757,
-              22.594569
+              120.505017,
+              22.672201
             ],
             [
-              120.491746,
-              22.594569
+              120.505072,
+              22.672203
             ],
             [
-              120.491735,
-              22.594569
+              120.505072,
+              22.672213
             ],
             [
-              120.491724,
-              22.594569
+              120.50516,
+              22.672213
             ],
             [
-              120.491713,
-              22.59457
+              120.505232,
+              22.672213
             ],
             [
-              120.491702,
-              22.594571
+              120.505232,
+              22.672195
             ],
             [
-              120.491691,
-              22.594571
+              120.505246,
+              22.672196
             ],
             [
-              120.49168,
-              22.594572
+              120.505309,
+              22.672203
             ],
             [
-              120.491669,
-              22.594573
+              120.505327,
+              22.672205
             ],
             [
-              120.491657,
-              22.594574
+              120.505408,
+              22.672213
             ],
             [
-              120.491645,
-              22.594575
+              120.505474,
+              22.67222
             ],
             [
-              120.491633,
-              22.594577
+              120.505498,
+              22.672269
             ],
             [
-              120.49162,
-              22.594578
+              120.505562,
+              22.672248
             ],
             [
-              120.491608,
-              22.59458
+              120.505572,
+              22.672269
             ],
             [
-              120.491596,
-              22.594582
+              120.505635,
+              22.672244
             ],
             [
-              120.491535,
-              22.594571
+              120.505642,
+              22.672259
             ],
             [
-              120.491367,
-              22.594563
+              120.505684,
+              22.672243
             ],
             [
-              120.49136,
-              22.594406
+              120.505703,
+              22.672245
             ],
             [
-              120.491648,
-              22.594394
+              120.505726,
+              22.672293
             ],
             [
-              120.491749,
-              22.59439
+              120.505705,
+              22.672291
             ],
             [
-              120.491757,
-              22.594569
+              120.505558,
+              22.672279
+            ],
+            [
+              120.50534,
+              22.672262
+            ],
+            [
+              120.505139,
+              22.672246
+            ],
+            [
+              120.505029,
+              22.672237
+            ],
+            [
+              120.505028,
+              22.672235
+            ],
+            [
+              120.505017,
+              22.672201
             ]
           ]
         ]
       ],
       "bbox": [
-        120.49136,
-        22.59439,
-        120.491757,
-        22.594582
+        120.505017,
+        22.672195,
+        120.505726,
+        22.672293
       ]
     },
     {
-      "id": "0119:339",
-      "code": "0119",
-      "lot": "339",
+      "id": "0058:752-8",
+      "code": "0058",
+      "lot": "752-8",
       "lands": [],
       "polygons": [
         [
           [
             [
-              120.49127,
-              22.594557
+              120.502227,
+              22.664225
             ],
             [
-              120.491106,
-              22.594546
+              120.502269,
+              22.664225
             ],
             [
-              120.490977,
-              22.594535
+              120.502432,
+              22.664225
             ],
             [
-              120.490974,
-              22.594475
+              120.502434,
+              22.664229
             ],
             [
-              120.491266,
-              22.594464
+              120.502465,
+              22.664293
             ],
             [
-              120.49127,
-              22.594557
+              120.502452,
+              22.664299
+            ],
+            [
+              120.502468,
+              22.664328
+            ],
+            [
+              120.502484,
+              22.664356
+            ],
+            [
+              120.502493,
+              22.664373
+            ],
+            [
+              120.502349,
+              22.664419
+            ],
+            [
+              120.502227,
+              22.664225
             ]
           ]
-        ]
-      ],
-      "bbox": [
-        120.490974,
-        22.594464,
-        120.49127,
-        22.594557
-      ]
-    },
-    {
-      "id": "0119:340",
-      "code": "0119",
-      "lot": "340",
-      "lands": [],
-      "polygons": [
+        ],
         [
           [
             [
-              120.491264,
-              22.594428
+              120.502068,
+              22.663917
             ],
             [
-              120.490973,
-              22.594439
+              120.502138,
+              22.663954
             ],
             [
-              120.49096,
-              22.59416
+              120.502235,
+              22.664006
             ],
             [
-              120.490961,
-              22.594148
+              120.502327,
+              22.664067
             ],
             [
-              120.490964,
-              22.594136
+              120.502375,
+              22.664151
             ],
             [
-              120.490971,
-              22.594126
+              120.502407,
+              22.664188
             ],
             [
-              120.49098,
-              22.594117
+              120.502433,
+              22.664227
             ],
             [
-              120.490991,
-              22.59411
+              120.502227,
+              22.664226
             ],
             [
-              120.491003,
-              22.594105
+              120.502193,
+              22.664173
             ],
             [
-              120.491016,
-              22.594103
+              120.502067,
+              22.664098
             ],
             [
-              120.491248,
-              22.594094
-            ],
-            [
-              120.491264,
-              22.594428
+              120.502068,
+              22.663917
             ]
           ]
-        ]
-      ],
-      "bbox": [
-        120.49096,
-        22.594094,
-        120.491264,
-        22.594439
-      ]
-    },
-    {
-      "id": "0119:341-2",
-      "code": "0119",
-      "lot": "341-2",
-      "lands": [],
-      "polygons": [
+        ],
         [
           [
             [
-              120.491264,
-              22.594428
+              120.501952,
+              22.663852
             ],
             [
-              120.491266,
-              22.594464
+              120.501954,
+              22.663854
             ],
             [
-              120.490974,
-              22.594475
+              120.501973,
+              22.663866
             ],
             [
-              120.490973,
-              22.594439
+              120.502002,
+              22.663881
             ],
             [
-              120.491264,
-              22.594428
+              120.50207,
+              22.663917
+            ],
+            [
+              120.502069,
+              22.664098
+            ],
+            [
+              120.50193,
+              22.664017
+            ],
+            [
+              120.501915,
+              22.663895
+            ],
+            [
+              120.501952,
+              22.663852
             ]
           ]
         ]
       ],
       "bbox": [
-        120.490973,
-        22.594428,
-        120.491266,
-        22.594475
-      ]
-    },
-    {
-      "id": "0119:341-3",
-      "code": "0119",
-      "lot": "341-3",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.491842,
-              22.594296
-            ],
-            [
-              120.491844,
-              22.594342
-            ],
-            [
-              120.491846,
-              22.594388
-            ],
-            [
-              120.491855,
-              22.594572
-            ],
-            [
-              120.491844,
-              22.594571
-            ],
-            [
-              120.491833,
-              22.59457
-            ],
-            [
-              120.491822,
-              22.59457
-            ],
-            [
-              120.491812,
-              22.594569
-            ],
-            [
-              120.491801,
-              22.594569
-            ],
-            [
-              120.49179,
-              22.594569
-            ],
-            [
-              120.491779,
-              22.594569
-            ],
-            [
-              120.491768,
-              22.594569
-            ],
-            [
-              120.491757,
-              22.594569
-            ],
-            [
-              120.491749,
-              22.59439
-            ],
-            [
-              120.49136,
-              22.594406
-            ],
-            [
-              120.491367,
-              22.594563
-            ],
-            [
-              120.49127,
-              22.594557
-            ],
-            [
-              120.491266,
-              22.594464
-            ],
-            [
-              120.491264,
-              22.594428
-            ],
-            [
-              120.491248,
-              22.594094
-            ],
-            [
-              120.491346,
-              22.59409
-            ],
-            [
-              120.491356,
-              22.594315
-            ],
-            [
-              120.491842,
-              22.594296
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.491248,
-        22.59409,
-        120.491855,
-        22.594572
-      ]
-    },
-    {
-      "id": "0182:1385",
-      "code": "0182",
-      "lot": "1385",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.484312,
-              22.638569
-            ],
-            [
-              120.484816,
-              22.638538
-            ],
-            [
-              120.48477,
-              22.637972
-            ],
-            [
-              120.484756,
-              22.63769
-            ],
-            [
-              120.484838,
-              22.637775
-            ],
-            [
-              120.484841,
-              22.637846
-            ],
-            [
-              120.484843,
-              22.637885
-            ],
-            [
-              120.484845,
-              22.637924
-            ],
-            [
-              120.484847,
-              22.637966
-            ],
-            [
-              120.484851,
-              22.638008
-            ],
-            [
-              120.484855,
-              22.638054
-            ],
-            [
-              120.484859,
-              22.638098
-            ],
-            [
-              120.484863,
-              22.638135
-            ],
-            [
-              120.484867,
-              22.638186
-            ],
-            [
-              120.48487,
-              22.638254
-            ],
-            [
-              120.484878,
-              22.638347
-            ],
-            [
-              120.484888,
-              22.638466
-            ],
-            [
-              120.484894,
-              22.638534
-            ],
-            [
-              120.484952,
-              22.63853
-            ],
-            [
-              120.4854,
-              22.63849
-            ],
-            [
-              120.4854,
-              22.638577
-            ],
-            [
-              120.485349,
-              22.638581
-            ],
-            [
-              120.485355,
-              22.638727
-            ],
-            [
-              120.485358,
-              22.638763
-            ],
-            [
-              120.484946,
-              22.638804
-            ],
-            [
-              120.484947,
-              22.638757
-            ],
-            [
-              120.48494,
-              22.638699
-            ],
-            [
-              120.484899,
-              22.63867
-            ],
-            [
-              120.484842,
-              22.63875
-            ],
-            [
-              120.484364,
-              22.638814
-            ],
-            [
-              120.484367,
-              22.638615
-            ],
-            [
-              120.484312,
-              22.638569
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.484312,
-        22.63769,
-        120.4854,
-        22.638814
-      ]
-    },
-    {
-      "id": "1713:3-1",
-      "code": "1713",
-      "lot": "3-1",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.493055,
-              22.667363
-            ],
-            [
-              120.493428,
-              22.667656
-            ],
-            [
-              120.493436,
-              22.667662
-            ],
-            [
-              120.493443,
-              22.667668
-            ],
-            [
-              120.493451,
-              22.667674
-            ],
-            [
-              120.493458,
-              22.66768
-            ],
-            [
-              120.493466,
-              22.667686
-            ],
-            [
-              120.493473,
-              22.667692
-            ],
-            [
-              120.493481,
-              22.667698
-            ],
-            [
-              120.493488,
-              22.667704
-            ],
-            [
-              120.493496,
-              22.667711
-            ],
-            [
-              120.493503,
-              22.667717
-            ],
-            [
-              120.493511,
-              22.667723
-            ],
-            [
-              120.493518,
-              22.667729
-            ],
-            [
-              120.493525,
-              22.667736
-            ],
-            [
-              120.493532,
-              22.667742
-            ],
-            [
-              120.49354,
-              22.667748
-            ],
-            [
-              120.493547,
-              22.667755
-            ],
-            [
-              120.493554,
-              22.667761
-            ],
-            [
-              120.493561,
-              22.667768
-            ],
-            [
-              120.493569,
-              22.667774
-            ],
-            [
-              120.493576,
-              22.667781
-            ],
-            [
-              120.493583,
-              22.667787
-            ],
-            [
-              120.49359,
-              22.667794
-            ],
-            [
-              120.493597,
-              22.6678
-            ],
-            [
-              120.493604,
-              22.667807
-            ],
-            [
-              120.493611,
-              22.667814
-            ],
-            [
-              120.493618,
-              22.66782
-            ],
-            [
-              120.493625,
-              22.667827
-            ],
-            [
-              120.493632,
-              22.667834
-            ],
-            [
-              120.493639,
-              22.66784
-            ],
-            [
-              120.493645,
-              22.667847
-            ],
-            [
-              120.493652,
-              22.667854
-            ],
-            [
-              120.493659,
-              22.667861
-            ],
-            [
-              120.493666,
-              22.667867
-            ],
-            [
-              120.493673,
-              22.667874
-            ],
-            [
-              120.493679,
-              22.667881
-            ],
-            [
-              120.493686,
-              22.667888
-            ],
-            [
-              120.493693,
-              22.667895
-            ],
-            [
-              120.493699,
-              22.667902
-            ],
-            [
-              120.493706,
-              22.667909
-            ],
-            [
-              120.493712,
-              22.667916
-            ],
-            [
-              120.493719,
-              22.667923
-            ],
-            [
-              120.493725,
-              22.66793
-            ],
-            [
-              120.493732,
-              22.667937
-            ],
-            [
-              120.493738,
-              22.667944
-            ],
-            [
-              120.493745,
-              22.667951
-            ],
-            [
-              120.493751,
-              22.667958
-            ],
-            [
-              120.493757,
-              22.667965
-            ],
-            [
-              120.493764,
-              22.667973
-            ],
-            [
-              120.49377,
-              22.66798
-            ],
-            [
-              120.493776,
-              22.667987
-            ],
-            [
-              120.493783,
-              22.667994
-            ],
-            [
-              120.493789,
-              22.668001
-            ],
-            [
-              120.493795,
-              22.668009
-            ],
-            [
-              120.493801,
-              22.668016
-            ],
-            [
-              120.493807,
-              22.668023
-            ],
-            [
-              120.493813,
-              22.668031
-            ],
-            [
-              120.493616,
-              22.6681
-            ],
-            [
-              120.493402,
-              22.668559
-            ],
-            [
-              120.493425,
-              22.668619
-            ],
-            [
-              120.493028,
-              22.668761
-            ],
-            [
-              120.492615,
-              22.667831
-            ],
-            [
-              120.492622,
-              22.667824
-            ],
-            [
-              120.492629,
-              22.667818
-            ],
-            [
-              120.492636,
-              22.667811
-            ],
-            [
-              120.492643,
-              22.667805
-            ],
-            [
-              120.49265,
-              22.667798
-            ],
-            [
-              120.492657,
-              22.667792
-            ],
-            [
-              120.492665,
-              22.667785
-            ],
-            [
-              120.492672,
-              22.667779
-            ],
-            [
-              120.492679,
-              22.667772
-            ],
-            [
-              120.492686,
-              22.667765
-            ],
-            [
-              120.492693,
-              22.667759
-            ],
-            [
-              120.4927,
-              22.667752
-            ],
-            [
-              120.492707,
-              22.667745
-            ],
-            [
-              120.492714,
-              22.667739
-            ],
-            [
-              120.492721,
-              22.667732
-            ],
-            [
-              120.492727,
-              22.667725
-            ],
-            [
-              120.492734,
-              22.667719
-            ],
-            [
-              120.492741,
-              22.667712
-            ],
-            [
-              120.492748,
-              22.667705
-            ],
-            [
-              120.492755,
-              22.667698
-            ],
-            [
-              120.492762,
-              22.667692
-            ],
-            [
-              120.492769,
-              22.667685
-            ],
-            [
-              120.492775,
-              22.667678
-            ],
-            [
-              120.492782,
-              22.667671
-            ],
-            [
-              120.492789,
-              22.667664
-            ],
-            [
-              120.492796,
-              22.667657
-            ],
-            [
-              120.492802,
-              22.667651
-            ],
-            [
-              120.492809,
-              22.667644
-            ],
-            [
-              120.492816,
-              22.667637
-            ],
-            [
-              120.492822,
-              22.66763
-            ],
-            [
-              120.492829,
-              22.667623
-            ],
-            [
-              120.492836,
-              22.667616
-            ],
-            [
-              120.492842,
-              22.667609
-            ],
-            [
-              120.492849,
-              22.667602
-            ],
-            [
-              120.492855,
-              22.667595
-            ],
-            [
-              120.492862,
-              22.667588
-            ],
-            [
-              120.492868,
-              22.667581
-            ],
-            [
-              120.492875,
-              22.667574
-            ],
-            [
-              120.492881,
-              22.667567
-            ],
-            [
-              120.492888,
-              22.66756
-            ],
-            [
-              120.492894,
-              22.667553
-            ],
-            [
-              120.492901,
-              22.667546
-            ],
-            [
-              120.492907,
-              22.667538
-            ],
-            [
-              120.492914,
-              22.667531
-            ],
-            [
-              120.49292,
-              22.667524
-            ],
-            [
-              120.492926,
-              22.667517
-            ],
-            [
-              120.492933,
-              22.66751
-            ],
-            [
-              120.492939,
-              22.667503
-            ],
-            [
-              120.492945,
-              22.667495
-            ],
-            [
-              120.492952,
-              22.667488
-            ],
-            [
-              120.492958,
-              22.667481
-            ],
-            [
-              120.492964,
-              22.667474
-            ],
-            [
-              120.49297,
-              22.667466
-            ],
-            [
-              120.492976,
-              22.667459
-            ],
-            [
-              120.492983,
-              22.667452
-            ],
-            [
-              120.492989,
-              22.667444
-            ],
-            [
-              120.492995,
-              22.667437
-            ],
-            [
-              120.493001,
-              22.66743
-            ],
-            [
-              120.493007,
-              22.667422
-            ],
-            [
-              120.493013,
-              22.667415
-            ],
-            [
-              120.493019,
-              22.667408
-            ],
-            [
-              120.493025,
-              22.6674
-            ],
-            [
-              120.493031,
-              22.667393
-            ],
-            [
-              120.493037,
-              22.667385
-            ],
-            [
-              120.493043,
-              22.667378
-            ],
-            [
-              120.493049,
-              22.667371
-            ],
-            [
-              120.493055,
-              22.667363
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.492615,
-        22.667363,
-        120.493813,
-        22.668761
-      ]
-    },
-    {
-      "id": "1713:3",
-      "code": "1713",
-      "lot": "3",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.491908,
-              22.668647
-            ],
-            [
-              120.491971,
-              22.668625
-            ],
-            [
-              120.491859,
-              22.668364
-            ],
-            [
-              120.491868,
-              22.66836
-            ],
-            [
-              120.491876,
-              22.668355
-            ],
-            [
-              120.491885,
-              22.66835
-            ],
-            [
-              120.491893,
-              22.668345
-            ],
-            [
-              120.491902,
-              22.668341
-            ],
-            [
-              120.49191,
-              22.668336
-            ],
-            [
-              120.491919,
-              22.668331
-            ],
-            [
-              120.491927,
-              22.668326
-            ],
-            [
-              120.491936,
-              22.668321
-            ],
-            [
-              120.491944,
-              22.668317
-            ],
-            [
-              120.491953,
-              22.668312
-            ],
-            [
-              120.491961,
-              22.668307
-            ],
-            [
-              120.491969,
-              22.668302
-            ],
-            [
-              120.491978,
-              22.668297
-            ],
-            [
-              120.491986,
-              22.668292
-            ],
-            [
-              120.491994,
-              22.668287
-            ],
-            [
-              120.492003,
-              22.668282
-            ],
-            [
-              120.492011,
-              22.668277
-            ],
-            [
-              120.492019,
-              22.668272
-            ],
-            [
-              120.492028,
-              22.668267
-            ],
-            [
-              120.492036,
-              22.668262
-            ],
-            [
-              120.492044,
-              22.668257
-            ],
-            [
-              120.492052,
-              22.668252
-            ],
-            [
-              120.492061,
-              22.668247
-            ],
-            [
-              120.492069,
-              22.668242
-            ],
-            [
-              120.492077,
-              22.668236
-            ],
-            [
-              120.492085,
-              22.668231
-            ],
-            [
-              120.492093,
-              22.668226
-            ],
-            [
-              120.492102,
-              22.668221
-            ],
-            [
-              120.49211,
-              22.668216
-            ],
-            [
-              120.492118,
-              22.66821
-            ],
-            [
-              120.492126,
-              22.668205
-            ],
-            [
-              120.492134,
-              22.6682
-            ],
-            [
-              120.492142,
-              22.668194
-            ],
-            [
-              120.49215,
-              22.668189
-            ],
-            [
-              120.492158,
-              22.668184
-            ],
-            [
-              120.492166,
-              22.668178
-            ],
-            [
-              120.492174,
-              22.668173
-            ],
-            [
-              120.492183,
-              22.668168
-            ],
-            [
-              120.492191,
-              22.668162
-            ],
-            [
-              120.492199,
-              22.668157
-            ],
-            [
-              120.492207,
-              22.668151
-            ],
-            [
-              120.492214,
-              22.668146
-            ],
-            [
-              120.492222,
-              22.66814
-            ],
-            [
-              120.49223,
-              22.668135
-            ],
-            [
-              120.492238,
-              22.668129
-            ],
-            [
-              120.492246,
-              22.668124
-            ],
-            [
-              120.492254,
-              22.668118
-            ],
-            [
-              120.492262,
-              22.668113
-            ],
-            [
-              120.49227,
-              22.668107
-            ],
-            [
-              120.492278,
-              22.668101
-            ],
-            [
-              120.492286,
-              22.668096
-            ],
-            [
-              120.492293,
-              22.66809
-            ],
-            [
-              120.492301,
-              22.668085
-            ],
-            [
-              120.492309,
-              22.668079
-            ],
-            [
-              120.492317,
-              22.668073
-            ],
-            [
-              120.492324,
-              22.668067
-            ],
-            [
-              120.492332,
-              22.668062
-            ],
-            [
-              120.49234,
-              22.668056
-            ],
-            [
-              120.492348,
-              22.66805
-            ],
-            [
-              120.492355,
-              22.668044
-            ],
-            [
-              120.492363,
-              22.668039
-            ],
-            [
-              120.492371,
-              22.668033
-            ],
-            [
-              120.492378,
-              22.668027
-            ],
-            [
-              120.492386,
-              22.668021
-            ],
-            [
-              120.492394,
-              22.668015
-            ],
-            [
-              120.492401,
-              22.668009
-            ],
-            [
-              120.492409,
-              22.668003
-            ],
-            [
-              120.492416,
-              22.667997
-            ],
-            [
-              120.492424,
-              22.667991
-            ],
-            [
-              120.492431,
-              22.667985
-            ],
-            [
-              120.492439,
-              22.667979
-            ],
-            [
-              120.492446,
-              22.667973
-            ],
-            [
-              120.492454,
-              22.667967
-            ],
-            [
-              120.492461,
-              22.667961
-            ],
-            [
-              120.492469,
-              22.667955
-            ],
-            [
-              120.492476,
-              22.667949
-            ],
-            [
-              120.492484,
-              22.667943
-            ],
-            [
-              120.492491,
-              22.667937
-            ],
-            [
-              120.492499,
-              22.667931
-            ],
-            [
-              120.492506,
-              22.667925
-            ],
-            [
-              120.492513,
-              22.667919
-            ],
-            [
-              120.492521,
-              22.667913
-            ],
-            [
-              120.492528,
-              22.667906
-            ],
-            [
-              120.492535,
-              22.6679
-            ],
-            [
-              120.492543,
-              22.667894
-            ],
-            [
-              120.49255,
-              22.667888
-            ],
-            [
-              120.492557,
-              22.667881
-            ],
-            [
-              120.492564,
-              22.667875
-            ],
-            [
-              120.492572,
-              22.667869
-            ],
-            [
-              120.492579,
-              22.667863
-            ],
-            [
-              120.492586,
-              22.667856
-            ],
-            [
-              120.492593,
-              22.66785
-            ],
-            [
-              120.4926,
-              22.667844
-            ],
-            [
-              120.492608,
-              22.667837
-            ],
-            [
-              120.492615,
-              22.667831
-            ],
-            [
-              120.493028,
-              22.668761
-            ],
-            [
-              120.492098,
-              22.669092
-            ],
-            [
-              120.491908,
-              22.668647
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.491859,
-        22.667831,
-        120.493028,
-        22.669092
-      ]
-    },
-    {
-      "id": "0731:511",
-      "code": "0731",
-      "lot": "511",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.748179,
-              22.004802
-            ],
-            [
-              120.74814,
-              22.004775
-            ],
-            [
-              120.74812,
-              22.004634
-            ],
-            [
-              120.748277,
-              22.004631
-            ],
-            [
-              120.748281,
-              22.004521
-            ],
-            [
-              120.748307,
-              22.004521
-            ],
-            [
-              120.748327,
-              22.00452
-            ],
-            [
-              120.748328,
-              22.004528
-            ],
-            [
-              120.748353,
-              22.004526
-            ],
-            [
-              120.748354,
-              22.004538
-            ],
-            [
-              120.748393,
-              22.004532
-            ],
-            [
-              120.748387,
-              22.004507
-            ],
-            [
-              120.748418,
-              22.00451
-            ],
-            [
-              120.748424,
-              22.00451
-            ],
-            [
-              120.748446,
-              22.004513
-            ],
-            [
-              120.74844,
-              22.004764
-            ],
-            [
-              120.748179,
-              22.004802
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.74812,
-        22.004507,
-        120.748446,
-        22.004802
-      ]
-    },
-    {
-      "id": "0731:509",
-      "code": "0731",
-      "lot": "509",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.74844,
-              22.004764
-            ],
-            [
-              120.748446,
-              22.004513
-            ],
-            [
-              120.74845,
-              22.004513
-            ],
-            [
-              120.748459,
-              22.004514
-            ],
-            [
-              120.748473,
-              22.004576
-            ],
-            [
-              120.74854,
-              22.004564
-            ],
-            [
-              120.748538,
-              22.004598
-            ],
-            [
-              120.748485,
-              22.004603
-            ],
-            [
-              120.748481,
-              22.00463
-            ],
-            [
-              120.748546,
-              22.00463
-            ],
-            [
-              120.748592,
-              22.004642
-            ],
-            [
-              120.748572,
-              22.004526
-            ],
-            [
-              120.748578,
-              22.00455
-            ],
-            [
-              120.748616,
-              22.004546
-            ],
-            [
-              120.748611,
-              22.004531
-            ],
-            [
-              120.74866,
-              22.004536
-            ],
-            [
-              120.7487,
-              22.00454
-            ],
-            [
-              120.748736,
-              22.004544
-            ],
-            [
-              120.748837,
-              22.004555
-            ],
-            [
-              120.74887,
-              22.004559
-            ],
-            [
-              120.748916,
-              22.004564
-            ],
-            [
-              120.74898,
-              22.004571
-            ],
-            [
-              120.749006,
-              22.004574
-            ],
-            [
-              120.749019,
-              22.004647
-            ],
-            [
-              120.748991,
-              22.004684
-            ],
-            [
-              120.74844,
-              22.004764
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.74844,
-        22.004513,
-        120.749019,
-        22.004764
-      ]
-    },
-    {
-      "id": "屏東縣|0585:1323-5",
-      "code": "0585",
-      "lot": "1323-5",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.459823,
-              22.462014
-            ],
-            [
-              120.459709,
-              22.461892
-            ],
-            [
-              120.459599,
-              22.461826
-            ],
-            [
-              120.459515,
-              22.461786
-            ],
-            [
-              120.459306,
-              22.461765
-            ],
-            [
-              120.459317,
-              22.461753
-            ],
-            [
-              120.459341,
-              22.461741
-            ],
-            [
-              120.459368,
-              22.461727
-            ],
-            [
-              120.45938,
-              22.461724
-            ],
-            [
-              120.459421,
-              22.461713
-            ],
-            [
-              120.459443,
-              22.461707
-            ],
-            [
-              120.459462,
-              22.461703
-            ],
-            [
-              120.459503,
-              22.461692
-            ],
-            [
-              120.459549,
-              22.46168
-            ],
-            [
-              120.45955,
-              22.46165
-            ],
-            [
-              120.459574,
-              22.46164
-            ],
-            [
-              120.459677,
-              22.461602
-            ],
-            [
-              120.459689,
-              22.461598
-            ],
-            [
-              120.459829,
-              22.462013
-            ],
-            [
-              120.459823,
-              22.462014
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.459306,
-        22.461598,
-        120.459829,
-        22.462014
-      ]
-    },
-    {
-      "id": "屏東縣|0585:1173",
-      "code": "0585",
-      "lot": "1173",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.460428,
-              22.461967
-            ],
-            [
-              120.460288,
-              22.462009
-            ],
-            [
-              120.460248,
-              22.462021
-            ],
-            [
-              120.460208,
-              22.462033
-            ],
-            [
-              120.460168,
-              22.462045
-            ],
-            [
-              120.460128,
-              22.462057
-            ],
-            [
-              120.460088,
-              22.462069
-            ],
-            [
-              120.460048,
-              22.46208
-            ],
-            [
-              120.460008,
-              22.462092
-            ],
-            [
-              120.459905,
-              22.462123
-            ],
-            [
-              120.45985,
-              22.462073
-            ],
-            [
-              120.460364,
-              22.461923
-            ],
-            [
-              120.460382,
-              22.461921
-            ],
-            [
-              120.4604,
-              22.461926
-            ],
-            [
-              120.460414,
-              22.461937
-            ],
-            [
-              120.460423,
-              22.461951
-            ],
-            [
-              120.460428,
-              22.461967
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.45985,
-        22.461921,
-        120.460428,
-        22.462123
-      ]
-    },
-    {
-      "id": "屏東縣|0585:1174",
-      "code": "0585",
-      "lot": "1174",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.460483,
-              22.462126
-            ],
-            [
-              120.460473,
-              22.462097
-            ],
-            [
-              120.460452,
-              22.462036
-            ],
-            [
-              120.460428,
-              22.461967
-            ],
-            [
-              120.460423,
-              22.461951
-            ],
-            [
-              120.460417,
-              22.461934
-            ],
-            [
-              120.4604,
-              22.461926
-            ],
-            [
-              120.460383,
-              22.461918
-            ],
-            [
-              120.460364,
-              22.461923
-            ],
-            [
-              120.45985,
-              22.462073
-            ],
-            [
-              120.459804,
-              22.462029
-            ],
-            [
-              120.459798,
-              22.462021
-            ],
-            [
-              120.459823,
-              22.462014
-            ],
-            [
-              120.459829,
-              22.462013
-            ],
-            [
-              120.460343,
-              22.461863
-            ],
-            [
-              120.460362,
-              22.461857
-            ],
-            [
-              120.460371,
-              22.461841
-            ],
-            [
-              120.46038,
-              22.461825
-            ],
-            [
-              120.460374,
-              22.461808
-            ],
-            [
-              120.46032,
-              22.46165
-            ],
-            [
-              120.460298,
-              22.461585
-            ],
-            [
-              120.460376,
-              22.461609
-            ],
-            [
-              120.460435,
-              22.461807
-            ],
-            [
-              120.460483,
-              22.462126
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.459798,
-        22.461585,
-        120.460483,
-        22.462126
-      ]
-    },
-    {
-      "id": "屏東縣|0585:1323-6",
-      "code": "0585",
-      "lot": "1323-6",
-      "lands": [],
-      "polygons": [
-        [
-          [
-            [
-              120.459689,
-              22.461598
-            ],
-            [
-              120.459848,
-              22.461539
-            ],
-            [
-              120.459993,
-              22.46153
-            ],
-            [
-              120.460149,
-              22.461551
-            ],
-            [
-              120.460135,
-              22.461627
-            ],
-            [
-              120.46032,
-              22.46165
-            ],
-            [
-              120.460374,
-              22.461808
-            ],
-            [
-              120.460376,
-              22.461825
-            ],
-            [
-              120.460371,
-              22.461841
-            ],
-            [
-              120.460359,
-              22.461855
-            ],
-            [
-              120.460343,
-              22.461863
-            ],
-            [
-              120.459829,
-              22.462013
-            ],
-            [
-              120.459689,
-              22.461598
-            ]
-          ]
-        ]
-      ],
-      "bbox": [
-        120.459689,
-        22.46153,
-        120.460376,
-        22.462013
+        120.501915,
+        22.663852,
+        120.502493,
+        22.664419
       ]
     }
   ]
