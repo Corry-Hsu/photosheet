@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "baselineMain": "86a484569459efe855a51c0910bad0d4e48294c7",
+  "branch": "codex/readable-photo-filenames",
+  "commit": "git log -1 -- docs/verification/readable-photo-filenames.json",
+  "scope": "Readable field ZIP and JPEG names; original identity/hash/bytes contract retained",
+  "examples": {
+    "zip": "雜草垃圾_123_照片.zip",
+    "zipJpeg": "雜草垃圾_123_001.jpg",
+    "singleJpeg": "雜草垃圾_123_20261214_080000123.jpg"
+  },
+  "schemaChanged": false,
+  "storedTaskOrPhotoMutation": false,
+  "existingUserZipModified": false,
+  "checks": [
+    {
+      "command": "node tests/photo-export-identity.test.cjs",
+      "result": "PASS",
+      "coverage": [
+        "three work types, document UUID, leading zeros, numeric zero",
+        "case-number and short-ID fallback",
+        "unsafe characters and UTF8 filename size",
+        "Taipei midnight and absent timestamps",
+        "readable manifest file mapping, original photoId/taskId and exact bytes/SHA-256",
+        "wrong task, duplicate ID/name and unsafe path rejection; task immutable"
+      ]
+    },
+    {
+      "command": "python tests/bulk_photos_qa.py",
+      "result": "PASS",
+      "additionalNamingAssertions": "Actual ZIP filename, per-selected-photo readable names, worker and vendor share filenames, original IDs/bytes/hash; synthetic document-style task ID",
+      "report": {
+        "engine": "chromium",
+        "only_selected_jpegs_and_identity_manifest_in_zip": true,
+        "collision_safe_names": true,
+        "all_and_partial_selection": true,
+        "share_success_cancel_and_fresh_gesture": true,
+        "files_only_share_payload_worker_and_vendor": true,
+        "zip_failure_retains_data": true,
+        "atomic_delete_error_and_retry": true,
+        "only_current_task_person_deleted": true,
+        "late_ack_no_resurrection_and_webkit_bytes": true,
+        "deletion_persists_after_reload": true,
+        "empty_gallery_and_vendor": true,
+        "responsive": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "python tests/field_photo_flow_qa.py",
+      "result": "PASS",
+      "additionalNamingAssertions": "Single photo download and JPEG share filename prefix uses task.type/task.serial",
+      "report": {
+        "engine": "chromium",
+        "task_auto_scroll_preserved": true,
+        "map_camera_and_detail_whiteboard_actions": true,
+        "fullscreen_portrait_landscape": true,
+        "instant_stamped_review": true,
+        "gps_failure_retry_without_retake": true,
+        "storage_failure_keeps_pending_image": true,
+        "save_stamped_jpeg": true,
+        "files_only_jpeg_share_review_and_viewer": true,
+        "jpeg_cancel_keeps_data_failure_downloads_same_bytes": true,
+        "continue_shooting": true,
+        "gallery_inline_viewer_no_original_controls": true,
+        "vendor_filter_removed_person_filter_preserved": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "node --check field-camera.js; git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --quiet origin/main -- data; six field HTML camera resource URLs",
+      "result": "PASS; no public data changes, all 6 use field-readable-photo-names-20261214"
+    }
+  ],
+  "environment": {
+    "node": "v24.24.0",
+    "python": "bundled Python3.12, ignored .local/pydeps312",
+    "browser": "isolated headless Microsoft Edge, synthetic records, mocked media/GPS/share",
+    "PHOTOSHEET_TEST_URL": "http://127.0.0.1:8828/",
+    "PYTHONUTF8": "1",
+    "PHOTOSHEET_CHROMIUM": "existing Edge executable"
+  },
+  "limitations": [
+    "Not pushed, merged or deployed",
+    "No real phone, Safari or LINE acceptance",
+    "Independent photo arranger and manager legacy camera.js unchanged; consumer integration not rerun",
+    "Existing original ZIP/JPEG/private backup not modified; no photo ID migration",
+    "Selected ZIP ordinal restarts per selection; readable names are not authoritative identity"
+  ]
+}

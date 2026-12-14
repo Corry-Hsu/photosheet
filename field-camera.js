@@ -4,7 +4,26 @@
  const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
  const id=v=>typeof v==='string'&&v.trim()&&v.length<=200&&!/[\x00-\x1f]/.test(v);
  const safe=n=>typeof n==='string'&&n.length<512&&!n.startsWith('/')&&!/[\\:\x00-\x1f]/.test(n)&&!n.split('/').some(p=>!p||p==='.'||p==='..');
- async function pack(task,rows,filename){
+ const part=(value,max=40)=>Array.from(String(value??'').normalize('NFKC').trim().replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g,'_').replace(/\s+/g,'_').replace(/^[. _]+|[. _]+$/g,'')).slice(0,max).join('');
+ const shortId=value=>part(String(value??'').slice(-32)).slice(-8)||'未知';
+ function taskName(task){
+  const serial=String(task.serial??'').normalize('NFKC').trim();
+  const usable=serial&&!['未編號','未設定','未填'].includes(serial)&&part(serial);
+  const label=usable?part(serial):part(task.caseNo)?part('案號'+task.caseNo):'未編號-'+shortId(task.id);
+  return (part(task.type,12)||'任務')+'_'+label;
+ }
+ function jpegName(task,ordinal){
+  if(!Number.isSafeInteger(ordinal)||ordinal<1)throw Error('照片張次錯誤');
+  return taskName(task)+'_'+String(ordinal).padStart(3,'0')+'.jpg';
+ }
+ const archiveName=task=>taskName(task)+'_照片.zip';
+ function singleName(task,photo){
+  const time=typeof photo.capturedAt==='string'?Date.parse(photo.capturedAt):NaN;
+  const local=Number.isFinite(time)?new Date(time+8*60*60*1000).toISOString():'';
+  const stamp=local?local.slice(0,10).replace(/-/g,'')+'_'+local.slice(11,23).replace(/[:.]/g,''):'照片-'+shortId(photo.id);
+  return taskName(task)+'_'+stamp+'.jpg';
+ }
+ async function pack(task,rows,filename=(photo,index)=>jpegName(task,index+1)){
   if(!id(task.id)||!Array.isArray(rows)||!rows.length)throw Error('照片任務ID或照片清單缺漏');
   const files=Object.create(null),photos=[],ids=new Set();
   for(const [i,p]of rows.entries()){
@@ -15,7 +34,7 @@
   }
   files[NAME]=new TextEncoder().encode(JSON.stringify({kind:KIND,schemaVersion:1,photos},null,2));return files;
  }
- const api={NAME,KIND,pack};root.PSPhotoExchange=api;
+ const api={NAME,KIND,pack,taskName,jpegName,archiveName,singleName};root.PSPhotoExchange=api;
 })(globalThis);
 /* Field-only camera. Admin keeps the original camera module and interface. */
 (function () {
@@ -102,9 +121,6 @@
         quality,
       ),
     );
-  }
-  function fileName(task, id) {
-    return (task.id + "_" + id).replace(/[^\w\u4e00-\u9fff-]/g, "_") + ".jpg";
   }
   async function saveImage(blob, name) {
     const file = new File([blob], name, { type: "image/jpeg" });
@@ -812,7 +828,7 @@
     $("#camera-restart").onclick = () => startVideo(++session);
     $("#capture-save").onclick = () => {
       if (active?.record)
-        saveImage(active.record.blob, fileName(task, active.record.id)).catch(
+        saveImage(active.record.blob, PSPhotoExchange.singleName(task, active.record)).catch(
           (e) => message(e?.message || "照片尚未儲存，請確認裝置空間後重試"),
         );
     };
@@ -880,12 +896,11 @@
     );
   }
   async function photoZip(task, rows) {
-    const files = await PSPhotoExchange.pack(task, rows, (photo, index) =>
-      String(index + 1).padStart(3, "0") + "_" + fileName(task, photo.id));
+    const files = await PSPhotoExchange.pack(task, rows);
     // JPEGs are already compressed. Store them losslessly in a standard ZIP.
     return new File(
       [fflate.zipSync(files, { level: 0 })],
-      fileName(task, "照片").replace(/\.jpg$/, ".zip"),
+      PSPhotoExchange.archiveName(task),
       { type: "application/zip" },
     );
   }
@@ -974,7 +989,7 @@
       (b) =>
         (b.onclick = () => {
           const p = rows.find((p) => p.id === b.dataset.photoView);
-          viewImage(p.blob, fileName(task, p.id));
+          viewImage(p.blob, PSPhotoExchange.singleName(task, p));
         }),
     );
     // This function calls share before its first await, so the ready button also

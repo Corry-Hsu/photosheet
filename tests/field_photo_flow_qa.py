@@ -34,6 +34,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  stamps=pg.evaluate('stamps');assert len(stamps)==2 and 'GPS' in stamps[1]['text'] and all(s['align']=='center' and s['x']==s['width']/2 for s in stamps)
  (ROOT/'evidence/field-photo-flow').mkdir(parents=True,exist_ok=True);pg.screenshot(path=str(ROOT/'evidence/field-photo-flow'/f'{engine}-review.png'))
  with pg.expect_download() as download:pg.click('#capture-save')
+ assert download.value.suggested_filename.startswith(pg.evaluate('PSApp.state.tasks[0].type+"_"+PSApp.state.tasks[0].serial+"_"'))
  path=Path(tmp)/'saved.jpg';download.value.save_as(str(path))
  with Image.open(path) as im:assert abs(im.width/im.height-expected_ratio)<.01
  # Share the saved JPEG without sending an accompanying title/text/url.
@@ -50,6 +51,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  share_downloads=[];pg.on('download',lambda d:share_downloads.append(d.suggested_filename))
  pg.click('#capture-save');pg.wait_for_function('!!window.jpegSharedBytes')
  assert pg.evaluate('jpegShareCalls.at(-1).keys')==['files']
+ assert pg.evaluate('jpegShareCalls.every(c=>c.name.startsWith(PSApp.state.tasks[0].type+"_"+PSApp.state.tasks[0].serial+"_"))')
  assert bytes(pg.evaluate('jpegSharedBytes'))==path.read_bytes()
  assert not share_downloads
  pg.evaluate("jpegShareMode='cancel'");pg.click('#capture-save')
