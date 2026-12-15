@@ -1,5 +1,12 @@
 # photosheet 規格書
 
+## 照片 ZIP v2：任務快照、成果日期與轉正（2026-12-15）
+
+現場照片 ZIP 清單升為 schemaVersion=2，逐張提供拍攝 taskSnapshot 的地段地號與成果指定日期 resultDate（白板／日期水印），保留原 taskId、photoId。無快照舊照片才回退目前任務並標 taskSource=current-task。直式匯出 JPEG 副本左轉90°讓左長邊水印轉為下方；橫式維持原 bytes。本機 Blob 不改寫，imageTransform.sourceSha256 記來源、sha256 驗匯出檔，保持完整比例／尺寸、不裁切。單張分享行為不變。
+
+CW015 本機 1.16.0 已接 v1/v2：v2 核對原任務ID、工種、成果日期與完整地籍後歸案，只執行 GPS OCR；缺任務或地籍／日期不符留待核對，人工鎖定保留，GPS 不重新選案。必須從「加入照片／ZIP」直接匯入，散落 JPG 或舊 ZIP 不會憑空取得新欄位；舊版編排器需更新。契約及決策見 [ADR-0028](adr/0028-photo-export-task-metadata.md)。
+
+
 ## 照片 ZIP 原始任務 ID 清單（2026-12-11，草稿待整合）
 
 基準 main：aea7e61c16c659757b38b802c4c4ece4aed4e85f。現場批次 ZIP 增加 photosheet-photos.json（photosheet-photo-export/schemaVersion 1），逐張記 file、photoId、照片記錄的原始 taskId、實際匯出 JPEG 的小寫 SHA-256。JPEG 位元組、命名／排序、勾選範圍及 files-only 分享保持原樣。當案與照片 taskId 不符、照片ID／檔名重複時停止打包並保留資料。單張 JPEG 分享不額外附清單。

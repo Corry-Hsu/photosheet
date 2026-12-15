@@ -1,5 +1,7 @@
 # ADR-0026：照片 ZIP 攜帶原始任務 ID
 
+2026-12-15 [ADR-0028](0028-photo-export-task-metadata.md) 局部取代schemaVersion與所有JPEG不重編碼條款：v2附任務地籍／成果日期，直式匯出副本左轉；原照片及原ID保留。
+
 2026-12-12已由PR #62合併部署（889bbcd）；下列草稿狀態保留原提議歷史。2026-12-14 [ADR-0027](0027-readable-photo-filenames.md)局部取代沿用舊檔名，改以工種／序號顯示；原ID及SHA-256契約不變。
 
 狀態：草稿實作，待 Photosheet 維護者審查整合。日期：2026-12-11。

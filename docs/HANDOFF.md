@@ -1,5 +1,16 @@
 # photosheet 交接紀錄
 
+## 照片 ZIP v2：任務快照、成果日期與轉正（2026-12-15）
+
+現場照片 ZIP 清單升為 schemaVersion=2，逐張提供拍攝 taskSnapshot 的地段地號與成果指定日期 resultDate（白板／日期水印），保留原 taskId、photoId。無快照舊照片才回退目前任務並標 taskSource=current-task。直式匯出 JPEG 副本左轉90°讓左長邊水印轉為下方；橫式維持原 bytes。本機 Blob 不改寫，imageTransform.sourceSha256 記來源、sha256 驗匯出檔，保持完整比例／尺寸、不裁切。單張分享行為不變。
+
+CW015 本機 1.16.0 已接 v1/v2：v2 核對原任務ID、工種、成果日期與完整地籍後歸案，只執行 GPS OCR；缺任務或地籍／日期不符留待核對，人工鎖定保留，GPS 不重新選案。必須從「加入照片／ZIP」直接匯入，散落 JPG 或舊 ZIP 不會憑空取得新欄位；舊版編排器需更新。契約及決策見 [ADR-0028](adr/0028-photo-export-task-metadata.md)。
+
+基準：開工 main 乾淨，fetch 後由101551d快轉至 origin/main 1d2e129（1151214更新），保留最新公開派工資料，在 codex/photo-zip-task-metadata 實作。六現場頁資源版號更新 field-photo-metadata-v2-20261215；未改公開data、原照片、KML/XML或私人備份。使用者本次授權串接兩工具；CW015 程式僅留本機，未納入 Photosheet Git。
+
+實測：Photosheet 契約單元、新 JPEG 像素／Image備援瀏覽器、bulk_photos_qa.py 與 field_photo_flow_qa.py 全部通過，pageerror=0；CW015 實際消費 producer 合成ZIP、零白板／GPS-only、原ID／日期／多地號、錯日期／地籍與缺metadata、人工鎖定、快取／完整備份往返及舊v1匯入通過；本機真OCR由轉正JPEG讀出GPS 22.6/120.5，白板呼叫0、外部請求0。首輪跨工具測試因合成備份state.id錯設test被契約拒絕，改為manager後通過，未放寬產品檢查。手機Safari／LINE實機未驗。提交／合併／部署狀態以後續git與Pages紀錄為準。
+
+
 ## 現場照片恢復工種／序號檔名（2026-12-14，本機實作）
 
 - 使用者提供實際照片ZIP並要求改回可辨識名稱。開工工作目錄乾淨；fetch後origin/main為`86a484569459efe855a51c0910bad0d4e48294c7`（保留12/12最新派工），由此建立`codex/readable-photo-filenames`。使用者原ZIP、原JPEG及私人備份未改。

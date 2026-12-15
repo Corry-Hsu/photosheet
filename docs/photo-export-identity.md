@@ -1,5 +1,21 @@
 # 照片 ZIP 任務識別契約
 
+## 照片 ZIP v2：任務快照、成果日期與轉正（2026-12-15）
+
+現場照片 ZIP 清單升為 schemaVersion=2，逐張提供拍攝 taskSnapshot 的地段地號與成果指定日期 resultDate（白板／日期水印），保留原 taskId、photoId。無快照舊照片才回退目前任務並標 taskSource=current-task。直式匯出 JPEG 副本左轉90°讓左長邊水印轉為下方；橫式維持原 bytes。本機 Blob 不改寫，imageTransform.sourceSha256 記來源、sha256 驗匯出檔，保持完整比例／尺寸、不裁切。單張分享行為不變。
+
+CW015 本機 1.16.0 已接 v1/v2：v2 核對原任務ID、工種、成果日期與完整地籍後歸案，只執行 GPS OCR；缺任務或地籍／日期不符留待核對，人工鎖定保留，GPS 不重新選案。必須從「加入照片／ZIP」直接匯入，散落 JPG 或舊 ZIP 不會憑空取得新欄位；舊版編排器需更新。契約及決策見 [ADR-0028](adr/0028-photo-export-task-metadata.md)。
+
+
+### v2 必要欄位
+
+每張照片：file、photoId、taskId、sha256、task、taskSource、imageTransform。
+task：id、type、serial、caseNo、resultDate（YYYY-MM-DD，成果／白板日期）、parcels（county、district、section、sectionCode、lot）。
+taskSource：capture-snapshot 或 current-task。imageTransform：rotation（0或270）、sourceSha256、width、height（匯出像素）。
+清單上限5MiB；超過時減少勾選張數。來源快照缺成果日期／合法地籍、快照ID錯案、重複照片或路徑不安全均拒絕匯出。任務快照沒有聯絡人／人員或其他未知任務欄位。
+
+下方v1示例與不重編碼描述保留歷史；v2以本節及ADR-0028為準。JPEG左轉採副本重編碼，不能宣稱無損。照片編排器CW015 1.16.0直接讀多個ZIP，不需解壓後合併JSON。
+
 ## 現場可辨識檔名（2026-12-14，本機實作）
 
 例如工種雜草垃圾、序號123：ZIP為`雜草垃圾_123_照片.zip`；選取照片為`雜草垃圾_123_001.jpg`、`雜草垃圾_123_002.jpg`。張次依本次勾選照片的相簿排序從001起，重新勾選可能改變張次，不把張次當原照片ID。
