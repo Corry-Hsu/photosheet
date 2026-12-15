@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
             names=z.namelist(); manifest_name='photosheet-photos.json'
             assert len(names)==len(ids)+1 and len(set(names))==len(names)
             manifest=json.loads(z.read(manifest_name))
-            assert manifest['kind']=='photosheet-photo-export' and manifest['schemaVersion']==1
+            assert manifest['kind']=='photosheet-photo-export' and manifest['schemaVersion']==2
             assert [row['photoId'] for row in manifest['photos']]==(photo_ids or ids)
             assert {row['file'] for row in manifest['photos']}==set(names)-{manifest_name}
             for i,(row,ident) in enumerate(zip(manifest['photos'],ids),1):
@@ -56,6 +56,9 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
                 assert name==f"{task['type']}_{task['serial']}_{i:03d}.jpg",name
                 assert name.endswith('.jpg') and '/' not in name and '\\' not in name
                 assert row['taskId']==pg.evaluate('PSApp.state.tasks[0].id')
+                assert row['task']['id']==row['taskId'] and row['task']['resultDate']==task['resultDate']
+                assert len(row['task']['parcels'])==len(task['parcels'])
+                assert row['imageTransform']['rotation']==0
                 actual=z.read(name);assert actual==bytes(expected[ident]),ident
                 assert row['sha256']==hashlib.sha256(actual).hexdigest()
                 assert Image.open(io.BytesIO(actual)).size==(640,360)

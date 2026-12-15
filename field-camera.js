@@ -2,7 +2,7 @@
  'use strict';
  const NAME='photosheet-photos.json',KIND='photosheet-photo-export';
  const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
- const id=v=>typeof v==='string'&&v.trim()&&v.length<=200&&!/[\x00-\x1f]/.test(v);
+ const id=v=>typeof v==='string'&&v.trim()&&v.length<=200&&!/[\x00-\x1f\x7f]/.test(v);
  const safe=n=>typeof n==='string'&&n.length<512&&!n.startsWith('/')&&!/[\\:\x00-\x1f]/.test(n)&&!n.split('/').some(p=>!p||p==='.'||p==='..');
  const part=(value,max=40)=>Array.from(String(value??'').normalize('NFKC').trim().replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g,'_').replace(/\s+/g,'_').replace(/^[. _]+|[. _]+$/g,'')).slice(0,max).join('');
  const shortId=value=>part(String(value??'').slice(-32)).slice(-8)||'未知';
@@ -23,18 +23,45 @@
   const stamp=local?local.slice(0,10).replace(/-/g,'')+'_'+local.slice(11,23).replace(/[:.]/g,''):'照片-'+shortId(photo.id);
   return taskName(task)+'_'+stamp+'.jpg';
  }
+ function taskMetadata(task,photo){
+  const C=root.PSCore,snapshot=photo.taskSnapshot||task;
+  if(snapshot.id!==photo.taskId)throw Error('拍攝任務快照ID不符');
+  const resultDate=C.date(snapshot.resultDate);
+  if(!resultDate||!['雜草垃圾','砍樹','圍籬'].includes(snapshot.type)||!Array.isArray(snapshot.parcels)||!snapshot.parcels.length||snapshot.parcels.length>1000)throw Error('照片任務成果日期或地籍資料缺漏，請先補齊');
+  const parcels=snapshot.parcels.map(p=>({county:C.norm(p.county||'屏東縣'),district:C.norm(p.district),section:C.norm(p.section),sectionCode:C.parcelCode(snapshot,p)||'',lot:C.lot(p.lot)}));
+  if(parcels.some(p=>!p.district||!p.section||!p.lot||Object.values(p).some(v=>v.length>200)))throw Error('照片任務地段地號無效');
+  const serial=String(snapshot.serial??''),caseNo=String(snapshot.caseNo??'');if(serial.length>500||caseNo.length>500)throw Error('照片任務序號或案號過長');
+  return {id:photo.taskId,type:snapshot.type,serial,caseNo,resultDate,parcels};
+ }
+ async function exportImage(blob){
+  const original=new Uint8Array(await blob.arrayBuffer()),sourceSha256=await hash(original);
+  let image,url,canvas;
+  try{
+   if(typeof root.createImageBitmap==='function')image=await root.createImageBitmap(blob,{imageOrientation:'from-image'});
+   else{url=URL.createObjectURL(blob);image=new Image();await new Promise((yes,no)=>{image.onload=yes;image.onerror=()=>no(Error('無法解碼匯出照片'));image.src=url})}
+   const width=image.naturalWidth||image.width,height=image.naturalHeight||image.height;
+   if(!width||!height)throw Error('無法讀取匯出照片尺寸');
+   if(width>=height)return {bytes:original,imageTransform:{rotation:0,sourceSha256,width,height}};
+   // The capture module draws portrait stamps clockwise along the left edge.
+   // Rotate only the export copy counterclockwise to put that stamp at the bottom.
+   canvas=document.createElement('canvas');canvas.width=height;canvas.height=width;
+   const x=canvas.getContext('2d');x.translate(0,width);x.rotate(-Math.PI/2);x.drawImage(image,0,0);
+   const rotated=await new Promise((yes,no)=>canvas.toBlob(b=>b?yes(b):no(Error('照片轉正失敗')),'image/jpeg',0.93));
+   return {bytes:new Uint8Array(await rotated.arrayBuffer()),imageTransform:{rotation:270,sourceSha256,width:height,height:width}};
+  }finally{image?.close?.();if(url)URL.revokeObjectURL(url);if(canvas)canvas.width=canvas.height=0}
+ }
  async function pack(task,rows,filename=(photo,index)=>jpegName(task,index+1)){
   if(!id(task.id)||!Array.isArray(rows)||!rows.length)throw Error('照片任務ID或照片清單缺漏');
   const files=Object.create(null),photos=[],ids=new Set();
   for(const [i,p]of rows.entries()){
    if(!id(p.id)||p.taskId!==task.id||ids.has(p.id))throw Error('照片來源任務ID不符或照片ID重複');ids.add(p.id);
    const name=filename(p,i);if(!safe(name)||! /\.jpe?g$/i.test(name)||files[name])throw Error('照片檔名不安全或重複');
-   const bytes=new Uint8Array(await p.blob.arrayBuffer());files[name]=bytes;
-   photos.push({file:name,photoId:p.id,taskId:p.taskId,sha256:await hash(bytes)});
+   const metadata=taskMetadata(task,p),{bytes,imageTransform}=await exportImage(p.blob);files[name]=bytes;
+   photos.push({file:name,photoId:p.id,taskId:p.taskId,sha256:await hash(bytes),task:metadata,taskSource:p.taskSnapshot?'capture-snapshot':'current-task',imageTransform});
   }
-  files[NAME]=new TextEncoder().encode(JSON.stringify({kind:KIND,schemaVersion:1,photos},null,2));return files;
+  const manifest=new TextEncoder().encode(JSON.stringify({kind:KIND,schemaVersion:2,photos},null,2));if(manifest.length>5*1024*1024)throw Error('照片任務清單超過5MB，請減少勾選張數');files[NAME]=manifest;return files;
  }
- const api={NAME,KIND,pack,taskName,jpegName,archiveName,singleName};root.PSPhotoExchange=api;
+ const api={NAME,KIND,pack,taskName,jpegName,archiveName,singleName,taskMetadata};root.PSPhotoExchange=api;
 })(globalThis);
 /* Field-only camera. Admin keeps the original camera module and interface. */
 (function () {
