@@ -17,6 +17,159 @@
     "contract_deadline": "依契約規定",
     "fence_terms": "依契約規定辦理。"
   },
-  "tasks": [],
-  "features": []
+  "tasks": [
+    {
+      "id": "doc-0f1557ee-b91d-4a2d-9ec4-6c5541ebc484",
+      "type": "雜草垃圾",
+      "district": "新埤鄉",
+      "section": "東興段",
+      "sectionCode": "1564",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "新埤鄉",
+          "section": "東興段",
+          "sectionCode": "1564",
+          "lot": "130"
+        }
+      ],
+      "items": [],
+      "serial": "747",
+      "caseNo": "1216-747",
+      "notice": "2026-12-16",
+      "resultDate": "2026-12-16",
+      "due": "2026-12-19T17:00",
+      "vendor": "迎騰工程行",
+      "sourcePerson": "",
+      "area": "339.01",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-15T09:53:34.882Z",
+      "assignee": "p2",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.5502552638889,
+          22.4967235
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-0f1557ee-b91d-4a2d-9ec4-6c5541ebc484",
+        "exportId": "d7680db1-d319-4de5-93ae-becc89c5be33"
+      }
+    },
+    {
+      "id": "doc-f997611e-da19-49bd-a6dd-6c5669632dfc",
+      "type": "砍樹",
+      "district": "新埤鄉",
+      "section": "東興段",
+      "sectionCode": "1564",
+      "parcels": [
+        {
+          "county": "屏東縣",
+          "district": "新埤鄉",
+          "section": "東興段",
+          "sectionCode": "1564",
+          "lot": "130"
+        }
+      ],
+      "items": [],
+      "serial": "157",
+      "caseNo": "1216-157",
+      "notice": "2026-12-16",
+      "resultDate": "2026-12-16",
+      "due": "2026-12-19T17:00",
+      "vendor": "加菲貓工程行",
+      "sourcePerson": "",
+      "area": "339.01",
+      "source": "cw015-document",
+      "row": 0,
+      "createdAt": "2026-12-15T09:53:34.882Z",
+      "assignee": "p2",
+      "completed": false,
+      "navigation": {
+        "point": [
+          120.5502552638889,
+          22.4967235
+        ],
+        "source": "auto",
+        "confirmed": false
+      },
+      "documentSource": {
+        "projectId": "9b5b270a-37f6-4f3d-9a10-cda1a740c18e",
+        "taskId": "doc-f997611e-da19-49bd-a6dd-6c5669632dfc",
+        "exportId": "d7680db1-d319-4de5-93ae-becc89c5be33"
+      }
+    }
+  ],
+  "features": [
+    {
+      "id": "local-kml|屏東縣|1564:130",
+      "code": "1564",
+      "lot": "130",
+      "lands": [
+        {
+          "county": "屏東縣",
+          "district": "新埤鄉",
+          "section": "東興段",
+          "lot": "130"
+        }
+      ],
+      "polygons": [
+        [
+          [
+            [
+              120.550017,
+              22.496353
+            ],
+            [
+              120.550076,
+              22.496337
+            ],
+            [
+              120.550084,
+              22.496354
+            ],
+            [
+              120.550245,
+              22.496696
+            ],
+            [
+              120.550364,
+              22.496764
+            ],
+            [
+              120.55036,
+              22.496771
+            ],
+            [
+              120.550278,
+              22.496751
+            ],
+            [
+              120.550263,
+              22.496757
+            ],
+            [
+              120.550165,
+              22.496685
+            ],
+            [
+              120.550017,
+              22.496353
+            ]
+          ]
+        ]
+      ],
+      "bbox": [
+        120.550017,
+        22.496337,
+        120.550364,
+        22.496771
+      ]
+    }
+  ]
 }
