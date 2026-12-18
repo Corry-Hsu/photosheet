@@ -1,5 +1,13 @@
 # photosheet 交接紀錄
 
+## 2026-12-18 靜態前端三階段更新
+
+工作目錄原為乾淨 main c75b519。git fetch origin main 後快轉至 cb51bc7，保留四份上游派工異動。分支 codex/static-dispatch-refresh，程式及測試提交 c3823e7。未修改 data、私人檔案、外部編排器或 Hub。決策與操作見 [ADR-0029](adr/0029-static-dispatch.md)。
+
+- 執行 `node tools/build-field.cjs --check` 及 package.json 所列 `node --test` 七個檔案，28 項通過。以 Node 直接執行，環境沒有 npm。
+- 設 PHOTOSHEET_CHROMIUM 為 Edge，PYTHONUTF8=1，127.0.0.1 暫時提供本機靜態頁，各測試 URL 環境變數指向該頁。以 Playwright 執行 tests 下的 dispatch_tools_qa、admin_compact_qa、admin_scope_completion_qa、admin_history_qa、auto_dispatch_qa、parcel_add_qa、land_areas_qa、manual_delete_qa、vendor_manual_qa、code_kml_qa、bulk_photos_qa、field_photo_flow_qa 等 Python 腳本，及 Node 的 document-task-import-browser.test.cjs、photo-export-metadata-browser.test.cjs 通過。
+- 測試過程曾遇到本機測試 HTTP 執行緒退出、同時開頁逾時、預設 Chromium 不存在。測試主機結束前先 shutdown、提高佇列並改用 Edge 後重跑通過。派工讀取和 Pages 核對使用模擬檔案。未執行依賴私人來源的完整驗收、手機 Safari、LINE 或 CW015 實際重匯。公開發布前請核對新欄位與資料範圍。此版不需後端，沒有將私人備份或照片加入 Git。
+
 ## 照片 ZIP v2：任務快照、成果日期與轉正（2026-12-15）
 
 現場照片 ZIP 清單升為 schemaVersion=2，逐張提供拍攝 taskSnapshot 的地段地號與成果指定日期 resultDate（白板／日期水印），保留原 taskId、photoId。無快照舊照片才回退目前任務並標 taskSource=current-task。直式匯出 JPEG 副本左轉90°讓左長邊水印轉為下方；橫式維持原 bytes。本機 Blob 不改寫，imageTransform.sourceSha256 記來源、sha256 驗匯出檔，保持完整比例／尺寸、不裁切。單張分享行為不變。
