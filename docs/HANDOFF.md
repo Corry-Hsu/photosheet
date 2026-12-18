@@ -1,5 +1,11 @@
 # photosheet 交接紀錄
 
+## 2026-12-18 人員相機與相簿
+
+開工時工作樹乾淨，fetch 後確認 PR #65 已合併，以 origin/main 51f9d19 建立 codex/field-task-switch。程式與測試提交 a0bf524。操作見 [ADR-0030](adr/0030-field-task-switch.md)。純靜態，未修改公開 data、私人檔案、外部編排器及 Hub。
+
+執行 node tools/build-field.cjs --check 與 package.json 所列 node --test，30 項通過。暫時以 127.0.0.1 提供靜態檔，設 PHOTOSHEET_TEST_URL、PHOTOSHEET_CHROMIUM、PYTHONUTF8，Edge 無頭模式執行 tests 下 field_task_switch_qa.py、full_width_camera_qa.py、camera_optics_qa.py、bulk_photos_qa.py、field_photo_flow_qa.py 全通過。新測試含同案地號反序、跨日與部分地籍排除、GPS 失敗鎖定、同串流、即時數量、取消與第二筆失敗回滾、舊分頁保護、照片雜湊與 GPS 保留、ZIP 歸屬、重載。初測 600×320 橫向控制間距僅 62px，工種與標題並排後為 116px。鏡頭測試在 Windows 明確模擬無原生分享以測下載。合成測試證據存本機，手機實拍、Safari 與 LINE 未驗。
+
 ## 2026-12-18 靜態前端三階段更新
 
 工作目錄原為乾淨 main c75b519。git fetch origin main 後快轉至 cb51bc7，保留四份上游派工異動。分支 codex/static-dispatch-refresh，程式及測試提交 c3823e7。未修改 data、私人檔案、外部編排器或 Hub。決策與操作見 [ADR-0029](adr/0029-static-dispatch.md)。
