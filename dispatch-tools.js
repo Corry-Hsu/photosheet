@@ -156,7 +156,12 @@
         continue;
       }
       delete failures[id];
-      if (rebase && entries[id]) entries[id].base = res.value;
+      if (rebase && entries[id]) {
+        if (entries[id].replace && !P.equal(entries[id].base, res.value)) {
+          entries[id] = P.create(res.value);
+          errors.push(R[i].file + " 線上已變更，已取消完整取代，請重新帶入。");
+        } else entries[id].base = res.value;
+      }
       else if (!entries[id]) entries[id] = P.create(res.value);
     }
     changed(
@@ -257,7 +262,10 @@
           const tasks = p.tasks,
             features = p.features,
             pending = p.conflicts.filter((c) => !c.applied).length;
-          return `<article class="dt-diff" data-entry="${r.id}"><h4>${esc(r.name)} <small>${r.file}</small></h4><p>任務：新增 <b>${tasks.added.length}</b> · 移除 <b>${tasks.removed.length}</b> · 修改 <b>${tasks.updated.length}</b><br>地籍圖形：新增 ${features.added.length} · 移除 ${features.removed.length} · 修改 ${features.updated.length}</p><p class="muted">比對既有任務 ${p.duplicates.tasks} 筆；${pending} 個差異保留原值。${p.metaChanged ? "入口名稱或設定有變更。" : ""}</p>${
+          return `<article class="dt-diff" data-entry="${r.id}"><h4>${esc(r.name)} <small>${r.file}</small></h4><p><b>${entries[r.id].replace ? "完整取代" : "合併"}</b> · 現有 ${entries[r.id].base.tasks.length} → 預計 ${p.result.tasks.length} 筆</p>
+          ${!p.result.tasks.length && tasks.removed.length ? '<p class="dt-error">此入口將清空</p>' : ""}
+          ${p.aliases.filter(a => a.kind === "task").map(a => `<p class="dt-warning">相似案件 ID 不同，請核對 ${esc(a.incomingId)} 與 ${esc(a.existingId)} <button data-separate="${esc(JSON.stringify([r.id,a.incomingId]))}">保留兩案</button></p>`).join("")}
+          <p>任務：新增 <b>${tasks.added.length}</b> · 移除 <b>${tasks.removed.length}</b> · 修改 <b>${tasks.updated.length}</b><br>地籍圖形：新增 ${features.added.length} · 移除 ${features.removed.length} · 修改 ${features.updated.length}</p><p class="muted">比對既有任務 ${p.duplicates.tasks} 筆；${pending} 個差異保留原值。${p.metaChanged ? "入口名稱或設定有變更。" : ""}</p>${
             p.missing.length
               ? `<p class="dt-warning">${p.missing.length} 筆地號缺少唯一 KML 配對；不會猜測導航位置。<details><summary>查看地號</summary>${p.missing
                   .slice(0, 100)
@@ -267,7 +275,7 @@
                   )
                   .join("")}</details></p>`
               : ""
-          }${p.suspended.length ? `<p class="dt-error">${p.suspended.length} 筆移除因原資料變動而暫停。請在上方重新勾選移除，或按下方取消移除。</p>${p.suspended.map((id) => undo(r.id, id)).join("")}` : ""}<details ${tasks.removed.length ? "open" : ""}><summary>新增／移除任務明細</summary>${tasks.added.map((t) => `<p class="dt-added">＋ ${esc(t.type)} ${esc(t.caseNo || t.id)} · ${esc(label(t))}</p>`).join("")}${tasks.removed.map((t) => `<p class="dt-removed">－ ${esc(t.type)} ${esc(t.caseNo || t.id)} · ${esc(label(t))} ${undo(r.id, t.id)}</p>`).join("")}${!tasks.added.length && !tasks.removed.length ? "<p>沒有新增或移除任務。</p>" : ""}</details><details><summary>逐欄差異（${p.conflicts.length}）；勾選才套用</summary><div class="dt-conflicts">${p.conflicts.map((c, i) => `<section class="dt-conflict"><label><input type="checkbox" data-conflict="${r.id}:${i}" ${c.applied ? "checked" : ""}><b>${esc(c.kind === "feature" ? "地籍圖形" : c.kind === "task" ? "任務" : "入口設定")} ${esc(c.id)} · ${esc(fields[c.field] || c.field)}</b></label><div class="dt-values"><div><small>原值</small><pre>${esc(show(c.oldValue, c.field))}</pre></div><div><small>匯入／修正值</small><pre>${esc(show(c.newValue, c.field))}</pre></div></div>${c.stale ? '<p class="dt-warning">線上原值已改變，需重新確認。</p>' : ""}${c.kind === "task" && c.applied && c.field !== "assignee" ? `<button type="button" data-sync="${r.id}:${i}">同步此欄到相同任務的其他入口</button>` : ""}</section>`).join("") || "<p>沒有欄位衝突。</p>"}</div></details></article>`;
+          }${p.suspended.length ? `<p class="dt-error">${p.suspended.length} 筆移除因原資料變動而暫停。請在上方重新勾選移除，或按下方取消移除。</p>${p.suspended.map((id) => undo(r.id, id)).join("")}` : ""}<details ${tasks.removed.length ? "open" : ""}><summary>新增／移除任務明細</summary>${tasks.added.map((t) => `<p class="dt-added">＋ ${esc(t.type)} ${esc(t.caseNo || t.id)} · ${esc(label(t))}</p>`).join("")}${tasks.removed.map((t) => `<p class="dt-removed">－ ${esc(t.type)} ${esc(t.caseNo || t.id)} · ${esc(label(t))} ${entries[r.id].replace && !entries[r.id].removals.some(x=>x.id===t.id) ? "" : undo(r.id, t.id)}</p>`).join("")}${!tasks.added.length && !tasks.removed.length ? "<p>沒有新增或移除任務。</p>" : ""}</details><details><summary>逐欄差異（${p.conflicts.length}）；勾選才套用</summary><div class="dt-conflicts">${p.conflicts.map((c, i) => `<section class="dt-conflict"><label><input type="checkbox" data-conflict="${r.id}:${i}" ${c.applied ? "checked" : ""}><b>${esc(c.kind === "feature" ? "地籍圖形" : c.kind === "task" ? "任務" : "入口設定")} ${esc(c.id)} · ${esc(fields[c.field] || c.field)}</b></label><div class="dt-values"><div><small>原值</small><pre>${esc(show(c.oldValue, c.field))}</pre></div><div><small>匯入／修正值</small><pre>${esc(show(c.newValue, c.field))}</pre></div></div>${c.stale ? '<p class="dt-warning">線上原值已改變，需重新確認。</p>' : ""}${c.kind === "task" && c.applied && c.field !== "assignee" ? `<button type="button" data-sync="${r.id}:${i}">同步此欄到相同任務的其他入口</button>` : ""}</section>`).join("") || "<p>沒有欄位衝突。</p>"}</div></details></article>`;
         })
         .join("") ||
       '<p class="muted">選擇入口後顯示差異。未勾選的欄位一律保留原值。</p>';
@@ -279,7 +287,7 @@
   function undo(id, task) {
     return `<button type="button" data-undo="${esc(JSON.stringify([id, task]))}">取消移除 ${esc(task)}</button>`;
   }
-  async function importPacks(packs) {
+  async function importPacks(packs, replace = false) {
     const incoming = new Map();
     for (const raw of packs) {
       const pack = P.normalize(raw),
@@ -295,7 +303,10 @@
     // Validate the entire batch before committing any changes.
     const next = P.copy(entries);
     for (const [id, pack] of incoming) {
+      if (replace || next[id].replace) next[id] = P.create(next[id].base);
+      next[id].replace = replace;
       if (!P.equal(next[id].incoming, pack)) {
+        next[id].separateIds = [];
         next[id].incoming = pack;
         next[id].approvals = {};
         next[id].extra = [];
@@ -306,7 +317,7 @@
     entries = next;
     for (const id of incoming.keys()) selected.add(id);
     changed(
-      `已匯入 ${incoming.size} 個入口；新任務追加，重複任務保留原值，差異可在下方逐欄勾選。`,
+      replace ? "完整取代預覽，請核對各入口移除清單。" : `已匯入 ${incoming.size} 個入口；新任務追加，重複任務保留原值，差異可在下方逐欄勾選。`,
     );
   }
   async function files(input) {
@@ -417,32 +428,57 @@
           " 的線上版本已變動或無法讀取。請按「重新讀取線上版本」，核對差異後再匯出。",
       );
     invalidate();
-    let count = 0;
+    const outputs = [];
+    const generatedAt = new Date().toISOString();
     for (const r of chosen) {
-      const p = plans[r.id];
-      if (!p.changed) continue;
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(p.result, null, 2) + "\n"], {
-          type: "application/json",
-        }),
-      );
+      const plan = plans[r.id];
+      if (!plan.changed) continue;
+      const pack = DispatchPublic.project(plan.result);
+      P.validate(pack);
+      if (pack.tasks.some(t => !PSCore.date(t.resultDate))) throw Error(r.file + " 有任務缺少成果日期");
+      pack.revision = await DispatchPublic.revision(pack);
+      if (pack.revision === await DispatchPublic.revision(entries[r.id].base)) continue;
+      pack.generatedAt = generatedAt;
+      outputs.push({r, pack});
+    }
+    if (revision !== version) throw Error("預覽已變動，請重新產生");
+    if (!outputs.length) throw Error("沒有資料變更，不需要發布檔");
+    const warnings = outputs.flatMap(({r, pack}) => {
+      const rows = [];
+      if (entries[r.id].replace || (!pack.tasks.length && entries[r.id].base.tasks.length))
+        rows.push(r.file + " 將" + (pack.tasks.length ? "完整取代" : "清空"));
+      for (const a of plans[r.id].aliases.filter(a => a.kind === "task"))
+        rows.push(r.file + " 將沿用 " + a.existingId + "，不新增 " + a.incomingId);
+      return rows;
+    });
+    if (warnings.length && !confirm(warnings.join("\n") + "\n確認產生公開檔？")) return;
+    for (const {r, pack} of outputs) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(pack, null, 2) + "\n"], {type:"application/json"}));
       urls.push(url);
       const a = document.createElement("a");
       a.className = "button dt-download";
       a.href = url;
       a.download = r.file;
-      a.textContent = "下載 " + r.file;
+      a.textContent = "下載 " + r.file + " · " + pack.revision.slice(0,10);
       $("#dt-downloads").append(a);
-      count++;
     }
-    if (!count) throw Error("沒有資料變更，不需要發布檔");
-    const note = document.createElement("p");
-    note.textContent =
-      "已於 " +
-      new Date().toLocaleString("zh-TW") +
-      " 核對線上版本。檔案已產生，網站尚未更新；下載後將同名JSON上傳 GitHub data，其他檔案不用上傳。";
-    $("#dt-downloads").prepend(note);
-    message(`已產生 ${count} 個發布檔；請逐一下載。`);
+    const verify = document.createElement("button");
+    verify.id = "dt-verify";
+    verify.textContent = "上傳後核對 Pages";
+    verify.onclick = () => action(async () => {
+      const messages = await Promise.all(outputs.map(async ({r, pack}) => {
+        try {
+          const response = await fetch("https://corry-hsu.github.io/photosheet/data/" + r.file + "?check=" + Date.now(), {cache:"no-store", signal:AbortSignal.timeout(20000)});
+          if (!response.ok) throw Error();
+          const live = await response.json();
+          const match = live.revision === pack.revision && await DispatchPublic.revision(live) === pack.revision;
+          return r.file + (match ? " 已核對上線" : " 尚未同步");
+        } catch { return r.file + " 讀取失敗"; }
+      }));
+      message(messages.join(" · "));
+    });
+    $("#dt-downloads").append(verify);
+    message(`已產生 ${outputs.length} 個發布檔，待上傳。請下載後取代 GitHub data 同名檔，再核對 Pages。`);
   }
   async function action(fn) {
     if (busy) return;
@@ -467,7 +503,7 @@
   function build() {
     dialog = document.createElement("dialog");
     dialog.id = "dispatch-tools-dialog";
-    dialog.innerHTML = `<div class="dt-heading"><div><small>PHOTOSHEET · 發布前整理</small><h2>整理發布資料</h2></div><button id="dt-close" aria-label="關閉整理工具">關閉</button></div><p>以目前網站的派工檔為基準，追加新任務、勾選移除，再檢查差異。這裡不會直接更新網站，也不會改動管理頁的 Excel 原始資料。</p><p id="dt-status" role="status" aria-live="polite">讀取中…</p><small id="dt-saved"></small><section><h3>1. 選擇要整理的入口</h3><div id="dt-recipients"></div><div class="dt-actions"><button id="dt-load">重新讀取線上版本</button><button id="dt-import">匯入新派工 JSON</button><button id="dt-manager">帶入管理頁所選入口任務</button></div><input id="dt-file" type="file" accept=".json,application/json" multiple hidden><p class="muted">匯入時按檔案內入口ID辨識。廠商標籤固定；重複任務不新增，也不直接覆蓋。</p></section><section><h3>2. 搜尋與批次整理</h3><div class="dt-filters"><label>搜尋<input id="dt-query" type="search" placeholder="鄉鎮、地段、地號、案號"></label><label>鄉鎮<select id="dt-town"><option value="">全部鄉鎮</option></select></label><label>類型<select id="dt-type"><option value="">全部類型</option><option>雜草垃圾</option><option>砍樹</option><option>圍籬</option></select></label></div><p id="dt-task-count"></p><div class="dt-actions"><button id="dt-select">勾選全部篩選結果</button><button id="dt-clear-selection">取消勾選</button><button id="dt-remove">從所選入口移除勾選任務</button></div><div id="dt-tasks"></div><div class="dt-actions"><button id="dt-prev">上一頁</button><span id="dt-page"></span><button id="dt-next">下一頁</button></div></section><section><h3>3. 預覽差異</h3><p>新增任務會追加；既有欄位必須逐欄勾選才修改。移除後可取消，仍被其他任務使用的 KML 會保留。</p><div id="dt-diffs"></div></section><section><h3>4. 匯出發布檔</h3><button id="dt-export" class="primary">核對線上版本並產生發布檔</button><div id="dt-downloads"></div><p><a href="https://github.com/Corry-Hsu/photosheet/tree/main/data" target="_blank" rel="noopener">開啟 GitHub data 資料夾</a></p></section><details><summary>草稿與復原</summary><p>整理草稿自動儲存在這個瀏覽器。下載草稿可換裝置繼續整理；草稿不會當成派工檔發布。</p><div class="dt-actions"><button id="dt-save-draft">下載整理草稿</button><button id="dt-restore-draft">匯入整理草稿</button><button id="dt-reset">放棄整理，重新開始</button></div><input id="dt-draft-file" type="file" accept=".json,application/json" hidden></details>`;
+    dialog.innerHTML = `<div class="dt-heading"><div><small>PHOTOSHEET · 發布前整理</small><h2>預覽發布</h2></div><button id="dt-close" aria-label="關閉整理工具">關閉</button></div><p>以目前網站的派工檔為基準，追加新任務、勾選移除，再檢查差異。這裡不會直接更新網站，管理備份仍保留完整資料。公開檔只包含現場任務、地籍、導航和文件必要欄位，任何知道網址的人都能讀取。</p><p id="dt-status" role="status" aria-live="polite">讀取中…</p><small id="dt-saved"></small><section><h3>1. 選擇要整理的入口</h3><div id="dt-recipients"></div><div class="dt-actions"><button id="dt-load">重新讀取線上版本</button><button id="dt-import">匯入新派工 JSON</button><select id="dt-mode" aria-label="管理頁帶入模式"><option value="merge">管理頁合併（保留線上任務）</option><option value="replace">管理頁完整取代（移除未列任務）</option></select><button id="dt-manager">帶入管理頁任務</button></div><input id="dt-file" type="file" accept=".json,application/json" multiple hidden><p class="muted">匯入 JSON 一律合併，按檔案內入口 ID 辨識。已完成或刪除的任務需勾選移除，或選完整取代。</p></section><section><h3>2. 搜尋與批次整理</h3><div class="dt-filters"><label>搜尋<input id="dt-query" type="search" placeholder="鄉鎮、地段、地號、案號"></label><label>鄉鎮<select id="dt-town"><option value="">全部鄉鎮</option></select></label><label>類型<select id="dt-type"><option value="">全部類型</option><option>雜草垃圾</option><option>砍樹</option><option>圍籬</option></select></label></div><p id="dt-task-count"></p><div class="dt-actions"><button id="dt-select">勾選全部篩選結果</button><button id="dt-clear-selection">取消勾選</button><button id="dt-remove">從所選入口移除勾選任務</button></div><div id="dt-tasks"></div><div class="dt-actions"><button id="dt-prev">上一頁</button><span id="dt-page"></span><button id="dt-next">下一頁</button></div></section><section><h3>3. 預覽差異</h3><p>新增任務會追加；既有欄位必須逐欄勾選才修改。移除後可取消，仍被其他任務使用的 KML 會保留。</p><div id="dt-diffs"></div></section><section><h3>4. 匯出發布檔</h3><button id="dt-export" class="primary">核對線上版本並產生發布檔</button><div id="dt-downloads"></div><p><a href="https://github.com/Corry-Hsu/photosheet/tree/main/data" target="_blank" rel="noopener">開啟 GitHub data 資料夾</a></p></section><details><summary>草稿與復原</summary><p>整理草稿自動儲存在這個瀏覽器。下載草稿可換裝置繼續整理；草稿不會當成派工檔發布。</p><div class="dt-actions"><button id="dt-save-draft">下載整理草稿</button><button id="dt-restore-draft">匯入整理草稿</button><button id="dt-reset">放棄整理，重新開始</button></div><input id="dt-draft-file" type="file" accept=".json,application/json" hidden></details>`;
     document.body.append(dialog);
     $("#dt-close").onclick = () => dialog.close();
     dialog.addEventListener("cancel", (e) => {
@@ -479,7 +515,9 @@
     $("#dt-manager").onclick = () =>
       action(async () => {
         if (!selected.size) throw Error("請先勾選要帶入的入口");
-        await importPacks(await callback([...selected]));
+        const replace = $("#dt-mode").value === "replace";
+        if (replace && !confirm("以管理頁清單重新預覽？所選入口的整理草稿將被取代，空清單會清空該入口。")) return;
+        await importPacks(await callback([...selected]), replace);
       });
     for (const id of ["dt-query", "dt-town", "dt-type"])
       $("#" + id).addEventListener(
@@ -572,6 +610,11 @@
     dialog.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
+      if (b.dataset.separate) {
+        const [id, incoming] = JSON.parse(b.dataset.separate);
+        (entries[id].separateIds ||= []).push(incoming);
+        changed("已保留不同 ID 的兩案，請核對預覽。");
+      }
       if (b.dataset.undo)
         action(() => {
           const [id, task] = JSON.parse(b.dataset.undo);

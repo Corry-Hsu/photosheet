@@ -224,7 +224,9 @@
     safe(entry);
     const base = entry.base;
     validate(base);
-    const result = copy(base),
+    if (entry.replace && entry.incoming?.person?.id !== base.person.id)
+      throw Error("取代資料與入口不符");
+    const result = entry.replace ? normalize(entry.incoming) : copy(base),
       conflicts = [],
       aliases = [],
       duplicates = { tasks: 0, features: 0 },
@@ -268,7 +270,8 @@
         list = kind === "task" ? result.tasks : result.features;
       for (const row of rows) {
         const logicalId = fingerprint(row) && logical.get(fingerprint(row)),
-          id = map.has(row.id) ? row.id : logicalId;
+          id = map.has(row.id) ? row.id :
+            kind === "task" && entry.separateIds?.includes(row.id) ? null : logicalId;
         if (!id) {
           const added = copy(row);
           list.push(added);
@@ -310,7 +313,7 @@
         }
       }
     }
-    if (entry.incoming) {
+    if (entry.incoming && !entry.replace) {
       const input = normalize(entry.incoming);
       if (input.person.id !== base.person.id) throw Error("合併的入口不同");
       mergeRows(input.tasks, "task");
@@ -413,6 +416,11 @@
         updated: after.filter((r) => bm.has(r.id) && !equal(bm.get(r.id), r)),
         before: bm,
       };
+    }
+    if (entry.replace) {
+      result.batch = base.batch === "尚未發布" ? result.batch : base.batch;
+      result.generatedAt = base.generatedAt;
+      if (base.revision) result.revision = base.revision;
     }
     const tasks = diff(base.tasks, result.tasks),
       features = diff(base.features, result.features);

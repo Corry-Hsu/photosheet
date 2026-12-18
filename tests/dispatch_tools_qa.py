@@ -19,7 +19,7 @@ removed=task('remove','300','林邊鄉','雜草垃圾');retained=task('keep','30
 remote['p2']['tasks'] += [removed,retained];remote['v1']=pack('v1',[removed,retained],[])
 errors=[];blocked=set();writes=[]
 with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
- browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
+ browser=pw.chromium.launch(executable_path=os.getenv('PHOTOSHEET_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
  ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,accept_downloads=True)
  for host in ['tile.openstreetmap.org','wmts.nlsc.gov.tw']:ctx.route('https://'+host+'/**',lambda r:r.abort())
  def data_route(route):
@@ -84,8 +84,54 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
  # Bringing in current manager tasks uses its assignment and tag rules, preserving live tasks.
  pg.click('#dt-close');current=task('manager-new','800','屏東市','雜草垃圾');current['assignee']='p1'
  pg.evaluate('async t=>{const s=structuredClone(PSApp.state);s.tasks=[t];await Store.put("state",s)}',current);pg.reload();pg.wait_for_function('PSApp.state.tasks.length===1');pg.click('#dispatch-tools');pg.wait_for_selector('[data-recipient]');pg.check('[data-recipient=p1]');pg.click('#dt-manager');pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("已匯入")');pg.click('#dt-export');pg.wait_for_selector('.dt-download');out=downloads();assert out['worker-1.json']['tasks'][0]['id']=='manager-new'
+ # Explicit full replacement previews all removals, and readback checks the deployed content.
+ pg.on('dialog', lambda d:d.accept())
+ for ident in names:
+  pg.locator(f'[data-recipient={ident}]').set_checked(ident=='p2')
+ pg.select_option('#dt-mode','replace')
+ pg.click('#dt-manager')
+ pg.wait_for_function('document.querySelector("#dt-diffs").textContent.includes("此入口將清空")')
+ pg.click('#dt-export')
+ pg.wait_for_selector('.dt-download')
+ package=downloads()['worker-2.json']
+ assert not package['tasks'] and len(package['revision'])==64
+ pg.click('#dt-verify')
+ pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("尚未同步")')
+ remote['p2']=package
+ pg.click('#dt-verify')
+ pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("已核對上線")')
  # No workbench appears on field pages.
  pg.click('#dt-close');pg.goto(BASE+'worker-2.html');pg.wait_for_function('window.PSApp&&PSApp.map');assert pg.locator('#dispatch-tools').count()==0;assert pg.locator('#dispatch-tools-dialog').count()==0
+ # Each static URL starts without document export libraries.
+ for ident, filename in names.items():
+  pg.goto(BASE+filename.replace('.json','.html'))
+  pg.wait_for_function('document.querySelector("#worker-version").textContent.includes("本次讀取")',timeout=6000)
+  assert pg.locator("body").get_attribute("data-worker")==ident
+  assert pg.evaluate('!window.jspdf && !window.ExcelJS')
+  assert pg.locator('#worker-filter-toggle').count()==int(ident.startswith('p'))
+ # Re-publishing a different task must not discard a verified local entrance.
+ sample=task()
+ sample.update(notice='2026-11-30',resultDate='2026-12-01')
+ remote['p2']=pack('p2',[sample])
+ pg.goto(BASE+'worker-2.html')
+ pg.wait_for_function('window.PSApp?.state.tasks.length===1')
+ pg.evaluate("""async()=>{const t=PSApp.state.tasks[0];await Store.put("state",{
+   id:"field-navigation-p2",entries:{[t.id]:{key:DispatchPublic.navigationKey(t),point:[120.51,22.51]}}
+ })}""")
+ remote['p2']['batch']='another-batch'
+ remote['p2']['tasks'].append(task('next'))
+ pg.reload()
+ pg.wait_for_function('window.PSApp?.state.tasks.length===2')
+ assert pg.evaluate('PSApp.state.tasks[0].navigation.point')==[120.51,22.51]
+ sample['parcels'][0]['lot']='88'
+ pg.reload()
+ pg.wait_for_function('window.PSApp?.state.tasks.length===2')
+ assert pg.evaluate('PSApp.state.tasks[0].navigation.point')==[120.5,22.5]
+ remote['p2']['revision']='wrong'
+ pg.locator('#worker-tools summary').click()
+ pg.click('#reload-worker')
+ pg.wait_for_function('document.querySelector("#worker-version").textContent.includes("版本不符")')
+ assert pg.evaluate('PSApp.state.tasks.length')==2
  assert not writes,writes
  assert not errors,errors
  print('PASS: filtering/removal, safe merge, per-field repair and sync, actual JSON downloads, stale-version and network blocks, atomic validation, draft isolation/reload, manager import, responsive layouts, field-page isolation')

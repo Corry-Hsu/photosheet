@@ -41,7 +41,7 @@ with sync_playwright() as p:
         if not baseline:
             assert not metrics['overflow'],(width,metrics)
             assert metrics['min_control_height'] >= (44 if width<=980 else 36)
-            assert metrics['tools_buttons']==10
+            assert metrics['tools_buttons']==4
             assert metrics['statistics_count']==0
             assert metrics['tools_full_width']
             if width==1440:
@@ -63,7 +63,7 @@ with sync_playwright() as p:
         page.locator('.vendor-entrances summary').click();assert page.locator('.vendor-entrances a').count()==3
         page.locator('.vendor-entrances summary').click()
         page.click('#manual-task');assert page.locator('#commit-manual').is_visible();page.click('#close-dialog')
-        page.click('#publish');assert '公開' in page.locator('#dialog-body').inner_text();page.click('#close-dialog')
+        page.click('#dispatch-tools');assert '公開' in page.locator('#dispatch-tools-dialog').inner_text();page.click('#dt-close')
         dialogs=[]
         page.once('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
         page.locator('[data-delete-task="manual:compact-0"]').click()

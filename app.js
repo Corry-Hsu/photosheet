@@ -27,7 +27,7 @@
     selected = new Set(),
     selectionMapActive = false,
     focused = "",
-    fieldBatch = "",
+    navigationKeys = new Map(),
     page = 1,
     map,
     landLayer,
@@ -37,8 +37,7 @@
     pinMode = false,
     importWorker = null,
     geoCounts = null,
-    urls = [],
-    publishURLs = [];
+    urls = [];
   const tell = (s, error = false) => {
     const m = $("#message");
     m.textContent = s;
@@ -238,7 +237,7 @@
     if (deletingTask) throw Error("正在刪除任務，請稍候");
     if (
       !confirm(
-        `刪除這筆任務？\n${task.type} · 案號 ${task.caseNo || task.serial || "未填"}\n來源：${taskSource(task)}\n任務 ID：${task.id}\n${task.parcels.map((p) => (p.county || "") + p.district + p.section + " " + p.lot).join("；")}\n成果日期：${task.resultDate || "未設定"}\n期限：${task.due?.replace("T", " ") || "未設定"}\n\n僅移除此瀏覽器的任務，照片與共用地籍保留。\n若已發布，仍需在「整理發布資料」移除對應入口任務並重新發布。`,
+        `刪除這筆任務？\n${task.type} · 案號 ${task.caseNo || task.serial || "未填"}\n來源：${taskSource(task)}\n任務 ID：${task.id}\n${task.parcels.map((p) => (p.county || "") + p.district + p.section + " " + p.lot).join("；")}\n成果日期：${task.resultDate || "未設定"}\n期限：${task.due?.replace("T", " ") || "未設定"}\n\n僅移除此瀏覽器的任務，照片與共用地籍保留。\n若已發布，仍需在「預覽發布」移除對應入口任務並重新發布。`,
       )
     ) return;
     deletingTask = true;
@@ -267,7 +266,7 @@
       }
       if (fromDetail) $("#dialog").close();
       render();
-      tell("任務已刪除；若已發布，請另行整理發布資料。照片與地籍索引保留。");
+      tell("任務已刪除；若已發布，請到「預覽發布」移除對應任務。照片與地籍索引保留。");
     } finally {
       deletingTask = false;
       controls.forEach((disabled, control) => (control.disabled = disabled));
@@ -599,7 +598,7 @@
     if (worker) {
       const id = "field-navigation-" + worker;
       const local = (await Store.get("state", id)) || { id, entries: {} };
-      local.entries[t.id] = { batch: fieldBatch, point: p };
+      local.entries[t.id] = { key: navigationKeys.get(t.id), point: p };
       await Store.put("state", local);
       t.navigation = next;
       draw(t, false);
@@ -944,6 +943,7 @@
         try {
           const settingsValue = await settings();
           result.textContent = "正在產生白板…";
+          if (worker) await FieldAssets.load("pdf");
           const outputs = await Whiteboards.generate(
             tasks,
             { ...Documents.settings, ...settingsValue },
@@ -1003,6 +1003,7 @@
       }
     });
     bind("#doc-xlsx", async () => {
+      if (worker) await FieldAssets.load("excel");
       const s = await settings();
       download(
         await Documents.show(tasks, kind, s, "xlsx"),
@@ -1094,14 +1095,19 @@
       )
         throw Error("派工人員或識別碼不一致");
       validateFeatures(data.features);
-      fieldBatch = data.batch;
+      const revision = await DispatchPublic.revision(data);
+      if (data.revision && data.revision !== revision)
+        throw Error("派工內容與版本不符，請聯絡管理員重新產檔");
+      const keys = new Map(data.tasks.map(t => [t.id, DispatchPublic.navigationKey(t)]));
+      let review = 0;
       const overrides = await Store.get(
         "state",
         "field-navigation-" + worker,
       ).catch(() => null);
       for (const task of data.tasks) {
         const local = overrides?.entries?.[task.id];
-        if (local?.batch === data.batch) {
+        if (local && local.key !== keys.get(task.id)) review++;
+        if (local?.key === keys.get(task.id)) {
           try {
             C.navURL(local.point);
             task.navigation = {
@@ -1112,6 +1118,7 @@
           } catch {}
         }
       }
+      navigationKeys = keys;
       state = {
         ...state,
         tasks: data.tasks,
@@ -1138,7 +1145,8 @@
       $("#title").textContent = data.person.name + "的任務";
       $("#edition").textContent = "固定派工網址 · 無需匯入";
       $("#worker-version").textContent =
-        `批次：${data.batch} · 產生時間：${data.generatedAt ? new Date(data.generatedAt).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }) : "尚未發布"}`;
+        `版本 ${revision.slice(0, 10)} · 本次讀取 ${new Date().toLocaleString("zh-TW")} · 批次：${data.batch} · 產生時間：${data.generatedAt ? new Date(data.generatedAt).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }) : "尚未發布"}`;
+      if (review) tell(`有 ${review} 筆本機導航需重新核對，暫用發布位置`, true);
     } catch (e) {
       if (!state.tasks.length)
         $("#tasks").innerHTML =
@@ -1528,7 +1536,7 @@
               name: C.vendorTypes[id] + "廠商",
               type: C.vendorTypes[id],
             };
-            return makeDispatchPackage(p, batch, generatedAt);
+            return DispatchPublic.project(makeDispatchPackage(p, batch, generatedAt));
           });
         },
       }),
@@ -1655,7 +1663,11 @@
         $("#dialog").close();
       });
     });
-    bind("#backup", () =>
+    const backupTime = $("#backup-time");
+    if (backupTime) Store.get("state", "last-backup").then(row => {
+      if (row && !backupTime.dataset.fresh) backupTime.textContent = row.label;
+    }).catch(() => {});
+    bind("#backup", async () => {
       download(
         new Blob(
           [
@@ -1670,8 +1682,11 @@
           { type: "application/json" },
         ),
         "管理備份_勿上傳GitHub_" + C.today() + ".json",
-      ),
-    );
+      );
+      backupTime.dataset.fresh = "1";
+      backupTime.textContent = "上次產生備份 " + new Date().toLocaleString("zh-TW");
+      await Store.put("state", {id: "last-backup", label: backupTime.textContent});
+    });
     bind("#restore", () => $("#restore-file").click());
     $("#restore-file").onchange = async () => {
       try {
@@ -1726,72 +1741,6 @@
         $("#restore-file").value = "";
       }
     };
-    bind("#publish", () => {
-      state.tasks.forEach((t) => C.monthPolicy(t));
-      const recipients = [
-        ...state.people,
-        ...Object.entries(C.vendorTypes).map(([id, type]) => ({
-          id,
-          name: type + "廠商",
-          type,
-        })),
-      ];
-      const forRecipient = (p) => C.dispatchTasks(state.tasks, p.id);
-      open(
-        "選擇人員／廠商發布",
-        `<p>勾選要更新的入口，直接產生各自的 JSON，不壓縮。廠商固定依標籤分組，不改動人員負責人。</p><h3>人員入口</h3>${recipients
-          .slice(0, 3)
-          .map(
-            (p) =>
-              `<label><input type="checkbox" data-publish-person="${p.id}" checked>${E(p.name)}：${forRecipient(p).length} 筆任務</label>`,
-          )
-          .join("")}<h3>廠商入口</h3>${recipients
-          .slice(3)
-          .map(
-            (p) =>
-              `<label><input type="checkbox" data-publish-person="${p.id}">${E(p.name)}：${forRecipient(p).length} 筆任務</label>`,
-          )
-          .join(
-            "",
-          )}<p>已完成不列入；空清單可清除舊派工。內容將公開，網址不構成權限隔離。</p><button id="confirm-publish" class="primary">產生所選入口 JSON</button>`,
-      );
-      bind("#confirm-publish", () => {
-        const people = recipients.filter((p) =>
-          $$("[data-publish-person]:checked").some(
-            (el) => el.dataset.publishPerson === p.id,
-          ),
-        );
-        if (!people.length) throw Error("請至少勾選一位人員或廠商");
-        const chosenTasks = people.flatMap(forRecipient);
-        if (chosenTasks.some((t) => !C.date(t.resultDate)))
-          throw Error("所選入口的任務有成果日期缺漏，請先補齊");
-        const batch = C.today() + "-" + crypto.randomUUID().slice(0, 8),
-          generatedAt = new Date().toISOString(),
-          files = [];
-        for (const p of people) {
-          files.push({
-            name: `${p.type ? "vendor" : "worker"}-${p.id.slice(1)}.json`,
-            person: p.name,
-            blob: new Blob(
-              [
-                JSON.stringify(
-                  makeDispatchPackage(p, batch, generatedAt),
-                  null,
-                  2,
-                ),
-              ],
-              { type: "application/json" },
-            ),
-          });
-        }
-        publishURLs.forEach((u) => URL.revokeObjectURL(u));
-        publishURLs = files.map((f) => URL.createObjectURL(f.blob));
-        open(
-          "下載發布檔",
-          `<p>批次：${E(batch)}</p><p>逐一下載以下 JSON，直接放入 GitHub 專案的 data 資料夾，取代同名檔案。未勾選的人員維持原派工；產生檔案尚未更新網站。</p><div class="form-grid">${files.map((f, i) => `<a class="button dispatch-download" href="${publishURLs[i]}" download="${f.name}">${E(f.person)}：下載 ${f.name}</a>`).join("")}</div>`,
-        );
-      });
-    });
   }
   start().catch((e) => {
     tell("啟動失敗：" + e.message, true);

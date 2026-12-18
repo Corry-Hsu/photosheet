@@ -74,6 +74,17 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     zip_path=Path(temp)/'selected.zip';dl.value.save_as(str(zip_path));validate_zip(zip_path.read_bytes(),['photo:a','photo-c'])
     assert pg.locator('[data-photos-share]').is_hidden()
     assert len(rows())==3
+    pg.locator('[data-previous-zip]').set_input_files(str(zip_path))
+    pg.wait_for_function('document.querySelector("[data-photos-status]").textContent.includes("已勾選新增 1 張")')
+    assert pg.locator('[data-photo-select]:checked').get_attribute('data-photo-select')=='photo/a'
+    with pg.expect_download() as extra:pg.click('[data-photos-export]')
+    assert extra.value.suggested_filename.endswith('_補拍_3.zip')
+    extra_path=Path(temp)/'extra.zip'
+    extra.value.save_as(str(extra_path))
+    with zipfile.ZipFile(extra_path) as z:
+        assert json.loads(z.read("photosheet-photos.json"))["photos"][0]["file"].endswith("_003.jpg")
+    pg.locator('[data-previous-zip]').set_input_files([str(zip_path),str(extra_path)])
+    pg.wait_for_function('document.querySelector("[data-photos-status]").textContent.includes("已勾選新增 0 張")')
     # Changing selection invalidates a prepared ZIP; all includes collision-prone IDs safely.
     pg.locator('[data-photos-all]').check();assert pg.locator('[data-photos-zip]').is_hidden()
     with pg.expect_download() as dl:pg.click('[data-photos-export]')

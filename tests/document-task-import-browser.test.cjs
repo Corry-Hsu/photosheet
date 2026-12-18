@@ -26,11 +26,23 @@ const packet=X.create([oldFixture,fresh],{projectId:'synthetic-project',exportId
  // The existing private manager-backup schema still exports used geometry and
  // per-task landArea without migrating IDs or overwriting a document master.
  const areaProof={complete:true,total:'5',parcels:[{...parcel,area:'5'}]};await manager.evaluate(async proof=>{PSApp.state.tasks.find(t=>t.id==='manual:unrelated').landArea=proof;await Store.put('state',structuredClone(PSApp.state))},areaProof);
- const backupDownload=manager.waitForEvent('download');await manager.locator('#backup').click();const backupPath=path.join(out,'synthetic-manager-backup.json');await(await backupDownload).saveAs(backupPath);const backup=JSON.parse(fs.readFileSync(backupPath,'utf8'));assert.equal(backup.schemaVersion,1);assert.equal(backup.kind,'photosheet-manager-backup');assert.equal(backup.features.length,1);assert.deepEqual(backup.state.tasks.find(t=>t.id==='manual:unrelated').landArea,areaProof);
+ await manager.locator('.manager-options summary').filter({hasText:'資料管理'}).click();const backupDownload=manager.waitForEvent('download');await manager.locator('#backup').click();const backupPath=path.join(out,'synthetic-manager-backup.json');await(await backupDownload).saveAs(backupPath);const backup=JSON.parse(fs.readFileSync(backupPath,'utf8'));assert.equal(backup.schemaVersion,1);assert.equal(backup.kind,'photosheet-manager-backup');assert.equal(backup.features.length,1);assert.deepEqual(backup.state.tasks.find(t=>t.id==='manual:unrelated').landArea,areaProof);
  // Excel remains available for document output, without restoring manager import.
  await manager.locator('[data-check="document-test-new"]').check();await manager.locator('#orders').click();await manager.waitForSelector('#doc-xlsx');const workbookDownload=manager.waitForEvent('download');await manager.locator('#doc-xlsx').click();const workbookPath=path.join(out,'document-output.xlsx');await(await workbookDownload).saveAs(workbookPath);const workbookFiles=require('../vendor/fflate.js').unzipSync(new Uint8Array(fs.readFileSync(workbookPath)));assert(workbookFiles['xl/workbook.xml']);assert(workbookFiles['xl/worksheets/sheet1.xml']);assert(new TextDecoder().decode(workbookFiles['xl/sharedStrings.xml']).includes('DEMO-1'));await manager.locator('#close-dialog').click();
- // The resulting manager can still use the original publication dialog.
- await manager.locator('#publish').click();await manager.waitForSelector('#dialog[open]');await manager.locator('[data-publish-person]').evaluateAll(inputs=>{for(const input of inputs)input.checked=false});await manager.locator('[data-publish-person="v1"]').check();await manager.locator('#confirm-publish').click();await manager.waitForSelector('a.dispatch-download');const publication=manager.waitForEvent('download');await manager.locator('a.dispatch-download').click();const published=path.join(out,'vendor-1.json');await(await publication).saveAs(published);const dp=require('../dispatch-plan.js');dp.validate(JSON.parse(fs.readFileSync(published,'utf8')));
+ // Exercise the same additive preview used for all six entry points.
+ const dpModule=require('../dispatch-plan.js');
+ await manager.route('**/data/*.json*', route=>{
+  const r=dpModule.recipients.find(item=>route.request().url().includes(item.file));
+  return route.fulfill({json:{schemaVersion:1,batch:'尚未發布',person:{id:r.id,name:r.name},vendorType:r.type,settings:{},tasks:[],features:[]}});
+ });
+ await manager.locator('#dispatch-tools').click();
+ await manager.locator('[data-recipient=v1]').check();
+ await manager.locator('#dt-manager').click();
+ await manager.locator('#dt-export').click();
+ await manager.waitForSelector('a.dt-download');
+ const publication=manager.waitForEvent('download');
+ await manager.locator('a.dt-download').click();
+ const published=path.join(out,'vendor-1.json');await(await publication).saveAs(published);const dp=require('../dispatch-plan.js');dp.validate(JSON.parse(fs.readFileSync(published,'utf8')));
  assert.deepEqual(errors,[]);const report={result:'PASS',exportedTasks:2,sixWorkItemsPreserved:true,privateImagesSignaturesOwnersExcluded:true,newTasksAppended:true,selectiveUpdates:true,dispatchCompletionLocksNavigationPreserved:true,unrelatedTasksSettingsPhotosPreserved:true,repeatImportNoDuplicate:true,concurrentWriteRejected:true,atomicStorageRollback:true,originalVendorPublicationValid:true,managerExcelImportAbsent:true,documentExcelOutputValid:true,backupFeaturesAndLandAreaPreserved:true,externalRequestsBlocked:true,pageErrors:errors};fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}}
 main().catch(e=>{console.error(e);process.exitCode=1});

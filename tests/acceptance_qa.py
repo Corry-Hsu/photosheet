@@ -27,6 +27,7 @@ with sync_playwright() as pw:
  pg.locator('[data-id="sample-1"]').click();pg.click('#show-context');pg.evaluate('PSApp.map.fitBounds([[22.599,120.5],[22.602,120.514]],{animate:false})');pg.wait_for_function("(()=>{let found=false;PSApp.map.eachLayer(l=>{if(l.feature?.properties.id==='D:12')found=true});return found})()")
  found=pg.evaluate("""()=>{let found=false;PSApp.map.eachLayer(l=>{if(l.feature?.properties.id==='D:12'){found=true;l.fire('click',{originalEvent:{},latlng:L.latLng(22.6002,120.5122)})}});return found}""");assert found;assert pg.locator('.task.selected').get_attribute('data-id')=='sample-0';results['map_to_list']=True
  # Backup and transactional restore.
+ if pg.locator('#backup').is_hidden():pg.locator('.manager-options summary').filter(has_text='資料管理').click()
  with pg.expect_download() as dl:pg.click('#backup')
  backup=Path('/tmp/photosheet-acceptance-backup.json');dl.value.save_as(str(backup));payload=json.loads(backup.read_text());assert len(payload['state']['tasks'])==3
  pg.locator('#restore-file').set_input_files(str(backup));pg.wait_for_selector('#confirm-restore');pg.click('#confirm-restore');pg.wait_for_function('!document.querySelector("#dialog").open');results['backup_restore']=True

@@ -1,11 +1,12 @@
+from publication_fixture import preview
 """Restore and reopen selected last-month tasks, preserving dates and unselected cases."""
 from pathlib import Path
-import shutil
+import shutil,os
 ROOT=Path(__file__).resolve().parents[1]
-CHROMIUM=shutil.which("chromium")
+CHROMIUM=os.getenv("PHOTOSHEET_CHROMIUM") or shutil.which("chromium")
 from playwright.sync_api import sync_playwright
 from datetime import datetime,timezone
-import copy,json,os,tempfile
+import copy,json,tempfile
 BASE=os.getenv('HISTORY_TEST_URL','http://127.0.0.1:8800/').rstrip('/')+'/'
 fixture={'settings':{}}
 original={'id':'demo','type':'砍樹','row':2,'serial':'1','caseNo':'DEMO','district':'屏東市','section':'示範段','sectionCode':'','parcels':[],'items':[{'name':'砍樹','quantity':1,'unit':'式','note':''}],'resultDate':'2026-11-06','due':'','assignee':'','vendor':'示範廠商','navigation':{'point':[120.49,22.67],'source':'manual','confirmed':True}}
@@ -58,6 +59,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  pg.click('#history-back');assert pg.locator('.task').count()==4
  # The restoration selection belongs to management state, not the task objects.
  assert set(pg.evaluate('PSApp.state.adminRestoredTaskIds'))=={'history-0','history-1','history-25'}
+ if pg.locator('#backup').is_hidden():pg.locator('.manager-options summary').filter(has_text='資料管理').click()
  with pg.expect_download() as dl:pg.click('#backup')
  path=Path(tmp)/'backup.json';dl.value.save_as(str(path));backup=json.loads(path.read_text());assert set(backup['state']['adminRestoredTaskIds'])=={'history-0','history-1','history-25'}
  pg.reload();pg.wait_for_function('PSApp.state.tasks.length===31&&document.querySelectorAll(".task").length===4');assert pg.locator('.task').count()==4;assert_reopened_tasks(pg.evaluate('PSApp.state.tasks'),baseline)
@@ -65,17 +67,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  pg.click('#history-back')
  pg.locator('[data-check="history-25"]').check();pg.click('#batch-assign');pg.select_option('#assign-person','p2');pg.click('#commit-assign');pg.wait_for_function('PSApp.state.tasks.find(t=>t.id==="history-25").assignee==="p2"&&!document.querySelector("#dialog").open')
  assert pg.evaluate('PSApp.state.tasks.find(t=>t.id==="history-25").resultDate')=='2026-10-31'
- pg.click('#publish')
- for box in pg.locator('[data-publish-person]').all():box.uncheck()
- pg.locator('[data-publish-person="p2"]').check();pg.locator('[data-publish-person="v2"]').check()
  if os.getenv('HISTORY_ADMIN_PASSWORD'):
+  pg.click('#publish')
+  for box in pg.locator('[data-publish-person]').all():box.uncheck()
+  pg.locator('[data-publish-person="p2"]').check();pg.locator('[data-publish-person="v2"]').check()
   with pg.expect_request('**/api/publish') as request:pg.click('#confirm-publish')
   pg.wait_for_function('document.querySelector("#message").textContent.includes("發布完成")')
   packages=request.value.post_data_json['packages']
  else:
-  pg.click('#confirm-publish');packages=[]
+  preview(pg,'p2','v2');packages=[]
   for recipient in ['worker-2.json','vendor-2.json']:
-   with pg.expect_download() as dl:pg.locator('.dispatch-download[download="'+recipient+'"]').click()
+   with pg.expect_download() as dl:pg.locator('.dt-download[download="'+recipient+'"]').click()
    path=Path(tmp)/recipient;dl.value.save_as(str(path));packages.append(json.loads(path.read_text()))
  for package in packages:
   dispatched=next(t for t in package['tasks'] if t['id']=='history-25');assert dispatched['resultDate']=='2026-10-31' and dispatched['reopenedForDispatch'] and not dispatched['completed'] and dispatched['assignee']=='p2'

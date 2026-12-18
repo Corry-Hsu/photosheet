@@ -1,3 +1,4 @@
+from publication_fixture import preview
 """Add parcels to an existing task, preserving identity and exporting matching KML."""
 import copy,json,os,shutil,tempfile
 from datetime import datetime,timezone
@@ -30,9 +31,9 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
   pg.set_viewport_size(dict(width=w,height=900));pg.click('#edit-parcels');assert pg.evaluate('document.querySelector("#dialog").scrollWidth<=document.querySelector("#dialog").clientWidth+1');pg.click('#save-parcels');pg.wait_for_selector('#edit-parcels')
  pg.click('#close-dialog');pg.reload();pg.wait_for_selector('[data-detail]');assert pg.evaluate('PSApp.state.tasks[0]')==updated
  # Real person and vendor downloads both include all three parcels and KML features.
- pg.click('#publish');pg.check('[data-publish-person=v1]');pg.click('#confirm-publish')
+ preview(pg,'p2','v1')
  for name in ['worker-2.json','vendor-1.json']:
-  with pg.expect_download() as d:pg.locator('.dispatch-download[download="'+name+'"]').click()
+  with pg.expect_download() as d:pg.locator('.dt-download[download="'+name+'"]').click()
   dest=Path(temp)/name;d.value.save_as(dest);package=json.loads(dest.read_text());assert len(package['tasks'])==1;assert [x['lot'] for x in package['tasks'][0]['parcels']]==['326','341-3','100'];assert len(package['features'])==3;assert package['tasks'][0]['navigation']==original['navigation']
  assert not errors,errors
  print('PASS: add/cancel rows, empty and duplicate rejection, full storage-failure rollback and retry, same/cross-section KML match, original metadata/history preserved, unchanged task identity, list refresh, reload, actual person/vendor JSON downloads, mobile/desktop layout')
