@@ -1,3 +1,4 @@
+from publication_fixture import preview
 """Manager deletion across manual/Excel/document sources, retaining atomic persistence."""
 from pathlib import Path
 from datetime import datetime,timezone
@@ -24,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  # Cancel has no effect, including DB, selection and existing photos.
  messages=[]
  def cancel(d):messages.append(d.message);d.dismiss()
- pg.once('dialog',cancel);pg.locator('[data-delete-task="manual:row"]').click();assert '整理發布資料' in messages[0];assert pg.evaluate('PSApp.state.tasks')==before
+ pg.once('dialog',cancel);pg.locator('[data-delete-task="manual:row"]').click();assert '預覽發布' in messages[0];assert pg.evaluate('PSApp.state.tasks')==before
  # Saving failure rolls back the entire task list and permits retry.
  pg.check('[data-check="manual:row"]');pg.locator('[data-id="manual:row"] h3').click();pg.click('button[data-tab=map]');pg.click('#pin-mode');pg.click('button[data-tab=list]');pg.evaluate('()=>{window.originalPut=Store.put;Store.put=async()=>{throw Error("delete-quota")}}');pg.once('dialog',lambda d:d.accept());pg.locator('[data-delete-task="manual:row"]').click();pg.wait_for_function('document.querySelector("#message").textContent.includes("delete-quota")');assert pg.evaluate('PSApp.state.tasks')==before;assert pg.locator('[data-check="manual:row"]').is_checked();assert pg.locator('[data-delete-task="manual:row"]').is_enabled()
  pg.evaluate('()=>{Store.put=window.originalPut}');pg.once('dialog',lambda d:d.accept());pg.locator('[data-delete-task="manual:row"]').click();pg.wait_for_selector('[data-id="manual:row"]',state='detached');assert pg.evaluate('PSApp.state.tasks.length')==5;assert pg.locator('#pin-mode').get_attribute('class')!='active';assert pg.locator('#batch').is_hidden();assert pg.evaluate('PSApp.features')==geo_before;assert pg.evaluate('async()=>!!(await Store.get("photos","keep-photo"))')
@@ -42,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  doc_messages=[]
  pg.once('dialog',lambda d:(doc_messages.append(d.message),d.dismiss()));pg.click('#detail-delete')
  assert '文件匯入' in doc_messages[0] and 'document:duplicate' in doc_messages[0] and '期限：未設定' in doc_messages[0]
- assert '照片與共用地籍保留' in doc_messages[0] and '整理發布資料' in doc_messages[0]
+ assert '照片與共用地籍保留' in doc_messages[0] and '預覽發布' in doc_messages[0]
  assert pg.evaluate('PSApp.state.tasks')==remaining
  pg.evaluate('()=>{window.documentRealPut=Store.put;Store.put=async()=>{throw Error("document-delete-failure")}}')
  pg.once('dialog',lambda d:d.accept());pg.click('#detail-delete')
@@ -57,9 +58,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  for width in [360,390,844,1440]:
   pg.set_viewport_size(dict(width=width,height=900));assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
  # Full-snapshot export excludes removed tasks while retaining the shared cadastral feature.
- pg.click('#publish');pg.click('#confirm-publish')
- with pg.expect_download() as d:pg.locator('.dispatch-download[download="worker-2.json"]').click()
- out=Path(tmp)/'worker-2.json';d.value.save_as(out);pack=json.loads(out.read_text());assert [t['id'] for t in pack['tasks']]==['雜草垃圾:42'];assert len(pack['features'])==1;pg.click('#close-dialog')
+ preview(pg,'p2')
+ with pg.expect_download() as d:pg.locator('.dt-download[download="worker-2.json"]').click()
+ out=Path(tmp)/'worker-2.json';d.value.save_as(out);pack=json.loads(out.read_text());assert [t['id'] for t in pack['tasks']]==['雜草垃圾:42'];assert len(pack['features'])==1;pg.click('#dt-close')
  # Excel deletion uses its actual ID even with blank serial; preserve the completed manual case.
  excel_messages=[];pg.once('dialog',lambda d:(excel_messages.append(d.message),d.accept()))
  pg.locator('[data-delete-task="雜草垃圾:42"]').click();pg.wait_for_selector('[data-id="雜草垃圾:42"]',state='detached')

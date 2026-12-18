@@ -1,3 +1,4 @@
+from publication_fixture import preview
 from test_config import ROOT,BASE,CHROMIUM,QA_NOW
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -19,8 +20,8 @@ with sync_playwright() as p:
  # A failed persistence operation restores the original in-memory and saved owner.
  pg.evaluate("()=>{PSApp.state.tasks[1].assignee='p1';window.originalPut=Store.put;Store.put=async()=>{throw Error('測試儲存失敗')}}");pg.click('#auto-assign');pg.click('#confirm-auto-assign');pg.wait_for_function('document.querySelector("#message").textContent.includes("測試儲存失敗")');assert pg.evaluate('PSApp.state.tasks[1].assignee')=='p1';pg.evaluate('()=>{Store.put=originalPut}');pg.click('#close-dialog')
  # Only selected people produce JSON links, even if another person's task is invalid.
- pg.evaluate("()=>{PSApp.state.tasks[0].resultDate=''}");pg.click('#publish');pg.locator('[data-publish-person="p1"]').uncheck();pg.locator('[data-publish-person="p3"]').uncheck();pg.locator('[data-publish-person="p2"]').uncheck();pg.click('#confirm-publish');assert '至少勾選' in pg.locator('#message').inner_text();pg.locator('[data-publish-person="p2"]').check();pg.click('#confirm-publish');assert pg.locator('.dispatch-download').count()==1
- with pg.expect_download() as dl:pg.locator('.dispatch-download').click()
+ pg.evaluate("()=>{PSApp.state.tasks[0].resultDate=''}");preview(pg,'p2')
+ with pg.expect_download() as dl:pg.locator('.dt-download').click()
  assert dl.value.suggested_filename=='worker-2.json';dl.value.save_as(str(Path(tempfile.gettempdir())/'auto-person2.json'));d=json.loads(Path(str(Path(tempfile.gettempdir())/'auto-person2.json')).read_text());assert d['person']['id']=='p2' and all(t['assignee']=='p2' and not t.get('completed') for t in d['tasks']);assert len(d['tasks'])==2
  assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors
  report={'engine':engine,'document_import_unassigned_then_explicit_auto_assign_11_self_2_other':True,'existing_tasks_update':True,'manual_person3_preserved':True,'old_completed_locked_preserved':True,'storage_failure_rollback':True,'selected_person_json_only':True,'unselected_invalid_tasks_do_not_block':True,'mobile_no_overflow':True,'parcel_counts_hidden':True,'errors':errors};(ROOT/'evidence'/f'auto-dispatch-{engine}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(json.dumps(report,ensure_ascii=False,indent=2));b.close()

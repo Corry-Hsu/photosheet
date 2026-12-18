@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 let chromium;try{({chromium}=require('playwright'))}catch{({chromium}=require(path.join(process.env.PHOTOSHEET_TEST_NODE_MODULES||path.join(process.env.USERPROFILE||process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),'playwright')))}
 async function main(){
  const root=path.resolve(__dirname,'..'),exchange=fs.readFileSync(path.join(root,'field-camera.js'),'utf8').split('/* Field-only camera.')[0];
- const server=http.createServer((req,res)=>{const scripts={'/core.js':fs.readFileSync(path.join(root,'core.js')),'/export.js':exchange,'/fflate.js':fs.readFileSync(path.join(root,'vendor/fflate.js'))};res.setHeader('Content-Type',req.url==='/'?'text/html; charset=utf-8':'text/javascript; charset=utf-8');res.end(req.url==='/'?'<script src="/core.js"></script><script src="/export.js"></script><script src="/fflate.js"></script>':scripts[req.url]||'')}).listen(0,'127.0.0.1');
+ const server=http.createServer((req,res)=>{const scripts={'/exifr.js':fs.readFileSync(path.join(root,'vendor/exifr.js')),'/core.js':fs.readFileSync(path.join(root,'core.js')),'/export.js':exchange,'/fflate.js':fs.readFileSync(path.join(root,'vendor/fflate.js'))};res.setHeader('Content-Type',req.url==='/'?'text/html; charset=utf-8':'text/javascript; charset=utf-8');res.end(req.url==='/'?'<script src="/exifr.js"></script><script src="/core.js"></script><script src="/export.js"></script><script src="/fflate.js"></script>':scripts[req.url]||'')}).listen(0,'127.0.0.1');
  await new Promise(r=>server.on('listening',r));let browser;
  try{
   browser=await chromium.launch(process.env.PHOTOSHEET_CHROMIUM?{executablePath:process.env.PHOTOSHEET_CHROMIUM,headless:true}:process.platform==='win32'?{channel:'msedge',headless:true}:{headless:true});
@@ -23,6 +23,13 @@ async function main(){
    const fallbackManifest=JSON.parse(new TextDecoder().decode(fallback[PSPhotoExchange.NAME]));
    const gpsCanvas=document.createElement('canvas');gpsCanvas.width=900;gpsCanvas.height=1400;const g=gpsCanvas.getContext('2d');g.fillStyle='#31483b';g.fillRect(0,0,900,1400);g.translate(900,0);g.rotate(Math.PI/2);g.fillStyle='white';g.font='bold 48px Arial';g.textAlign='center';g.textBaseline='top';g.fillText('115年12月15日 10:00:00',700,780);g.fillText('GPS 22.600000, 120.500000  ±5m',700,840);const gpsBlob=await new Promise(r=>gpsCanvas.toBlob(r,'image/jpeg',.95));
    const gpsFiles=await PSPhotoExchange.pack(task,[{id:'gps-real',taskId:task.id,taskSnapshot:snapshot,blob:gpsBlob}]);
+   const capturedAt='2026-12-02T01:02:03Z',gps={latitude:22.612345,longitude:120.523456,accuracy:5,timestamp:Date.parse(capturedAt)};
+   const located=await PSPhotoExchange.pack(task,rows.map(r=>({...r,capturedAt,gps})));
+   const records=JSON.parse(new TextDecoder().decode(located[PSPhotoExchange.NAME])).photos;
+   for(const row of records){
+    const point=await exifr.gps(located[row.file]);
+    if(row.gps.accuracy!==5 || Math.abs(point.latitude-gps.latitude)>1e-7 || Math.abs(point.longitude-gps.longitude)>1e-7) throw Error('GPS EXIF roundtrip');
+   }
    return {m,images,originals,output:m.photos.map(p=>Array.from(files[p.file])),unchanged:before===JSON.stringify(task),sourceAfter:await Promise.all(rows.map(async p=>Array.from(new Uint8Array(await p.blob.arrayBuffer())))),fallbackRotation:fallbackManifest.photos[0].imageTransform.rotation,zip:Array.from(fflate.zipSync(files,{level:0})),gpsZip:Array.from(fflate.zipSync(gpsFiles,{level:0})),snapshot};
   });
   assert.equal(result.m.schemaVersion,2);assert.equal(result.m.photos[0].task.resultDate,'2026-12-15');assert.equal(result.m.photos[0].task.parcels.length,2);assert.equal(result.m.photos[0].imageTransform.rotation,270);assert.equal(result.m.photos[1].imageTransform.rotation,0);assert.equal(result.fallbackRotation,270);

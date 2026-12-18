@@ -50,18 +50,91 @@
    return {bytes:new Uint8Array(await rotated.arrayBuffer()),imageTransform:{rotation:270,sourceSha256,width:height,height:width}};
   }finally{image?.close?.();if(url)URL.revokeObjectURL(url);if(canvas)canvas.width=canvas.height=0}
  }
+ // The field camera generates canvas JPEGs without EXIF. Add a little-endian
+ // GPS IFD to the export copy so EXIF readers can skip watermark OCR.
+ function withGps(jpeg,{latitude,longitude}) {
+   if(jpeg[0]!==255||jpeg[1]!==216)throw Error("成果照片格式不是 JPEG");
+   const output=new Uint8Array(jpeg.length+138);
+   output.set([255,216,255,225,0,136,69,120,105,102,0,0,73,73,42,0]);
+   const view=new DataView(output.buffer,12,128);
+   const short=(offset,n)=>view.setUint16(offset,n,true);
+   const long=(offset,n)=>view.setUint32(offset,n,true);
+   function tag(offset,key,type,count,value){
+     short(offset,key);short(offset+2,type);long(offset+4,count);long(offset+8,value);
+   }
+   long(4,8);
+   short(8,1);
+   tag(10,0x8825,4,1,26);
+   short(26,4);
+   function coordinate(offset,key,ptr,value,ref){
+     tag(offset,key,2,2,ref.charCodeAt(0));
+     tag(offset+12,key+1,5,3,ptr);
+     const total=Math.round(Math.abs(value)*3600*1000000);
+     long(ptr,Math.floor(total/3600000000));long(ptr+4,1);
+     long(ptr+8,Math.floor(total/60000000)%60);long(ptr+12,1);
+     long(ptr+16,total%60000000);long(ptr+20,1000000);
+   }
+   coordinate(28,1,80,latitude,latitude<0?"S":"N");
+   coordinate(52,3,104,longitude,longitude<0?"W":"E");
+   output.set(jpeg.subarray(2),140);
+   return output;
+ }
+ function captureGps(photo) {
+  const {latitude,longitude,accuracy,timestamp}=photo.gps||{};
+  if(![latitude,longitude,accuracy,timestamp].every(Number.isFinite) ||
+     Math.abs(latitude)>90 || Math.abs(longitude)>180 || accuracy<0 ||
+     !Number.isFinite(Date.parse(photo.capturedAt)) || Math.abs(timestamp-Date.parse(photo.capturedAt))>120000) return null;
+  return {latitude,longitude,accuracy,timestamp};
+ }
+ // Compare only this task. Never delete or relink local records on a name match.
+ async function comparePrevious(task,rows,archives) {
+  const prior=new Map(),sources=new Set();
+  let ordinal=0;
+  for(const archive of archives){
+   const bytes=new Uint8Array(await archive.arrayBuffer());
+   const files=root.fflate.unzipSync(bytes,{filter:entry=>{
+    if(entry.name!==NAME)return false;
+    if(entry.originalSize>5*1024*1024 || entry.compression!==0)throw Error("請使用原始 Photosheet ZIP");
+    return true;
+   }});
+   if(!files[NAME])throw Error("找不到原始 ZIP 的照片清單");
+   const manifest=JSON.parse(new TextDecoder().decode(files[NAME]));
+   if(manifest.kind!==KIND || ![1,2].includes(manifest.schemaVersion) || !Array.isArray(manifest.photos) || !manifest.photos.length)throw Error("照片清單格式不符");
+   const ids=new Set();
+   for(const p of manifest.photos){
+    const number=Number(/_(\d{1,6})\.jpe?g$/i.exec(p.file)?.[1]||0);
+    ordinal=Math.max(ordinal,number);
+    const source=manifest.schemaVersion===1?p.sha256:p.imageTransform?.sourceSha256;
+    if(p.taskId!==task.id || !id(p.photoId) || ids.has(p.photoId) || (prior.has(p.photoId) && prior.get(p.photoId)!==source) || !/^[a-f0-9]{64}$/.test(source))throw Error("任務不符或照片識別有衝突，請核對原 ZIP");
+    ids.add(p.photoId);
+    prior.set(p.photoId,source);
+    sources.add(source);
+   }
+  }
+  const pending=new Set();
+  for(const row of rows){
+   const source=await hash(await row.blob.arrayBuffer());
+   if(row.taskId!==task.id || (prior.has(row.id) ? prior.get(row.id)!==source : sources.has(source)))
+    throw Error("照片 ID 與來源內容不一致，請人工核對，已保留原勾選");
+   if(!prior.has(row.id))pending.add(row.id);
+  }
+  return {pending,ordinal};
+ }
  async function pack(task,rows,filename=(photo,index)=>jpegName(task,index+1)){
   if(!id(task.id)||!Array.isArray(rows)||!rows.length)throw Error('照片任務ID或照片清單缺漏');
   const files=Object.create(null),photos=[],ids=new Set();
   for(const [i,p]of rows.entries()){
    if(!id(p.id)||p.taskId!==task.id||ids.has(p.id))throw Error('照片來源任務ID不符或照片ID重複');ids.add(p.id);
    const name=filename(p,i);if(!safe(name)||! /\.jpe?g$/i.test(name)||files[name])throw Error('照片檔名不安全或重複');
-   const metadata=taskMetadata(task,p),{bytes,imageTransform}=await exportImage(p.blob);files[name]=bytes;
-   photos.push({file:name,photoId:p.id,taskId:p.taskId,sha256:await hash(bytes),task:metadata,taskSource:p.taskSnapshot?'capture-snapshot':'current-task',imageTransform});
+   const metadata=taskMetadata(task,p),{bytes:jpeg,imageTransform}=await exportImage(p.blob);
+   const gps=captureGps(p);
+   const bytes=gps?withGps(jpeg,gps):jpeg;
+   files[name]=bytes;
+   photos.push({...(gps?{gps}:{}),...(Number.isFinite(Date.parse(p.capturedAt))?{capturedAt:p.capturedAt}:{}),file:name,photoId:p.id,taskId:p.taskId,sha256:await hash(bytes),task:metadata,taskSource:p.taskSnapshot?'capture-snapshot':'current-task',imageTransform});
   }
   const manifest=new TextEncoder().encode(JSON.stringify({kind:KIND,schemaVersion:2,photos},null,2));if(manifest.length>5*1024*1024)throw Error('照片任務清單超過5MB，請減少勾選張數');files[NAME]=manifest;return files;
  }
- const api={NAME,KIND,pack,taskName,jpegName,archiveName,singleName,taskMetadata};root.PSPhotoExchange=api;
+ const api={NAME,KIND,pack,comparePrevious,captureGps,taskName,jpegName,archiveName,singleName,taskMetadata};root.PSPhotoExchange=api;
 })(globalThis);
 /* Field-only camera. Admin keeps the original camera module and interface. */
 (function () {
@@ -922,12 +995,12 @@
       { once: true },
     );
   }
-  async function photoZip(task, rows) {
-    const files = await PSPhotoExchange.pack(task, rows);
+  async function photoZip(task, rows, offset = 0) {
+    const files = await PSPhotoExchange.pack(task, rows, (_, i) => PSPhotoExchange.jpegName(task, offset + i + 1));
     // JPEGs are already compressed. Store them losslessly in a standard ZIP.
     return new File(
       [fflate.zipSync(files, { level: 0 })],
-      PSPhotoExchange.archiveName(task),
+      offset ? PSPhotoExchange.taskName(task) + "_補拍_" + (offset + 1) + ".zip" : PSPhotoExchange.archiveName(task),
       { type: "application/zip" },
     );
   }
@@ -953,7 +1026,7 @@
       a.savedAt.localeCompare(b.savedAt),
     );
     if (!el.isConnected) return;
-    el.innerHTML = `<h3>任務照片${isVendor(person) ? "" : " " + rows.length + " 張"}</h3><p>${backend() ? "照片先保存在手機，再回傳主機。刪除此裝置照片不會刪除主機回傳紀錄。" : "照片保存在此裝置；可勾選含浮水印照片打包 ZIP 儲存或分享。"}</p><div class="field-photo-toolbar" ${rows.length ? "" : "hidden"}><label class="field-photo-select-all"><input type="checkbox" data-photos-all>全選</label><span data-photos-count aria-live="polite">已選 0 張</span><button data-photos-export disabled>打包勾選照片 ZIP</button><button data-photos-delete disabled>刪除勾選照片</button></div><div class="field-photo-zip" data-photos-zip hidden><a class="button" data-photos-download download>下載 ZIP</a><button data-photos-share hidden>分享 ZIP</button></div><p class="field-photo-status" data-photos-status role="status" aria-live="polite"></p><div class="photos">${
+    el.innerHTML = `<h3>任務照片${isVendor(person) ? "" : " " + rows.length + " 張"}</h3><p>${backend() ? "照片先保存在手機，再回傳主機。刪除此裝置照片不會刪除主機回傳紀錄。" : "照片保存在此裝置；ZIP 含浮水印與可用的 GPS 座標，請只分享給指定人員。"}</p><div class="field-photo-toolbar" ${rows.length ? "" : "hidden"}><label class="field-photo-select-all"><input type="checkbox" data-photos-all>全選</label><span data-photos-count aria-live="polite">已選 0 張</span><button data-photos-compare>比對舊 ZIP，僅勾新增</button><input type="file" data-previous-zip accept=".zip" multiple hidden><button data-photos-export disabled>打包勾選照片 ZIP</button><button data-photos-delete disabled>刪除勾選照片</button></div><div class="field-photo-zip" data-photos-zip hidden><a class="button" data-photos-download download>下載 ZIP</a><button data-photos-share hidden>分享 ZIP</button></div><p class="field-photo-status" data-photos-status role="status" aria-live="polite"></p><div class="photos">${
       rows
         .map((p, index) => {
           const url = URL.createObjectURL(p.blob);
@@ -985,7 +1058,7 @@
       count.textContent = `已選 ${size} 張`;
       all.checked = size > 0 && size === checks.length;
       all.indeterminate = size > 0 && size < checks.length;
-      all.disabled = busy;
+      all.disabled = compare.disabled = busy;
       checks.forEach((c) => {
         c.disabled = busy;
         c.closest(".photo").classList.toggle("field-photo-selected", c.checked);
@@ -1000,7 +1073,32 @@
       ready.hidden = true;
       status.textContent = "";
     }
+    let offset = 0;
+    const compare = el.querySelector("[data-photos-compare]");
+    const previous = el.querySelector("[data-previous-zip]");
+    compare.onclick = () => previous.click();
+    previous.onchange = async () => {
+      const archives = [...previous.files];
+      previous.value = "";
+      if (!archives.length || busy) return;
+      busy = true;
+      update();
+      try {
+        if (archives.some(file => file.size > 512 * 1024 * 1024)) throw Error("ZIP 超過 512 MB，請改用較小批次");
+        const {pending, ordinal} = await PSPhotoExchange.comparePrevious(task, rows, archives);
+        offset = ordinal;
+        clearArchive();
+        checks.forEach(c => c.checked = pending.has(c.dataset.photoSelect));
+        status.textContent = `舊清單相符 ${rows.length-pending.size} 張，已勾選新增 ${pending.size} 張。請確認舊檔已匯入編排器。`;
+      } catch (error) {
+        status.textContent = "比對失敗，" + error.message;
+      } finally {
+        busy = false;
+        update();
+      }
+    };
     all.onchange = () => {
+      offset = 0;
       checks.forEach((c) => (c.checked = all.checked));
       clearArchive();
       update();
@@ -1047,7 +1145,7 @@
       update();
       status.textContent = `正在打包 ${chosen.length} 張照片…`;
       try {
-        const file = await photoZip(task, chosen);
+        const file = await photoZip(task, chosen, offset);
         if (!el.isConnected) return;
         archive = file;
         archiveURL = URL.createObjectURL(file);

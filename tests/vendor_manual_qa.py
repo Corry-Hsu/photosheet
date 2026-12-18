@@ -1,3 +1,4 @@
+from publication_fixture import preview
 from test_config import ROOT,BASE,CHROMIUM,QA_NOW
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -38,18 +39,16 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
  kml=tmp/'demo.kml';kml.write_text('<kml xmlns="http://www.opengis.net/kml/2.2"><Document>'+''.join('<Placemark><name>0582/'+lot+'</name>'+shape+'</Placemark>' for lot in ['1198','1198-1','1199','1200'])+'</Document></kml>');pg.locator('#geo-files').set_input_files(str(kml));pg.wait_for_function('PSApp.features.length===4&&document.querySelector("#cancel-geo").hidden')
  assert pg.locator('#pin-mode').count()==1;assert pg.locator('#pin-mode').evaluate('(el)=>typeof el.onclick')=='function'
  # Publish all six, with vendors keyed by type, not by personnel ownership.
- pg.click('#publish');assert pg.locator('[data-publish-person]').count()==6
- for who in ['v1','v2','v3']:pg.locator(f'[data-publish-person="{who}"]').check()
- pg.click('#confirm-publish');assert pg.locator('.dispatch-download').count()==6;packages={}
+ preview(pg,'p1','p2','p3','v1','v2','v3');packages={}
  for prefix in ['worker','vendor']:
   for i in range(1,4):
    name=f'{prefix}-{i}.json'
-   with pg.expect_download() as dl:pg.locator(f'.dispatch-download[download="{name}"]').click()
+   with pg.expect_download() as dl:pg.locator(f'.dt-download[download="{name}"]').click()
    dest=tmp/name;dl.value.save_as(str(dest));packages[name]=json.loads(dest.read_text())
  assert len(packages['worker-3.json']['tasks'])==1;assert len(packages['worker-2.json']['tasks'])==2
  for i,kind in enumerate(['雜草垃圾','砍樹','圍籬'],1):
   pack=packages[f'vendor-{i}.json'];assert pack['vendorType']==kind and len(pack['tasks'])==1;assert pack['tasks'][0]['type']==kind;assert len(pack['features'])==(2 if i==1 else 1);assert pack['tasks'][0]['navigation']['point']
- pg.click('#close-dialog');assert all(t['source']=='manual' for t in pg.evaluate('PSApp.state.tasks'));assert pg.evaluate('PSApp.state.tasks[0].assignee')=='p3'
+ pg.click('#dt-close');assert all(t['source']=='manual' for t in pg.evaluate('PSApp.state.tasks'));assert pg.evaluate('PSApp.state.tasks[0].assignee')=='p3'
  # Each static vendor entry rejects cross-label packages, and retains its previous batch on failure.
  vendor_pages=[]
  for i in range(1,4):
@@ -58,7 +57,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
  field.locator('[data-detail]').first.click();assert field.locator('#field-nav-map').count()==0;assert field.locator('#pin-mode').count()==0;field.click('#close-dialog');before=field.evaluate('JSON.stringify(PSApp.state.tasks[0].navigation)');field.evaluate('PSApp.map.fire("click",{latlng:L.latLng(22.46,120.47)})');assert field.evaluate('JSON.stringify(PSApp.state.tasks[0].navigation)')==before;assert field.evaluate('(()=>{let draggable=false;PSApp.map.eachLayer(l=>{if(l instanceof L.Marker&&l.dragging?.enabled())draggable=true});return draggable})()')==False
  field.locator('[data-detail]').first.click();field.click('#detail-board');field.click('#doc-print');field.wait_for_selector('.doc-pdf-download')
  with field.expect_download() as dl:field.click('.doc-pdf-download')
- dest=tmp/'board.pdf';dl.value.save_as(str(dest));pdf=fitz.open(dest);assert len(pdf)==1 and sum(v<80 for v in pdf[0].get_pixmap().samples)>1000;field.click('#close-dialog')
+ dest=tmp/'board.pdf';dl.value.save_as(str(dest));pdf=fitz.open(dest);assert len(pdf)==1 and sum(v<80 for v in pdf[0].get_pixmap().samples)>1000;pdf.close();field.click('#close-dialog')
  if engine=='chromium':
   # Prove the fixture returns a fresh valid position before testing capture.
   position=field.evaluate("""()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(
@@ -78,8 +77,8 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
   assert field.locator('#capture-count').count()==0;assert not field.evaluate('PSApp.state.tasks[0].completed||false');field.click('#camera-back');field.wait_for_selector('[data-photo-select]');assert '2 張' not in field.locator('#local-photos').inner_text();field.click('#close-dialog')
  assert not pg.evaluate('PSApp.state.tasks[0].completed||false')
  bad=copy.deepcopy(packages['vendor-1.json']);bad['tasks'][0]['type']='砍樹';ctx.unroute('**/data/vendor-1.json');ctx.route('**/data/vendor-1.json',lambda r:r.fulfill(json=bad));field.locator('#worker-tools summary').click();field.click('#reload-worker');field.wait_for_function('document.querySelector("#worker-version").textContent.includes("更新失敗")');assert field.evaluate('PSApp.state.tasks[0].type')=='雜草垃圾'
- # A new published batch discards the previous batch's device entrance override.
- fresh=copy.deepcopy(packages['vendor-1.json']);fresh['batch']='next-batch';ctx.unroute('**/data/vendor-1.json');ctx.route('**/data/vendor-1.json',lambda r:r.fulfill(json=fresh));field.click('#reload-worker');field.wait_for_function('document.querySelector("#worker-version").textContent.includes("next-batch")');assert field.evaluate('PSApp.state.tasks[0].navigation.point')==fresh['tasks'][0]['navigation']['point']
+ # A new published batch alone preserves the previous batch's device entrance override.
+ fresh=copy.deepcopy(packages['vendor-1.json']);fresh['batch']='next-batch';ctx.unroute('**/data/vendor-1.json');ctx.route('**/data/vendor-1.json',lambda r:r.fulfill(json=fresh));field.click('#reload-worker');field.wait_for_function('document.querySelector("#worker-version").textContent.includes("next-batch")');assert field.evaluate('PSApp.state.tasks[0].navigation.point')==[120.46,22.45]
  for view in [pg,*vendor_pages]:
   for width in [360,390,1440]:view.set_viewport_size({'width':width,'height':900});assert view.evaluate('document.documentElement.scrollWidth<=innerWidth')
  assert not errors,errors;report={'engine':engine,'manual_three_types_and_cross_row_parcels':True,'manual_errors_and_rollback':True,'six_json_files':True,'fixed_vendor_types':True,'personnel_unchanged':True,'kml_geometry_and_navigation':True,'local_entrance_coordinates_reload_and_new_batch':True,'vendor_map_edit_controls_absent':True,'cross_label_package_rejected':True,'vendor_camera_no_completion_count':engine=='chromium','vendor_gps_failure_retry_single_photo':engine=='chromium','gps_fixture':'callback timestamps use fixed page clock','whiteboard_pdf':True,'responsive':True,'errors':errors};(out/f'{engine}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(json.dumps(report,ensure_ascii=False,indent=2));b.close()

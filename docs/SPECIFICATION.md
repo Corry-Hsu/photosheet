@@ -1,5 +1,11 @@
 # photosheet 規格書
 
+## 靜態發布及補拍（2026-12-18）
+
+以 [ADR-0029](adr/0029-static-dispatch.md) 為目前規則。管理頁統一為「預覽發布」，帶入管理頁可合併或完整取代，外部 JSON 一律合併。匯出只處理選取且內容有變更的入口。公開 schemaVersion 1 新增 revision，排除 batch、generatedAt、revision 本身，遞迴排序物件鍵、保留陣列順序，以 UTF-8 JSON 計算 SHA-256。舊檔可讀，提供摘要時必須相符。
+
+成果月份、白板、浮水印及 ZIP 使用 resultDate，通知日 notice 另供通知文件使用。照片 ZIP v2 附可用的定位、拍攝時間及 GPS EXIF，來源雜湊保持可比對。可選同案舊 ZIP 只勾新增照片。照片仍由使用者自行傳送。管理備份與照片不經後端。
+
 ## 照片 ZIP v2：任務快照、成果日期與轉正（2026-12-15）
 
 現場照片 ZIP 清單升為 schemaVersion=2，逐張提供拍攝 taskSnapshot 的地段地號與成果指定日期 resultDate（白板／日期水印），保留原 taskId、photoId。無快照舊照片才回退目前任務並標 taskSource=current-task。直式匯出 JPEG 副本左轉90°讓左長邊水印轉為下方；橫式維持原 bytes。本機 Blob 不改寫，imageTransform.sourceSha256 記來源、sha256 驗匯出檔，保持完整比例／尺寸、不裁切。單張分享行為不變。

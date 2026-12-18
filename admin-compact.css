@@ -209,10 +209,6 @@ dialog {
     padding: 5px 4px;
     min-width: 0;
   }
-  #admin-tools #dispatch-tools,
-  #admin-tools #publish {
-    grid-column: span 2;
-  }
   .admin-filters > * {
     flex: 1 1 110px;
     min-width: 0;
@@ -249,3 +245,9 @@ dialog {
 .task-identity {
   overflow-wrap: anywhere;
 }
+
+.manager-options {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin:10px 0}
+.manager-options summary {cursor:pointer;font-weight:600;color:#165b48;padding:5px 0}
+.manager-options small {color:#526960;margin-left:auto}
+#admin-tools .main-actions {display:flex;flex-wrap:wrap;gap:6px}
+#admin-tools .main-actions button {flex:1 1 125px}
