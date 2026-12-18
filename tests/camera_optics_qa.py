@@ -40,6 +40,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROMIUM,args=['--no-sandbox']) if engine=='chromium' else p.webkit.launch()
     ctx = browser.new_context(viewport={'width':390,'height':844},is_mobile=True,accept_downloads=True)
     ctx.add_init_script(shim)
+    # Select the browser download fallback on Windows with native file sharing.
+    ctx.add_init_script("Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false})")
     ctx.route('https://tile.openstreetmap.org/**',lambda r:r.abort())
     ctx.route('**/data/worker-1.json',lambda r:r.fulfill(json=fixture))
     pg=ctx.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))

@@ -284,7 +284,8 @@
         photos = tx.objectStore("photos");
       const request = photos.get(row.id);
       request.onsuccess = () => {
-        if (request.result) photos.put(row);
+        if (request.result && request.result.taskId === row.taskId &&
+            request.result.assignmentVersion === row.assignmentVersion) photos.put(row);
       };
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
@@ -576,6 +577,7 @@
       const preferredZoom = nativeValue(0.5);
       if (preferredZoom !== null && Math.abs(zoom - preferredZoom) > 0.001) {
         control.busy = true;
+        updateSwitches();
         $("#shutter").disabled = true;
         try {
           await track.applyConstraints({ advanced: [{ zoom: preferredZoom }] });
@@ -584,6 +586,7 @@
         } finally {
           if (active === control && token === session) {
             control.busy = false;
+            updateSwitches();
             $("#shutter").disabled = control.phase !== "live";
           }
         }
@@ -624,6 +627,7 @@
           return;
         const control = active;
         control.busy = true;
+        updateSwitches();
         $("#shutter").disabled = true;
         buttons.querySelectorAll("button").forEach((b) => (b.disabled = true));
         try {
@@ -653,6 +657,7 @@
         } finally {
           if (active === control) {
             control.busy = false;
+            updateSwitches();
             $("#shutter").disabled = control.phase !== "live";
           }
         }
@@ -688,6 +693,7 @@
   async function startVideo(token, deviceId = active?.deviceId) {
     stopStream();
     if (active) active.phase = "starting";
+    updateSwitches();
     $("#shutter").disabled = true;
     $("#camera-optics").hidden = true;
     try {
@@ -714,6 +720,7 @@
       active.deviceId =
         stream.getVideoTracks?.()[0]?.getSettings?.().deviceId || deviceId;
       active.phase = "live";
+      updateSwitches();
       $("#shutter").disabled = !!active.busy;
       $("#camera-restart").hidden = true;
       message("");
@@ -728,6 +735,58 @@
       return false;
     }
   }
+  function taskGroup(task, person) {
+    return isVendor(person) ? [] : FieldTasks.group(task, person, window.PSApp?.state.tasks || []);
+  }
+  function taskButtons(tasks, selected) {
+    return tasks.map((t, i) =>
+      `<button type="button" data-field-task="${i}" aria-pressed="${t.id === selected}"><span>${E(FieldTasks.label(t,tasks))}</span><b data-task-count>…</b></button>`
+    ).join("");
+  }
+  async function refreshCounts(container, person, tasks) {
+    if (!container) return;
+    const token = Symbol();
+    container.countRequest = token;
+    const values = await FieldTasks.counts(person, tasks).catch(() => null);
+    if (!container.isConnected || container.countRequest !== token) return;
+    container.querySelectorAll("[data-task-count]").forEach((badge, i) => {
+      badge.textContent = values ? values[i] + " 張" : "—";
+    });
+  }
+  function updateSwitches() {
+    if (!active) return;
+    const current = active;
+    const locked = current.busy || current.pending || !["live","review"].includes(current.phase);
+    $("#capture-tasks")?.querySelectorAll("button").forEach((button, i) => {
+      button.disabled = !!locked;
+      button.setAttribute("aria-pressed", String(current.tasks[i].id === current.task.id));
+    });
+  }
+  function setupSwitches(current) {
+    const bar = $("#capture-tasks");
+    if (!bar) return;
+    bar.innerHTML = taskButtons(current.tasks, current.task.id);
+    const pressed = bar.querySelector('[aria-pressed="true"]');
+    if (pressed) bar.scrollLeft = pressed.offsetLeft - bar.offsetLeft - 6;
+    updateSwitches();
+    void refreshCounts(bar, current.person, current.tasks);
+    bar.onclick = async event => {
+      const button = event.target.closest("button[data-field-task]");
+      if (!button || active !== current || current.busy || current.pending ||
+          !["live","review"].includes(current.phase)) return;
+      const next = current.tasks[Number(button.dataset.fieldTask)];
+      if (!next || !taskGroup(current.task, current.person).some(t => t.id === next.id)) return;
+      current.task = structuredClone(next);
+      updateSwitches();
+      if (current.phase === "review") await resumePreview();
+      if (active !== current || current.task.id !== next.id) return;
+      current.drawLive?.();
+      if (current.phase === "live") message("");
+    };
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && active) void refreshCounts($("#capture-tasks"), active.person, active.tasks);
+  });
   function showReview(blob, saved) {
     if (active.reviewBlob !== blob) {
       if (previewURL) URL.revokeObjectURL(previewURL);
@@ -767,7 +826,7 @@
       if (!pending.blob)
         pending.blob = await jpeg(
           pending.frame,
-          current.task,
+          pending.snapshot,
           pending.location,
           pending.capturedAt,
         );
@@ -778,8 +837,8 @@
         id: pending.id,
         person: current.person,
         role: isVendor(current.person) ? "vendor" : "worker",
-        taskId: current.task.id,
-        taskSnapshot: structuredClone(current.task),
+        taskId: pending.snapshot.id,
+        taskSnapshot: pending.snapshot,
         capturedAt: pending.capturedAt,
         timeSource: "web-shutter",
         gps: pending.location,
@@ -793,6 +852,7 @@
       else await Store.put("photos", record);
       if (active !== current || session !== token) return;
       current.record = record;
+      void refreshCounts($("#capture-tasks"), current.person, current.tasks);
       pending.frame.close?.();
       current.pending = null;
       showReview(record.blob, true);
@@ -809,6 +869,7 @@
     } finally {
       if (active === current && session === token) {
         current.busy = false;
+        updateSwitches();
         $("#capture-retry-save").disabled = false;
       }
     }
@@ -826,6 +887,8 @@
       return;
     current.busy = true;
     current.phase = "capturing";
+    const snapshot = structuredClone(current.task);
+    updateSwitches();
     $("#shutter").disabled = true;
     $("#camera-optics").hidden = true;
     message("正在拍攝…");
@@ -843,6 +906,7 @@
       }
       current.pending = {
         id: crypto.randomUUID(),
+        snapshot,
         original,
         frame,
         capturedAt,
@@ -858,6 +922,7 @@
       if (active !== current || session !== token) return;
       current.busy = false;
       current.phase = "live";
+      updateSwitches();
       await video.play().catch(() => {});
       message(e?.message || "照片尚未儲存，請重試");
       $("#shutter").disabled = false;
@@ -898,9 +963,9 @@
   }
   function leave() {
     if (active?.pending && !confirm("這張照片尚未儲存，確定離開？")) return;
-    const back = active?.back;
+    const back = active?.back, id = active?.task.id;
     cleanup();
-    if (back) back();
+    if (back) back(id);
     else dialog.close();
   }
   async function openCamera(task, person, back) {
@@ -909,6 +974,7 @@
     const token = session;
     active = {
       task: structuredClone(task),
+      tasks: taskGroup(task, person),
       person,
       back,
       pending: null,
@@ -921,14 +987,15 @@
     dialog.classList.add("camera-mode");
     $("#dialog-title").textContent = "現場拍照";
     $("#dialog-body").innerHTML =
-      `<section class="field-camera-shell"><div class="field-camera-top"><header class="field-camera-header"><button id="camera-back">返回任務</button><div><strong id="capture-mode">現場拍照</strong><small>${E(task.parcels.map((p) => p.section + " " + p.lot).join("、"))}</small></div></header><div id="camera-optics" hidden><label id="camera-lens-row" hidden>鏡頭<select id="camera-lens" aria-label="選擇相機鏡頭"></select></label><div id="camera-zoom-buttons" role="group" aria-label="點選相機倍率"><button type="button" data-zoom="0.5" disabled>0.5×</button><button type="button" data-zoom="0.75" disabled>0.75×</button><button type="button" data-zoom="1" disabled>1.0×</button></div><p id="camera-optics-note" role="status" hidden></p></div></div><div id="camera-media" class="field-camera-media"><video id="video" autoplay playsinline muted></video><canvas id="live-watermark" aria-label="浮水印即時預覽" hidden></canvas><img id="capture-preview" alt="本次拍攝的照片" hidden></div><footer class="field-camera-controls"><p id="capture-status" role="status" aria-live="polite">請允許相機及定位。</p><div class="field-camera-buttons"><button id="shutter" aria-label="拍照" disabled></button><button id="camera-restart" hidden>重新開啟相機</button><button id="capture-save" hidden>儲存照片</button><button id="capture-retry-save" hidden>重試儲存</button>${backend() ? '<button id="capture-retry">重試回傳</button>' : ""}</div></footer></section>`;
+      `<section class="field-camera-shell"><div class="field-camera-top"><header class="field-camera-header"><button id="camera-back">返回任務</button><div><strong id="capture-mode">現場拍照</strong><small>${E(task.parcels.map((p) => p.section + " " + p.lot).join("、"))}</small></div></header>${active.tasks.length ? '<div id="capture-tasks" class="field-task-bar" role="group" aria-label="切換拍攝工種與本機張數"></div>' : ""}<div id="camera-optics" hidden><label id="camera-lens-row" hidden>鏡頭<select id="camera-lens" aria-label="選擇相機鏡頭"></select></label><div id="camera-zoom-buttons" role="group" aria-label="點選相機倍率"><button type="button" data-zoom="0.5" disabled>0.5×</button><button type="button" data-zoom="0.75" disabled>0.75×</button><button type="button" data-zoom="1" disabled>1.0×</button></div><p id="camera-optics-note" role="status" hidden></p></div></div><div id="camera-media" class="field-camera-media"><video id="video" autoplay playsinline muted></video><canvas id="live-watermark" aria-label="浮水印即時預覽" hidden></canvas><img id="capture-preview" alt="本次拍攝的照片" hidden></div><footer class="field-camera-controls"><p id="capture-status" role="status" aria-live="polite">請允許相機及定位。</p><div class="field-camera-buttons"><button id="shutter" aria-label="拍照" disabled></button><button id="camera-restart" hidden>重新開啟相機</button><button id="capture-save" hidden>儲存照片</button><button id="capture-retry-save" hidden>重試儲存</button>${backend() ? '<button id="capture-retry">重試回傳</button>' : ""}</div></footer></section>`;
     if (!dialog.open) dialog.showModal();
+    setupSwitches(active);
     $("#camera-back").onclick = leave;
     $("#shutter").onclick = capture;
     $("#camera-restart").onclick = () => startVideo(++session);
     $("#capture-save").onclick = () => {
       if (active?.record)
-        saveImage(active.record.blob, PSPhotoExchange.singleName(task, active.record)).catch(
+        saveImage(active.record.blob, PSPhotoExchange.singleName(active.record.taskSnapshot, active.record)).catch(
           (e) => message(e?.message || "照片尚未儲存，請確認裝置空間後重試"),
         );
     };
@@ -1004,22 +1071,9 @@
       { type: "application/zip" },
     );
   }
-  async function deleteLocalPhotos(rows) {
-    const db = await localStore.open();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction("photos", "readwrite");
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error || Error("照片刪除失敗"));
-      tx.onabort = () => reject(tx.error || Error("照片刪除取消，未變更照片"));
-      try {
-        for (const photo of rows) tx.objectStore("photos").delete(photo.id);
-      } catch (e) {
-        tx.abort();
-        reject(e);
-      }
-    });
-  }
-  async function gallery(task, person, el) {
+  async function gallery(task, person, el, openDetail) {
+    const tasks = taskGroup(task, person);
+    const targets = tasks.filter(t => t.type !== task.type);
     galleryURLs.forEach((url) => URL.revokeObjectURL(url));
     galleryURLs = [];
     const rows = (await Store.photosFor(person, task.id)).sort((a, b) =>
@@ -1035,6 +1089,21 @@
         })
         .join("") || "<p>尚未拍攝照片</p>"
     }</div>`;
+    if (tasks.length > 1 && openDetail) {
+      const bar = document.createElement("div");
+      bar.className = "field-task-bar";
+      bar.setAttribute("aria-label", "切換任務相簿");
+      bar.setAttribute("role", "group");
+      bar.innerHTML = taskButtons(tasks, task.id);
+      el.querySelector("h3").after(bar);
+      void refreshCounts(bar, person, tasks);
+      bar.onclick = e => {
+        const button = e.target.closest("[data-field-task]");
+        if (!button || busy) return;
+        const next = tasks[Number(button.dataset.fieldTask)];
+        if (next.id !== task.id) openDetail(next.id);
+      };
+    }
     const checks = [...el.querySelectorAll("[data-photo-select]")],
       all = el.querySelector("[data-photos-all]"),
       count = el.querySelector("[data-photos-count]"),
@@ -1047,6 +1116,45 @@
     let busy = false,
       archive = null,
       archiveURL = null;
+    let change, destination;
+    if (targets.length && rows.length) {
+      const form = document.createElement("div");
+      form.className = "field-photo-change";
+      form.innerHTML = `<select aria-label="更正照片的目標工種" data-photo-destination>
+        <option value="">選擇要移到的工種</option>
+        ${targets.map((t,i) => `<option value="${i}">${E(FieldTasks.label(t,tasks))}</option>`).join("")}
+        </select><button type="button" data-photos-move>更正工種</button>`;
+      el.querySelector(".field-photo-toolbar").after(form);
+      change = form.querySelector("button");
+      destination = form.querySelector("select");
+      destination.onchange = () => update();
+      change.onclick = async () => {
+        const chosen = selected();
+        const target = targets[destination.value];
+        if (busy || !target || !chosen.length || !confirm(
+          `將 ${chosen.length} 張照片從「${FieldTasks.label(task,tasks)}」移到「${FieldTasks.label(target,tasks)}」？\n成果日期 ${task.resultDate}，保留原照片與 GPS。先前下載的 ZIP 不會更新。`
+        )) return;
+        busy = true;
+        clearArchive();
+        update();
+        try {
+          await FieldTasks.move(person, task, target, chosen);
+        } catch (error) {
+          busy = false;
+          update();
+          status.textContent = "更正失敗，未移動照片。" + error.message;
+          return;
+        }
+        if (!el.isConnected) return;
+        try {
+          await gallery(task, person, el, openDetail);
+          const note = el.querySelector("[data-photos-status]");
+          if (note) note.textContent = `已移動 ${chosen.length} 張至${FieldTasks.label(target,tasks)}，請切換相簿重新打包。`;
+        } catch {
+          el.textContent = "更正已完成，請重新開啟任務查看相簿。";
+        }
+      };
+    }
     const selected = () => {
       const ids = new Set(
         checks.filter((c) => c.checked).map((c) => c.dataset.photoSelect),
@@ -1055,6 +1163,11 @@
     };
     function update() {
       const size = selected().length;
+      if (change) {
+        destination.disabled = busy;
+        change.disabled = busy || !size || destination.value === "";
+        change.textContent = size ? `更正工種（${size} 張）` : "更正工種";
+      }
       count.textContent = `已選 ${size} 張`;
       all.checked = size > 0 && size === checks.length;
       all.indeterminate = size > 0 && size < checks.length;
@@ -1185,9 +1298,9 @@
       update();
       status.textContent = "正在刪除勾選照片…";
       try {
-        await deleteLocalPhotos(chosen);
+        await FieldTasks.remove(chosen);
         if (!el.isConnected) return;
-        await gallery(task, person, el);
+        await gallery(task, person, el, openDetail);
         el.querySelector("[data-photos-status]").textContent =
           `已刪除 ${chosen.length} 張此裝置照片。`;
         if (window.HubSync) HubSync.pending().catch(() => {});
