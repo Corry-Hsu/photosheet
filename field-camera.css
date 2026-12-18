@@ -292,3 +292,80 @@ body[data-worker] #capture-status:empty {
     grid-column: 1 / -1;
   }
 }
+
+body[data-worker] .field-task-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 10px 8px;
+  scrollbar-width: thin;
+}
+body[data-worker] .field-task-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  gap: 5px;
+  padding: 6px 9px;
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+body[data-worker] .field-task-bar b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-worker] #capture-tasks button {
+  color: #edf7f3;
+  background: #213d34;
+  border: 1px solid #58756b;
+}
+body[data-worker] #capture-tasks button[aria-pressed="true"] {
+  background: #a4efd0;
+  border-color: #a4efd0;
+  color: #082c20;
+  font-weight: 700;
+}
+body[data-worker] #local-photos .field-task-bar { padding-inline: 0; }
+body[data-worker] #local-photos .field-task-bar button[aria-pressed="true"] {
+  color: white;
+  background: #176b51;
+}
+body[data-worker] .field-photo-change {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+body[data-worker] .field-photo-change select {
+  flex: 1 1 150px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+body[data-worker] .field-photo-change button { min-height: 44px; }
+@media (max-width: 380px) {
+  body[data-worker] .field-task-bar button { flex-direction: column; gap: 0; padding: 4px 7px; }
+}
+
+/* Share the top row on short screens so the camera retains its usable height. */
+@media (orientation: landscape) and (min-width: 600px) {
+  body[data-worker] .field-camera-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: center;
+  }
+  body[data-worker] #capture-tasks {
+    max-width: min(58vw, 540px);
+    padding-block: 4px;
+  }
+  body[data-worker] .field-camera-header { min-width: 0; }
+  body[data-worker] .field-camera-header strong {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body[data-worker] #camera-optics { grid-column: 1 / -1; }
+}

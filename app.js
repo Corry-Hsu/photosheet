@@ -832,9 +832,9 @@
     }
     bind("#detail-board", () => documentDialog([t], "board"));
     bind("#detail-camera", () =>
-      FieldCamera.open(t, worker || "manager", () => detail(id)),
+      FieldCamera.open(t, worker || "manager", (current = id) => detail(current)),
     );
-    await FieldCamera.gallery(t, worker || "manager", $("#local-photos"));
+    await FieldCamera.gallery(t, worker || "manager", $("#local-photos"), detail);
   }
   function assignDialog(tasks) {
     open(
@@ -1368,7 +1368,7 @@
         bind("#worker-board", () => documentDialog([selectedTask()], "board"));
       bind("#worker-camera", () => {
         const task = selectedTask();
-        return FieldCamera.open(task, worker, () => detail(task.id));
+        return FieldCamera.open(task, worker, (current = task.id) => detail(current));
       });
       if ($("#worker-open-task"))
         bind("#worker-open-task", () => {

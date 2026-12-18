@@ -3,6 +3,6 @@
   "version": "1.0.0-rc.1",
   "private": true,
   "scripts": {
-    "test": "node tools/build-field.cjs --check && node --test tests/core.test.cjs tests/dispatch-plan.test.cjs tests/dispatch-public.test.cjs tests/document-task-core.test.cjs tests/land-area.test.cjs tests/parcel-geometry.test.cjs tests/photo-export-identity.test.cjs"
+    "test": "node tools/build-field.cjs --check && node --test tests/core.test.cjs tests/dispatch-plan.test.cjs tests/dispatch-public.test.cjs tests/field-tasks.test.cjs tests/document-task-core.test.cjs tests/land-area.test.cjs tests/parcel-geometry.test.cjs tests/photo-export-identity.test.cjs"
   }
 }
