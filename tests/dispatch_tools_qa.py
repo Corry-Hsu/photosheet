@@ -85,20 +85,35 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
  pg.click('#dt-close');current=task('manager-new','800','屏東市','雜草垃圾');current['assignee']='p1'
  pg.evaluate('async t=>{const s=structuredClone(PSApp.state);s.tasks=[t];await Store.put("state",s)}',current);pg.reload();pg.wait_for_function('PSApp.state.tasks.length===1');pg.click('#dispatch-tools');pg.wait_for_selector('[data-recipient]');pg.check('[data-recipient=p1]');pg.click('#dt-manager');pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("已匯入")');pg.click('#dt-export');pg.wait_for_selector('.dt-download');out=downloads();assert out['worker-1.json']['tasks'][0]['id']=='manager-new'
  # Quick additions ignore advanced selections and recheck the remote before download.
- import zipfile
+ import zipfile,subprocess
+ pg.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.testClip=text}})")
+ def check_local(mode):
+  pg.get_by_text('複製變更給本機 Git').click()
+  pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("已複製")',timeout=5000)
+  request=json.loads(pg.evaluate("window.testClip"))
+  assert request['mode']==mode
+  script="""const {prepare}=require('./tools/publish-dispatch.cjs');
+  const {request,bases}=JSON.parse(require('fs').readFileSync(0,'utf8'));
+  (async()=>{const outputs=await prepare(request,bases);
+    if(!outputs.length) throw Error();
+    request.changes[0].before='stale';
+    await require('node:assert/strict').rejects(prepare(request,bases));
+  })()"""
+  subprocess.run(['node','-e',script],cwd=ROOT,check=True,input=json.dumps(dict(request=request,bases=[remote[k] for k in names])).encode())
  remote['v1']['tasks'][0]={**remote['v1']['tasks'][0], 'createdAt':'2026-11-01'}
  pg.fill('#dt-date','2026-11-16')
  pg.click('#dt-quick')
  pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("無需上傳")',timeout=5000)
  pg.fill('#dt-date',current['resultDate'])
  pg.click('#dt-quick')
- quick=pg.locator('#dt-quick-result button')
+ quick=pg.locator('#dt-quick-result button.primary')
  quick.wait_for(timeout=5000)
  remote['p1']['batch']='modified'
  quick.click()
  pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("線上版本已變動")',timeout=5000)
  assert not quick.count()
  pg.click('#dt-quick')
+ check_local('add')
  with pg.expect_download(timeout=5000) as dl: quick.click()
  with zipfile.ZipFile(dl.value.path()) as z:
   assert sorted(z.namelist())==['data/vendor-1.json','data/worker-1.json']
@@ -108,6 +123,18 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
  assert pg.locator('[data-recipient=v3]').is_checked()
  # Explicit full replacement previews all removals, and readback checks the deployed content.
  pg.on('dialog', lambda d:d.accept())
+ pg.fill('#dt-before','2026-11-15')
+ pg.click('#dt-prune')
+ pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("沒有可移除")',timeout=5000)
+ pg.fill('#dt-before','2026-11-16')
+ pg.click('#dt-prune')
+ quick.wait_for(timeout=5000)
+ assert '將清空' in pg.locator('#dt-quick-result').inner_text()
+ check_local('remove')
+ with pg.expect_download(timeout=5000) as dl: quick.click()
+ with zipfile.ZipFile(dl.value.path()) as z:
+  assert len(z.namelist())==3
+  assert all(not json.loads(z.read(f))['tasks'] for f in z.namelist())
  for ident in names:
   pg.locator(f'[data-recipient={ident}]').set_checked(ident=='p2')
  pg.select_option('#dt-mode','replace')

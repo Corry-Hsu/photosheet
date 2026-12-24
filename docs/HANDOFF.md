@@ -1,5 +1,9 @@
 # photosheet 交接紀錄
 
+## 2026-12-24 本機 Git 發布與批次移除
+
+基準 46875d3（PR #67 已上線）。56d6d3 新增 [本機確認發布](adr/0032-local-git.md) 及早於指定成果日移除。node --test tests/dispatch*.cjs 通過 13 項，包含暫存隔離、單一提交、本機裸庫競爭推送。node tools/build-field.cjs --check 通過。tests/dispatch_tools_qa.py 以隔離 Edge、模擬剪貼簿驗證兩種預覽、重建、過期拒絕與 ZIP。實際 12/18 範例只試算，無公開資料修改。未用實際剪貼簿推送，未做手機實測。
+
 ## 2026-12-24 派工與快速發布
 
 從 b0cbfb0 開始。0d2e1c1 已發布兩案，Pages 回讀 worker-1、worker-2、vendor-1、vendor-2 與提交一致（11、8、13、6 筆）。未修改另外兩個入口或原草稿。

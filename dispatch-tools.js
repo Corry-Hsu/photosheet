@@ -532,28 +532,102 @@
       line.textContent = [t.type, t.caseNo, label(t), "→ " + names.join("、")].filter(Boolean).join(" · ");
       box.append(line);
     }
+    quickActions(outputs, bases, date, "add");
+    message(date + " 新增 " + cases.size + " 案，請核對下列入口。尚未更新網站。");
+  }
+  async function previewBefore() {
+    invalidate();
+    const date = $("#dt-before").value;
+    if (!PSCore.date(date)) throw Error("請選擇移除截止日");
+    message("正在核對六個入口…");
+    const bases = await Promise.all(R.map(read)), outputs = [], ids = new Set();
+    const batch = PSCore.today() + "-" + crypto.randomUUID().slice(0,8);
+    const box = $("#dt-quick-result"), list = document.createDocumentFragment();
+    let total = 0;
+    for (const [i, base] of bases.entries()) {
+      const r = R[i], removed = base.tasks.filter(t => PSCore.date(t.resultDate) && t.resultDate < date);
+      if (!removed.length) continue;
+      const entry = P.create(base);
+      for (const t of removed) {
+        ids.add(t.id);
+        P.remove(entry, t);
+      }
+      total += removed.length;
+      const plan = P.plan(entry), remaining = new Set(plan.result.tasks.map(t => t.id));
+      if (plan.suspended.length || remaining.size + removed.length !== base.tasks.length)
+        throw Error(r.name + " 移除筆數不符，請重新比對");
+      const pack = {...base, tasks: base.tasks.filter(t => remaining.has(t.id)),
+        features: plan.result.features, batch, generatedAt: new Date().toISOString()};
+      P.validate(pack);
+      pack.revision = await DispatchPublic.revision(pack);
+      outputs.push({r, pack});
+      const details = document.createElement("details"), summary = document.createElement("summary");
+      summary.textContent = r.name + " " + base.tasks.length + " → " + pack.tasks.length +
+        " 筆" + (pack.tasks.length ? "" : "（將清空）");
+      details.append(summary);
+      for (const t of removed) {
+        const line = document.createElement("p");
+        line.textContent = [t.resultDate, t.type, t.caseNo, label(t)].join(" · ");
+        details.append(line);
+      }
+      list.append(details);
+    }
+    if (!outputs.length) return message(date + " 之前沒有可移除的派工。");
+    const note = "移除成果日期早於 " + date + " 的 " + ids.size + " 案，共 " + total + " 筆入口紀錄（不含當天）";
+    const heading = document.createElement("strong");
+    heading.textContent = note;
+    box.append(heading, list);
+    quickActions(outputs, bases, date, "remove", note);
+    message("僅預覽線上派工，管理頁任務及照片會保留。請展開核對明細。");
+  }
+  function quickActions(outputs, bases, date, mode, note) {
+    const box = $("#dt-quick-result");
     const download = document.createElement("button");
     download.className = "primary";
     download.textContent = "下載發布 ZIP（" + outputs.length + " 個入口）";
-    download.onclick = () => action(async () => {
+    async function check() {
+      const empty = outputs.filter(o => !o.pack.tasks.length).map(o => o.r.name);
+      if (note && !confirm(note + (empty.length ? "\n將清空：" + empty.join("、") : "") + "\n確定繼續？")) return false;
       const live = await Promise.all(R.map(read));
       if (!P.equal(live, bases)) {
         invalidate();
-        throw Error("線上版本已變動，請重新比對新增任務");
+        throw Error("線上版本已變動，請重新比對");
       }
+      return true;
+    }
+    download.onclick = () => action(async () => {
+      if (!await check()) return;
       const files = Object.fromEntries(outputs.map(({r, pack}) =>
         ["data/" + r.file, fflate.strToU8(JSON.stringify(pack, null, 2) + "\n")]));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([fflate.zipSync(files)], {type:"application/zip"}));
       urls.push(a.href);
-      a.download = "photosheet-" + date + ".zip";
+      a.download = "photosheet-" + mode + "-" + date + ".zip";
       a.click();
       download.remove();
-      addVerify(outputs, box);
+      publish.remove();
+      if (!box.querySelector("#dt-verify")) addVerify(outputs, box);
       message("解壓縮後將 data 內的 JSON 上傳至 GitHub 的 data 資料夾，再核對 Pages。");
     });
-    box.append(download);
-    message(date + " 新增 " + cases.size + " 案，請核對下列入口。尚未更新網站。");
+    const publish = document.createElement("button");
+    publish.textContent = "複製變更給本機 Git";
+    publish.onclick = () => action(async () => {
+      if (!await check()) return;
+      const changes = await Promise.all(bases.map(async (base, i) => {
+        const pack = outputs.find(o => o.r.id === R[i].id)?.pack;
+        const row = {before: await DispatchPublic.revision(base), after: pack?.revision};
+        if (pack && mode === "add") {
+          row.tasks = pack.tasks.slice(base.tasks.length);
+          row.features = pack.features.slice(base.features.length);
+          if (base.batch === "尚未發布") row.settings = pack.settings;
+        }
+        return row;
+      }));
+      await navigator.clipboard.writeText(JSON.stringify({kind:"photosheet-git-v1", mode, date, changes}));
+      if (!box.querySelector("#dt-verify")) addVerify(outputs, box);
+      message("已複製變更，尚未上線。雙擊專案內的 publish.cmd，核對後輸入 YES 推送，再回此核對 Pages。");
+    });
+    box.append(publish, download);
   }
   async function action(fn) {
     if (busy) return;
@@ -580,14 +654,17 @@
     dialog.id = "dispatch-tools-dialog";
     dialog.innerHTML = `<div class="dt-heading"><div><small>PHOTOSHEET · 發布前整理</small><h2>預覽發布</h2></div><button id="dt-close" aria-label="關閉整理工具">關閉</button></div><p>以目前網站的派工檔為基準，追加新任務、勾選移除，再檢查差異。這裡不會直接更新網站，管理備份仍保留完整資料。公開檔只包含現場任務、地籍、導航和文件必要欄位，任何知道網址的人都能讀取。</p><p id="dt-status" role="status" aria-live="polite">讀取中…</p><small id="dt-saved"></small><section><h3>1. 選擇要整理的入口</h3><div id="dt-recipients"></div><div class="dt-actions"><button id="dt-load">重新讀取線上版本</button><button id="dt-import">匯入新派工 JSON</button><select id="dt-mode" aria-label="管理頁帶入模式"><option value="merge">管理頁合併（保留線上任務）</option><option value="replace">管理頁完整取代（移除未列任務）</option></select><button id="dt-manager">帶入管理頁任務</button></div><input id="dt-file" type="file" accept=".json,application/json" multiple hidden><p class="muted">匯入 JSON 一律合併，按檔案內入口 ID 辨識。已完成或刪除的任務需勾選移除，或選完整取代。</p></section><section><h3>2. 搜尋與批次整理</h3><div class="dt-filters"><label>搜尋<input id="dt-query" type="search" placeholder="鄉鎮、地段、地號、案號"></label><label>鄉鎮<select id="dt-town"><option value="">全部鄉鎮</option></select></label><label>類型<select id="dt-type"><option value="">全部類型</option><option>雜草垃圾</option><option>砍樹</option><option>圍籬</option></select></label></div><p id="dt-task-count"></p><div class="dt-actions"><button id="dt-select">勾選全部篩選結果</button><button id="dt-clear-selection">取消勾選</button><button id="dt-remove">從所選入口移除勾選任務</button></div><div id="dt-tasks"></div><div class="dt-actions"><button id="dt-prev">上一頁</button><span id="dt-page"></span><button id="dt-next">下一頁</button></div></section><section><h3>3. 預覽差異</h3><p>新增任務會追加；既有欄位必須逐欄勾選才修改。移除後可取消，仍被其他任務使用的 KML 會保留。</p><div id="dt-diffs"></div></section><section><h3>4. 匯出發布檔</h3><button id="dt-export" class="primary">核對線上版本並產生發布檔</button><div id="dt-downloads"></div><p><a href="https://github.com/Corry-Hsu/photosheet/tree/main/data" target="_blank" rel="noopener">開啟 GitHub data 資料夾</a></p></section><details><summary>草稿與復原</summary><p>整理草稿自動儲存在這個瀏覽器。下載草稿可換裝置繼續整理；草稿不會當成派工檔發布。</p><div class="dt-actions"><button id="dt-save-draft">下載整理草稿</button><button id="dt-restore-draft">匯入整理草稿</button><button id="dt-reset">放棄整理，重新開始</button></div><input id="dt-draft-file" type="file" accept=".json,application/json" hidden></details>`;
     $("#dt-status").insertAdjacentHTML("afterend", `
-      <section><h3>快速發布 · 只新增</h3>
+      <section><h3>快速發布</h3>
         <div class="dt-actions"><label>成果日期 <input type="date" id="dt-date"></label>
         <button class="primary" id="dt-quick">比對新增任務</button></div>
-        <small>自動比對全部六個入口，略過已完成及已上線的任務。不套用下方勾選或草稿。</small>
+        <div class="dt-actions"><label>成果日期早於 <input type="date" id="dt-before"></label>
+        <button id="dt-prune">預覽批次移除（不含當天）</button></div>
+        <small>兩種操作均比對六個線上入口，不套用下方勾選或草稿。移除只影響公開派工。</small>
         <div id="dt-quick-result" aria-live="polite"></div>
       </section><h3>進階整理 · 修改、移除或續編草稿</h3>`);
     $("#dt-date").value = PSCore.today();
-    $("#dt-date").onchange = () => { invalidate(); message("請重新比對新增任務"); };
+    $("#dt-before").oninput = $("#dt-date").oninput = () => { invalidate(); message("請重新比對"); };
+    $("#dt-prune").onclick = () => action(previewBefore);
     $("#dt-quick").onclick = () => action(quickPreview);
     dialog.addEventListener("close", invalidate);
     document.body.append(dialog);
