@@ -1,5 +1,11 @@
 # photosheet 交接紀錄
 
+## 2026-12-24 派工與快速發布
+
+從 b0cbfb0 開始。0d2e1c1 已發布兩案，Pages 回讀 worker-1、worker-2、vendor-1、vendor-2 與提交一致（11、8、13、6 筆）。未修改另外兩個入口或原草稿。
+
+2e3f990 新增 [快速發布](adr/0031-quick-add.md)。node --test tests/dispatch*.cjs 通過 12 項，node tools/build-field.cjs --check 通過。tests/dispatch_tools_qa.py 在本機隔離 Edge 合成環境通過，包含 ZIP 內容、舊欄位保留、日期篩選、版本變動攔截及原進階流程。曾因測試共用同一物件誤改人員版本觸發攔截，已隔離測試資料並重跑通過。未做手機實機測試。介面待合併上線。
+
 ## 2026-12-18 人員相機與相簿
 
 開工時工作樹乾淨，fetch 後確認 PR #65 已合併，以 origin/main 51f9d19 建立 codex/field-task-switch。程式與測試提交 a0bf524。操作見 [ADR-0030](adr/0030-field-task-switch.md)。純靜態，未修改公開 data、私人檔案、外部編排器及 Hub。

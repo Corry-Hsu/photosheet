@@ -84,6 +84,28 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
  # Bringing in current manager tasks uses its assignment and tag rules, preserving live tasks.
  pg.click('#dt-close');current=task('manager-new','800','屏東市','雜草垃圾');current['assignee']='p1'
  pg.evaluate('async t=>{const s=structuredClone(PSApp.state);s.tasks=[t];await Store.put("state",s)}',current);pg.reload();pg.wait_for_function('PSApp.state.tasks.length===1');pg.click('#dispatch-tools');pg.wait_for_selector('[data-recipient]');pg.check('[data-recipient=p1]');pg.click('#dt-manager');pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("已匯入")');pg.click('#dt-export');pg.wait_for_selector('.dt-download');out=downloads();assert out['worker-1.json']['tasks'][0]['id']=='manager-new'
+ # Quick additions ignore advanced selections and recheck the remote before download.
+ import zipfile
+ remote['v1']['tasks'][0]={**remote['v1']['tasks'][0], 'createdAt':'2026-11-01'}
+ pg.fill('#dt-date','2026-11-16')
+ pg.click('#dt-quick')
+ pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("無需上傳")',timeout=5000)
+ pg.fill('#dt-date',current['resultDate'])
+ pg.click('#dt-quick')
+ quick=pg.locator('#dt-quick-result button')
+ quick.wait_for(timeout=5000)
+ remote['p1']['batch']='modified'
+ quick.click()
+ pg.wait_for_function('document.querySelector("#dt-status").textContent.includes("線上版本已變動")',timeout=5000)
+ assert not quick.count()
+ pg.click('#dt-quick')
+ with pg.expect_download(timeout=5000) as dl: quick.click()
+ with zipfile.ZipFile(dl.value.path()) as z:
+  assert sorted(z.namelist())==['data/vendor-1.json','data/worker-1.json']
+  assert [t['id'] for t in json.loads(z.read('data/vendor-1.json'))['tasks']]==['remove','keep','manager-new']
+  assert json.loads(z.read('data/vendor-1.json'))['tasks'][:2]==remote['v1']['tasks']
+  assert len(json.loads(z.read('data/worker-1.json'))['revision'])==64
+ assert pg.locator('[data-recipient=v3]').is_checked()
  # Explicit full replacement previews all removals, and readback checks the deployed content.
  pg.on('dialog', lambda d:d.accept())
  for ident in names:
