@@ -1,0 +1,32 @@
+const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+const {execFileSync} = require("node:child_process");
+const {commitDispatch} = require("../tools/publish-dispatch.cjs");
+
+test("publish only dispatch files in one commit and reject a racing push", t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(),"dispatch-fixture-"));
+  t.after(() => fs.rmSync(cwd,{recursive:true,force:true}));
+  const options = {cwd,encoding:"utf8",stdio:["pipe","pipe","pipe"]};
+  const git = (args,input) => execFileSync("git",args,{...options,input}).trim();
+  git(["init","-b","main"]);
+  git(["config","user.name","Test"]);
+  git(["config","user.email","test@example.invalid"]);
+  git(["init","--bare","remote.git"]);
+  fs.mkdirSync(path.join(cwd,"data"));
+  fs.writeFileSync(path.join(cwd,"data/worker-1.json"),"{}");
+  fs.writeFileSync(path.join(cwd,"data/vendor-1.json"),"{}");
+  git(["add","data"]);
+  git(["commit","-m","initial"]);
+  const base = git(["rev-parse","HEAD"]);
+  fs.writeFileSync(path.join(cwd,"private.txt"),"private");
+  git(["add","private.txt"]);
+  const outputs = ["worker-1.json","vendor-1.json"].map(file=>({r:{file},pack:{name:"測試"}}));
+  const commit = commitDispatch(git,options,base,outputs,"測試");
+  const race = commitDispatch(git,options,base,outputs,"其他更新");
+  git(["push","remote.git",commit+":refs/heads/main"]);
+  assert.throws(()=>git(["push","remote.git",race+":refs/heads/main"]));
+  assert.equal(git(["diff","--cached","--name-only"]),"private.txt");
+  assert.equal(git(["rev-parse","HEAD"]),base);
+  assert.equal(git(["ls-tree","-r","--name-only",commit]),"data/vendor-1.json\ndata/worker-1.json");
+  assert.equal(JSON.parse(git(["show",commit+":data/worker-1.json"])).name,"測試");
+});
