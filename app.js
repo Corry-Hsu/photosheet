@@ -1256,8 +1256,9 @@
       $("#cancel-geo").hidden = true;
     }
   }
-  function makeDispatchPackage(person, batch, generatedAt) {
-    const tasks = C.dispatchTasks(state.tasks, person.id).map((t) => ({
+  function makeDispatchPackage(person, batch, generatedAt, resultDate) {
+    const source = resultDate ? state.tasks.filter(t => t.resultDate === resultDate) : state.tasks;
+    const tasks = C.dispatchTasks(source, person.id).map((t) => ({
       ...(window.LandAreaCore ? LandAreaCore.cleanTask(t) : t),
       navigation: nav(t),
       parcels: t.parcels.map((p) => ({
@@ -1527,7 +1528,7 @@
     );
     bind("#dispatch-tools", () =>
       DispatchTools.open({
-        getCandidates: (ids) => {
+        getCandidates: (ids, resultDate) => {
           const batch = C.today() + "-" + crypto.randomUUID().slice(0, 8);
           const generatedAt = new Date().toISOString();
           return ids.map((id) => {
@@ -1536,7 +1537,7 @@
               name: C.vendorTypes[id] + "廠商",
               type: C.vendorTypes[id],
             };
-            return DispatchPublic.project(makeDispatchPackage(p, batch, generatedAt));
+            return DispatchPublic.project(makeDispatchPackage(p, batch, generatedAt, resultDate));
           });
         },
       }),
